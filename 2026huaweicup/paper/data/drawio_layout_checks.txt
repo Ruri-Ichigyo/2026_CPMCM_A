@@ -1,0 +1,11 @@
+outputs/2026huaweicup/paper/figures/source/fig01_hardware.drawio: 顶点 7 / 连接器 2  FAIL 0  WARN 0
+✓ 版式体检通过
+
+outputs/2026huaweicup/paper/figures/source/fig02_roadmap.drawio: 顶点 6 / 连接器 5  FAIL 0  WARN 0
+✓ 版式体检通过
+
+outputs/2026huaweicup/paper/figures/source/fig03_granularity.drawio: 顶点 7 / 连接器 3  FAIL 0  WARN 0
+✓ 版式体检通过
+
+outputs/2026huaweicup/paper/figures/source/fig04_algorithm.drawio: 顶点 9 / 连接器 9  FAIL 0  WARN 0
+✓ 版式体检通过
