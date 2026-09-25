@@ -1,0 +1,14 @@
+{
+  "makespan": 501,
+  "critical_path_length": 686.3333333333334,
+  "execution_time": 0.0487668514251709,
+  "statistics": {
+    "makespan": 501,
+    "load_balance_cv": 1.4318265384684288,
+    "cross_core_edges": 4,
+    "cross_core_volume": 13637,
+    "overall_utilization": 0.2899201596806387
+  },
+  "num_clusters": 6,
+  "num_cores": 4
+}

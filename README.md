@@ -9,34 +9,74 @@
 
 | 路径 | 内容 |
 | --- | --- |
-| `00_problem/` | 赛题原文与官方附件：`statement.txt`（题面文本）、`statement.docx`（题面原文）、`official_package.zip`（官方附件：`docs/` 算法说明、`code/` 评测代码、`data/` 101 个用例） |
+| `00_problem/` | 赛题原文与官方附件：`statement.txt`（题面文本）、`statement.docx`（题面原文）、`official_attachment/`（官方附件解压版：`docs/` 算法说明、`code/` 评测代码、`data/` 101 个用例） |
 | `01_rules/` | 竞赛官方规范：论文格式规范、论文模板、AI 工具与输出使用规定、试题下载与论文上传操作手册 |
 | `02_references/` | 文献支撑：`papers/` 14 篇 PDF 原文；`notes/` 参考文献清单、前沿文献与算法优化建议、文献验证报告 |
-| `03_modeling/` | 建模阶段文档：建模计划、建模规范说明、DNS 原创算法核心设计 |
-| `99_archive/` | 归档快照：建模交付物完整包（`A题_建模交付物_完整包.tar.gz`） |
-| `A题_NPU多核调度/` | **A 题主体工程（独立 Git 仓库，绑定同一远程）**：算法实现、实验、结果与图表 |
-
-预留位置 `04_code/`、`05_results/`、`06_history/`：待主体工程合并进本仓库后承接其代码、结果与方案演进记录。
-
----
-
-## 当前状态
-
-- **顶层资料**：赛题、竞赛规范、文献、建模文档已按上表整理完毕，重复副本已去除。
-- **主体工程**：`A题_NPU多核调度/` 仍在活跃开发中（算法迭代 + 结果验证），保持其独立的 Git 历史与分支管理方式。
-- **待办**：主体工程开发告一段落后合并为单一仓库，消除「两个仓库指向同一远程」的结构。
+| `03_modeling/` | 建模与方案文档：建模计划、建模规范说明、DNS 原创算法核心设计、CABP 算法重新设计、三方案效果对比、CABP 深度优化方案 |
+| `04_solution/cabp/` | **最终方案 CABP 的完整实现**：`code/` 算法与评估、`tests/`、`ccis_implementation/` 对照实现、`benchmarks/`、`reports/` 结果报告、`figures/` 图表、`results/` |
+| `04_solution/phase0_dns/` | DNS 原创算法（Phase 0 已证伪，-8.6%~-9.9% 退化）：`code/`、`results/phase0_official/` 官方逐例结果与汇总、实验报告 |
+| `99_archive/` | 归档：建模交付物完整包、DNS Phase 0 交付包、历史项目整理方案，以及原主体工程仓库完整 `.git` |
 
 ---
 
-## 快速入口
+## 运行与复现
 
-| 想做什么 | 去哪里 |
+```bash
+cd 04_solution/cabp
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+# 单图求解（官方附件路径相对本目录为 ../../00_problem/official_attachment/）
+python code/solve.py ../../00_problem/official_attachment/data/case_006.json \
+  --cores 4 --problem 1 --output code/outputs/example.plan.json
+
+# 单元测试
+python -m unittest discover -s code -p "test_*.py" -v
+```
+
+完整命令见 `04_solution/cabp/README_运行与交付.md`，算法与结果说明见 `04_solution/cabp/README.md` 与 `04_solution/README_项目总览.md`。
+
+---
+
+## 本次重整说明
+
+由「两个仓库指向同一远程」合并为**单一仓库**，顶层统一为编号英文目录；原主体工程 `A题_NPU多核调度/` 的两个阶段目录迁入 `04_solution/`。
+
+### 代码路径同步修改（9 个文件，已逐条校验可达）
+
+| 文件 | 修改内容 |
 | --- | --- |
-| 了解算法演进与项目全貌 | `A题_NPU多核调度/README_项目总览.md` |
-| 运行 / 复现实验 | `A题_NPU多核调度/03_CABP新方案/README_运行与交付.md` |
-| 查看实验结果与图表 | `A题_NPU多核调度/03_CABP新方案/reports/`、`figures/` |
-| 查阅官方评测代码与数据 | `00_problem/official_package.zip`（解压即得） |
-| 核对论文提交要求 | `01_rules/` |
+| `04_solution/cabp/code/official.py` | 路径常量集中点：`PROJECT` / `REPO` / 新增 `ROOT` / `LEGACY` → `04_solution/phase0_dns` / `ATTACHMENT` → `00_problem/official_attachment` |
+| `04_solution/cabp/code/ccis_official.py` | 官方评测代码 `sys.path` 注入路径 |
+| `04_solution/cabp/code/run_ccis_real.py` | 官方用例数据目录 |
+| `04_solution/cabp/code/summarize_ccis_real.py` | Phase 0 DNS 基线结果目录 |
+| `04_solution/cabp/code/stage2_split_prototype.py` | 两处 CWD 相对路径 |
+| `04_solution/cabp/code/stage1_validation_analysis.py` | 冻结结果 `reports/all_cases.csv` 定位（改为更稳健的相对路径） |
+| `04_solution/cabp/tests/test_convex_clustering_fast_equivalence.py` | 官方 `case_010.json` 定位 |
+| `04_solution/phase0_dns/code/evaluator_wrapper.py` | 官方评测器目录 |
+| `04_solution/phase0_dns/code/package_delivery.py`、`04_solution/cabp/code/package_delivery.py` | 打包脚本中的官方附件目录 |
+
+另补充 `requirements.txt` 中缺失的运行时依赖：`networkx==3.7`、`pytest`（此前手工装在 venv 中，未记录）。
+
+> 历史日志类文档（`STAGE1_探索结果.md`、`CCIS*.md`、`cabp-ascend-optimization-skill.md`）保留其当时的路径记录，未作改写。
+
+### 已清理内容
+
+- `04_solution/cabp/code/outputs/`：约 4.6 G / 6.5 万个实验中间产物（可重新生成，已加入 `.gitignore`）
+- Python 虚拟环境与缓存：`.venv`（190 M）、`ccis_env`（6 M）、`.pytest_cache`、各 `__pycache__`
+- 其他赛题（B–F）材料约 4.4 G
+- 重复副本：14 篇文献 PDF、6 份建模文档、官方附件（现仅保留 `00_problem/official_attachment/` 一份，与主体工程副本抽查逐字节一致）
+
+---
+
+## 归档：原主体工程 Git 历史
+
+`99_archive/repo_history.git/` 是原 `A题_NPU多核调度/.git` 的完整副本（35,528 个对象），保留了 master 全部提交（含 9 个未推送到远程的提交）：
+
+```bash
+git --git-dir=99_archive/repo_history.git log --oneline -5
+git --git-dir=99_archive/repo_history.git show <commit>
+```
 
 ---
 
@@ -46,13 +86,6 @@
 
 | 分支 | 内容 |
 | --- | --- |
-| `master` | 主体工程 `A题_NPU多核调度/` 的历史 |
+| `master` | 原主体工程历史（合并前的工作） |
 | `codex/cabp-results-delivery` | CABP 交付阶段分支 |
-| `codex/competition-materials` | 本仓库（顶层资料）整理记录 |
-
----
-
-## 说明
-
-- 已清理、未纳入版本控制的内容：其他赛题（B–F）材料约 4.4 G、各阶段实验中间产物（约 4.6 G / 6.5 万文件）、Python 虚拟环境与缓存；这些均可重新生成或已无用途。
-- `00_problem/official_package.zip` 解压后即官方附件的 `docs/`、`code/`、`data/`、`README.md`，抽查与主体工程中的已解压副本逐字节一致（含 101 个用例）；合并为单一仓库时将去重为一份。
+| `codex/competition-materials` | 当前（重整后）项目根仓库状态 |

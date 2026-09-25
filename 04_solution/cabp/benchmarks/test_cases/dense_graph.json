@@ -1,0 +1,1518 @@
+{
+  "nodes": [
+    {
+      "id": 0,
+      "exec_time": 74,
+      "output_size": 6762,
+      "name": "op_0"
+    },
+    {
+      "id": 1,
+      "exec_time": 28,
+      "output_size": 5256,
+      "name": "op_1"
+    },
+    {
+      "id": 2,
+      "exec_time": 36,
+      "output_size": 6817,
+      "name": "op_2"
+    },
+    {
+      "id": 3,
+      "exec_time": 53,
+      "output_size": 6595,
+      "name": "op_3"
+    },
+    {
+      "id": 4,
+      "exec_time": 91,
+      "output_size": 10034,
+      "name": "op_4"
+    },
+    {
+      "id": 5,
+      "exec_time": 22,
+      "output_size": 3248,
+      "name": "op_5"
+    },
+    {
+      "id": 6,
+      "exec_time": 79,
+      "output_size": 7115,
+      "name": "op_6"
+    },
+    {
+      "id": 7,
+      "exec_time": 60,
+      "output_size": 9686,
+      "name": "op_7"
+    },
+    {
+      "id": 8,
+      "exec_time": 99,
+      "output_size": 2972,
+      "name": "op_8"
+    },
+    {
+      "id": 9,
+      "exec_time": 42,
+      "output_size": 8118,
+      "name": "op_9"
+    },
+    {
+      "id": 10,
+      "exec_time": 19,
+      "output_size": 7342,
+      "name": "op_10"
+    },
+    {
+      "id": 11,
+      "exec_time": 32,
+      "output_size": 4820,
+      "name": "op_11"
+    },
+    {
+      "id": 12,
+      "exec_time": 30,
+      "output_size": 1258,
+      "name": "op_12"
+    },
+    {
+      "id": 13,
+      "exec_time": 22,
+      "output_size": 10144,
+      "name": "op_13"
+    },
+    {
+      "id": 14,
+      "exec_time": 33,
+      "output_size": 9067,
+      "name": "op_14"
+    },
+    {
+      "id": 15,
+      "exec_time": 20,
+      "output_size": 6928,
+      "name": "op_15"
+    },
+    {
+      "id": 16,
+      "exec_time": 77,
+      "output_size": 5912,
+      "name": "op_16"
+    },
+    {
+      "id": 17,
+      "exec_time": 82,
+      "output_size": 8146,
+      "name": "op_17"
+    },
+    {
+      "id": 18,
+      "exec_time": 92,
+      "output_size": 2340,
+      "name": "op_18"
+    },
+    {
+      "id": 19,
+      "exec_time": 51,
+      "output_size": 2148,
+      "name": "op_19"
+    },
+    {
+      "id": 20,
+      "exec_time": 57,
+      "output_size": 3611,
+      "name": "op_20"
+    },
+    {
+      "id": 21,
+      "exec_time": 50,
+      "output_size": 2402,
+      "name": "op_21"
+    },
+    {
+      "id": 22,
+      "exec_time": 56,
+      "output_size": 2543,
+      "name": "op_22"
+    },
+    {
+      "id": 23,
+      "exec_time": 27,
+      "output_size": 8959,
+      "name": "op_23"
+    },
+    {
+      "id": 24,
+      "exec_time": 87,
+      "output_size": 9442,
+      "name": "op_24"
+    },
+    {
+      "id": 25,
+      "exec_time": 80,
+      "output_size": 5096,
+      "name": "op_25"
+    },
+    {
+      "id": 26,
+      "exec_time": 22,
+      "output_size": 3281,
+      "name": "op_26"
+    },
+    {
+      "id": 27,
+      "exec_time": 22,
+      "output_size": 5448,
+      "name": "op_27"
+    },
+    {
+      "id": 28,
+      "exec_time": 47,
+      "output_size": 4917,
+      "name": "op_28"
+    },
+    {
+      "id": 29,
+      "exec_time": 65,
+      "output_size": 3029,
+      "name": "op_29"
+    }
+  ],
+  "edges": [
+    {
+      "source": 0,
+      "target": 2,
+      "tensor_size": 3040,
+      "tensor_name": "tensor_0_to_2"
+    },
+    {
+      "source": 0,
+      "target": 3,
+      "tensor_size": 2796,
+      "tensor_name": "tensor_0_to_3"
+    },
+    {
+      "source": 0,
+      "target": 5,
+      "tensor_size": 9377,
+      "tensor_name": "tensor_0_to_5"
+    },
+    {
+      "source": 0,
+      "target": 8,
+      "tensor_size": 5000,
+      "tensor_name": "tensor_0_to_8"
+    },
+    {
+      "source": 0,
+      "target": 9,
+      "tensor_size": 2775,
+      "tensor_name": "tensor_0_to_9"
+    },
+    {
+      "source": 0,
+      "target": 12,
+      "tensor_size": 9991,
+      "tensor_name": "tensor_0_to_12"
+    },
+    {
+      "source": 0,
+      "target": 19,
+      "tensor_size": 8454,
+      "tensor_name": "tensor_0_to_19"
+    },
+    {
+      "source": 0,
+      "target": 20,
+      "tensor_size": 8194,
+      "tensor_name": "tensor_0_to_20"
+    },
+    {
+      "source": 0,
+      "target": 22,
+      "tensor_size": 7493,
+      "tensor_name": "tensor_0_to_22"
+    },
+    {
+      "source": 0,
+      "target": 24,
+      "tensor_size": 10155,
+      "tensor_name": "tensor_0_to_24"
+    },
+    {
+      "source": 0,
+      "target": 26,
+      "tensor_size": 4244,
+      "tensor_name": "tensor_0_to_26"
+    },
+    {
+      "source": 0,
+      "target": 27,
+      "tensor_size": 1563,
+      "tensor_name": "tensor_0_to_27"
+    },
+    {
+      "source": 0,
+      "target": 29,
+      "tensor_size": 2485,
+      "tensor_name": "tensor_0_to_29"
+    },
+    {
+      "source": 1,
+      "target": 5,
+      "tensor_size": 6208,
+      "tensor_name": "tensor_1_to_5"
+    },
+    {
+      "source": 1,
+      "target": 9,
+      "tensor_size": 9571,
+      "tensor_name": "tensor_1_to_9"
+    },
+    {
+      "source": 1,
+      "target": 10,
+      "tensor_size": 1258,
+      "tensor_name": "tensor_1_to_10"
+    },
+    {
+      "source": 1,
+      "target": 12,
+      "tensor_size": 2572,
+      "tensor_name": "tensor_1_to_12"
+    },
+    {
+      "source": 1,
+      "target": 13,
+      "tensor_size": 8504,
+      "tensor_name": "tensor_1_to_13"
+    },
+    {
+      "source": 1,
+      "target": 15,
+      "tensor_size": 5237,
+      "tensor_name": "tensor_1_to_15"
+    },
+    {
+      "source": 1,
+      "target": 16,
+      "tensor_size": 2697,
+      "tensor_name": "tensor_1_to_16"
+    },
+    {
+      "source": 1,
+      "target": 17,
+      "tensor_size": 7732,
+      "tensor_name": "tensor_1_to_17"
+    },
+    {
+      "source": 1,
+      "target": 19,
+      "tensor_size": 9006,
+      "tensor_name": "tensor_1_to_19"
+    },
+    {
+      "source": 1,
+      "target": 20,
+      "tensor_size": 3124,
+      "tensor_name": "tensor_1_to_20"
+    },
+    {
+      "source": 1,
+      "target": 22,
+      "tensor_size": 4772,
+      "tensor_name": "tensor_1_to_22"
+    },
+    {
+      "source": 1,
+      "target": 23,
+      "tensor_size": 4197,
+      "tensor_name": "tensor_1_to_23"
+    },
+    {
+      "source": 1,
+      "target": 26,
+      "tensor_size": 2839,
+      "tensor_name": "tensor_1_to_26"
+    },
+    {
+      "source": 1,
+      "target": 27,
+      "tensor_size": 4865,
+      "tensor_name": "tensor_1_to_27"
+    },
+    {
+      "source": 2,
+      "target": 5,
+      "tensor_size": 9040,
+      "tensor_name": "tensor_2_to_5"
+    },
+    {
+      "source": 2,
+      "target": 6,
+      "tensor_size": 8035,
+      "tensor_name": "tensor_2_to_6"
+    },
+    {
+      "source": 2,
+      "target": 9,
+      "tensor_size": 5517,
+      "tensor_name": "tensor_2_to_9"
+    },
+    {
+      "source": 2,
+      "target": 12,
+      "tensor_size": 1698,
+      "tensor_name": "tensor_2_to_12"
+    },
+    {
+      "source": 2,
+      "target": 14,
+      "tensor_size": 9112,
+      "tensor_name": "tensor_2_to_14"
+    },
+    {
+      "source": 2,
+      "target": 15,
+      "tensor_size": 9602,
+      "tensor_name": "tensor_2_to_15"
+    },
+    {
+      "source": 2,
+      "target": 16,
+      "tensor_size": 3182,
+      "tensor_name": "tensor_2_to_16"
+    },
+    {
+      "source": 2,
+      "target": 17,
+      "tensor_size": 3685,
+      "tensor_name": "tensor_2_to_17"
+    },
+    {
+      "source": 2,
+      "target": 18,
+      "tensor_size": 3088,
+      "tensor_name": "tensor_2_to_18"
+    },
+    {
+      "source": 2,
+      "target": 19,
+      "tensor_size": 4277,
+      "tensor_name": "tensor_2_to_19"
+    },
+    {
+      "source": 2,
+      "target": 26,
+      "tensor_size": 6003,
+      "tensor_name": "tensor_2_to_26"
+    },
+    {
+      "source": 2,
+      "target": 27,
+      "tensor_size": 8727,
+      "tensor_name": "tensor_2_to_27"
+    },
+    {
+      "source": 2,
+      "target": 28,
+      "tensor_size": 9955,
+      "tensor_name": "tensor_2_to_28"
+    },
+    {
+      "source": 3,
+      "target": 6,
+      "tensor_size": 2425,
+      "tensor_name": "tensor_3_to_6"
+    },
+    {
+      "source": 3,
+      "target": 7,
+      "tensor_size": 4283,
+      "tensor_name": "tensor_3_to_7"
+    },
+    {
+      "source": 3,
+      "target": 8,
+      "tensor_size": 4947,
+      "tensor_name": "tensor_3_to_8"
+    },
+    {
+      "source": 3,
+      "target": 11,
+      "tensor_size": 5238,
+      "tensor_name": "tensor_3_to_11"
+    },
+    {
+      "source": 3,
+      "target": 15,
+      "tensor_size": 4251,
+      "tensor_name": "tensor_3_to_15"
+    },
+    {
+      "source": 3,
+      "target": 16,
+      "tensor_size": 3769,
+      "tensor_name": "tensor_3_to_16"
+    },
+    {
+      "source": 3,
+      "target": 19,
+      "tensor_size": 7115,
+      "tensor_name": "tensor_3_to_19"
+    },
+    {
+      "source": 3,
+      "target": 25,
+      "tensor_size": 4890,
+      "tensor_name": "tensor_3_to_25"
+    },
+    {
+      "source": 3,
+      "target": 27,
+      "tensor_size": 6842,
+      "tensor_name": "tensor_3_to_27"
+    },
+    {
+      "source": 3,
+      "target": 28,
+      "tensor_size": 3246,
+      "tensor_name": "tensor_3_to_28"
+    },
+    {
+      "source": 3,
+      "target": 29,
+      "tensor_size": 3816,
+      "tensor_name": "tensor_3_to_29"
+    },
+    {
+      "source": 4,
+      "target": 5,
+      "tensor_size": 5087,
+      "tensor_name": "tensor_4_to_5"
+    },
+    {
+      "source": 4,
+      "target": 7,
+      "tensor_size": 2548,
+      "tensor_name": "tensor_4_to_7"
+    },
+    {
+      "source": 4,
+      "target": 8,
+      "tensor_size": 9248,
+      "tensor_name": "tensor_4_to_8"
+    },
+    {
+      "source": 4,
+      "target": 9,
+      "tensor_size": 7222,
+      "tensor_name": "tensor_4_to_9"
+    },
+    {
+      "source": 4,
+      "target": 10,
+      "tensor_size": 5049,
+      "tensor_name": "tensor_4_to_10"
+    },
+    {
+      "source": 4,
+      "target": 14,
+      "tensor_size": 3590,
+      "tensor_name": "tensor_4_to_14"
+    },
+    {
+      "source": 4,
+      "target": 17,
+      "tensor_size": 3827,
+      "tensor_name": "tensor_4_to_17"
+    },
+    {
+      "source": 4,
+      "target": 19,
+      "tensor_size": 4733,
+      "tensor_name": "tensor_4_to_19"
+    },
+    {
+      "source": 4,
+      "target": 20,
+      "tensor_size": 7179,
+      "tensor_name": "tensor_4_to_20"
+    },
+    {
+      "source": 4,
+      "target": 24,
+      "tensor_size": 1743,
+      "tensor_name": "tensor_4_to_24"
+    },
+    {
+      "source": 4,
+      "target": 25,
+      "tensor_size": 7540,
+      "tensor_name": "tensor_4_to_25"
+    },
+    {
+      "source": 4,
+      "target": 26,
+      "tensor_size": 5603,
+      "tensor_name": "tensor_4_to_26"
+    },
+    {
+      "source": 5,
+      "target": 7,
+      "tensor_size": 1996,
+      "tensor_name": "tensor_5_to_7"
+    },
+    {
+      "source": 5,
+      "target": 8,
+      "tensor_size": 4742,
+      "tensor_name": "tensor_5_to_8"
+    },
+    {
+      "source": 5,
+      "target": 9,
+      "tensor_size": 8419,
+      "tensor_name": "tensor_5_to_9"
+    },
+    {
+      "source": 5,
+      "target": 10,
+      "tensor_size": 5426,
+      "tensor_name": "tensor_5_to_10"
+    },
+    {
+      "source": 5,
+      "target": 11,
+      "tensor_size": 5576,
+      "tensor_name": "tensor_5_to_11"
+    },
+    {
+      "source": 5,
+      "target": 15,
+      "tensor_size": 3231,
+      "tensor_name": "tensor_5_to_15"
+    },
+    {
+      "source": 5,
+      "target": 19,
+      "tensor_size": 5450,
+      "tensor_name": "tensor_5_to_19"
+    },
+    {
+      "source": 5,
+      "target": 20,
+      "tensor_size": 7943,
+      "tensor_name": "tensor_5_to_20"
+    },
+    {
+      "source": 5,
+      "target": 21,
+      "tensor_size": 9859,
+      "tensor_name": "tensor_5_to_21"
+    },
+    {
+      "source": 5,
+      "target": 22,
+      "tensor_size": 9410,
+      "tensor_name": "tensor_5_to_22"
+    },
+    {
+      "source": 5,
+      "target": 23,
+      "tensor_size": 9704,
+      "tensor_name": "tensor_5_to_23"
+    },
+    {
+      "source": 5,
+      "target": 25,
+      "tensor_size": 3228,
+      "tensor_name": "tensor_5_to_25"
+    },
+    {
+      "source": 6,
+      "target": 8,
+      "tensor_size": 6369,
+      "tensor_name": "tensor_6_to_8"
+    },
+    {
+      "source": 6,
+      "target": 9,
+      "tensor_size": 4300,
+      "tensor_name": "tensor_6_to_9"
+    },
+    {
+      "source": 6,
+      "target": 12,
+      "tensor_size": 2126,
+      "tensor_name": "tensor_6_to_12"
+    },
+    {
+      "source": 6,
+      "target": 17,
+      "tensor_size": 6267,
+      "tensor_name": "tensor_6_to_17"
+    },
+    {
+      "source": 6,
+      "target": 19,
+      "tensor_size": 7638,
+      "tensor_name": "tensor_6_to_19"
+    },
+    {
+      "source": 6,
+      "target": 20,
+      "tensor_size": 9731,
+      "tensor_name": "tensor_6_to_20"
+    },
+    {
+      "source": 6,
+      "target": 26,
+      "tensor_size": 6247,
+      "tensor_name": "tensor_6_to_26"
+    },
+    {
+      "source": 6,
+      "target": 27,
+      "tensor_size": 9608,
+      "tensor_name": "tensor_6_to_27"
+    },
+    {
+      "source": 7,
+      "target": 8,
+      "tensor_size": 1654,
+      "tensor_name": "tensor_7_to_8"
+    },
+    {
+      "source": 7,
+      "target": 9,
+      "tensor_size": 10195,
+      "tensor_name": "tensor_7_to_9"
+    },
+    {
+      "source": 7,
+      "target": 10,
+      "tensor_size": 7707,
+      "tensor_name": "tensor_7_to_10"
+    },
+    {
+      "source": 7,
+      "target": 14,
+      "tensor_size": 1301,
+      "tensor_name": "tensor_7_to_14"
+    },
+    {
+      "source": 7,
+      "target": 15,
+      "tensor_size": 1256,
+      "tensor_name": "tensor_7_to_15"
+    },
+    {
+      "source": 7,
+      "target": 16,
+      "tensor_size": 6714,
+      "tensor_name": "tensor_7_to_16"
+    },
+    {
+      "source": 7,
+      "target": 19,
+      "tensor_size": 8683,
+      "tensor_name": "tensor_7_to_19"
+    },
+    {
+      "source": 7,
+      "target": 21,
+      "tensor_size": 1049,
+      "tensor_name": "tensor_7_to_21"
+    },
+    {
+      "source": 7,
+      "target": 26,
+      "tensor_size": 8492,
+      "tensor_name": "tensor_7_to_26"
+    },
+    {
+      "source": 7,
+      "target": 28,
+      "tensor_size": 7434,
+      "tensor_name": "tensor_7_to_28"
+    },
+    {
+      "source": 8,
+      "target": 10,
+      "tensor_size": 9676,
+      "tensor_name": "tensor_8_to_10"
+    },
+    {
+      "source": 8,
+      "target": 14,
+      "tensor_size": 4788,
+      "tensor_name": "tensor_8_to_14"
+    },
+    {
+      "source": 8,
+      "target": 16,
+      "tensor_size": 7623,
+      "tensor_name": "tensor_8_to_16"
+    },
+    {
+      "source": 8,
+      "target": 17,
+      "tensor_size": 6126,
+      "tensor_name": "tensor_8_to_17"
+    },
+    {
+      "source": 8,
+      "target": 18,
+      "tensor_size": 8030,
+      "tensor_name": "tensor_8_to_18"
+    },
+    {
+      "source": 8,
+      "target": 21,
+      "tensor_size": 4507,
+      "tensor_name": "tensor_8_to_21"
+    },
+    {
+      "source": 8,
+      "target": 22,
+      "tensor_size": 3018,
+      "tensor_name": "tensor_8_to_22"
+    },
+    {
+      "source": 8,
+      "target": 25,
+      "tensor_size": 9706,
+      "tensor_name": "tensor_8_to_25"
+    },
+    {
+      "source": 8,
+      "target": 26,
+      "tensor_size": 2096,
+      "tensor_name": "tensor_8_to_26"
+    },
+    {
+      "source": 9,
+      "target": 11,
+      "tensor_size": 7731,
+      "tensor_name": "tensor_9_to_11"
+    },
+    {
+      "source": 9,
+      "target": 12,
+      "tensor_size": 1239,
+      "tensor_name": "tensor_9_to_12"
+    },
+    {
+      "source": 9,
+      "target": 14,
+      "tensor_size": 8629,
+      "tensor_name": "tensor_9_to_14"
+    },
+    {
+      "source": 9,
+      "target": 15,
+      "tensor_size": 3630,
+      "tensor_name": "tensor_9_to_15"
+    },
+    {
+      "source": 9,
+      "target": 16,
+      "tensor_size": 9374,
+      "tensor_name": "tensor_9_to_16"
+    },
+    {
+      "source": 9,
+      "target": 17,
+      "tensor_size": 5805,
+      "tensor_name": "tensor_9_to_17"
+    },
+    {
+      "source": 9,
+      "target": 18,
+      "tensor_size": 4337,
+      "tensor_name": "tensor_9_to_18"
+    },
+    {
+      "source": 9,
+      "target": 21,
+      "tensor_size": 8787,
+      "tensor_name": "tensor_9_to_21"
+    },
+    {
+      "source": 9,
+      "target": 23,
+      "tensor_size": 6963,
+      "tensor_name": "tensor_9_to_23"
+    },
+    {
+      "source": 9,
+      "target": 24,
+      "tensor_size": 3319,
+      "tensor_name": "tensor_9_to_24"
+    },
+    {
+      "source": 9,
+      "target": 25,
+      "tensor_size": 6709,
+      "tensor_name": "tensor_9_to_25"
+    },
+    {
+      "source": 9,
+      "target": 26,
+      "tensor_size": 2720,
+      "tensor_name": "tensor_9_to_26"
+    },
+    {
+      "source": 9,
+      "target": 27,
+      "tensor_size": 2970,
+      "tensor_name": "tensor_9_to_27"
+    },
+    {
+      "source": 9,
+      "target": 29,
+      "tensor_size": 3807,
+      "tensor_name": "tensor_9_to_29"
+    },
+    {
+      "source": 10,
+      "target": 11,
+      "tensor_size": 4668,
+      "tensor_name": "tensor_10_to_11"
+    },
+    {
+      "source": 10,
+      "target": 12,
+      "tensor_size": 6265,
+      "tensor_name": "tensor_10_to_12"
+    },
+    {
+      "source": 10,
+      "target": 13,
+      "tensor_size": 7444,
+      "tensor_name": "tensor_10_to_13"
+    },
+    {
+      "source": 10,
+      "target": 14,
+      "tensor_size": 8581,
+      "tensor_name": "tensor_10_to_14"
+    },
+    {
+      "source": 10,
+      "target": 17,
+      "tensor_size": 3669,
+      "tensor_name": "tensor_10_to_17"
+    },
+    {
+      "source": 10,
+      "target": 19,
+      "tensor_size": 7613,
+      "tensor_name": "tensor_10_to_19"
+    },
+    {
+      "source": 10,
+      "target": 21,
+      "tensor_size": 7377,
+      "tensor_name": "tensor_10_to_21"
+    },
+    {
+      "source": 10,
+      "target": 22,
+      "tensor_size": 2956,
+      "tensor_name": "tensor_10_to_22"
+    },
+    {
+      "source": 10,
+      "target": 23,
+      "tensor_size": 2781,
+      "tensor_name": "tensor_10_to_23"
+    },
+    {
+      "source": 10,
+      "target": 24,
+      "tensor_size": 6109,
+      "tensor_name": "tensor_10_to_24"
+    },
+    {
+      "source": 10,
+      "target": 28,
+      "tensor_size": 6661,
+      "tensor_name": "tensor_10_to_28"
+    },
+    {
+      "source": 11,
+      "target": 12,
+      "tensor_size": 2140,
+      "tensor_name": "tensor_11_to_12"
+    },
+    {
+      "source": 11,
+      "target": 13,
+      "tensor_size": 1516,
+      "tensor_name": "tensor_11_to_13"
+    },
+    {
+      "source": 11,
+      "target": 14,
+      "tensor_size": 9835,
+      "tensor_name": "tensor_11_to_14"
+    },
+    {
+      "source": 11,
+      "target": 15,
+      "tensor_size": 8912,
+      "tensor_name": "tensor_11_to_15"
+    },
+    {
+      "source": 11,
+      "target": 19,
+      "tensor_size": 7498,
+      "tensor_name": "tensor_11_to_19"
+    },
+    {
+      "source": 11,
+      "target": 21,
+      "tensor_size": 5982,
+      "tensor_name": "tensor_11_to_21"
+    },
+    {
+      "source": 11,
+      "target": 22,
+      "tensor_size": 3767,
+      "tensor_name": "tensor_11_to_22"
+    },
+    {
+      "source": 11,
+      "target": 23,
+      "tensor_size": 8890,
+      "tensor_name": "tensor_11_to_23"
+    },
+    {
+      "source": 11,
+      "target": 24,
+      "tensor_size": 8184,
+      "tensor_name": "tensor_11_to_24"
+    },
+    {
+      "source": 11,
+      "target": 25,
+      "tensor_size": 6475,
+      "tensor_name": "tensor_11_to_25"
+    },
+    {
+      "source": 11,
+      "target": 27,
+      "tensor_size": 6282,
+      "tensor_name": "tensor_11_to_27"
+    },
+    {
+      "source": 11,
+      "target": 29,
+      "tensor_size": 9572,
+      "tensor_name": "tensor_11_to_29"
+    },
+    {
+      "source": 12,
+      "target": 14,
+      "tensor_size": 8210,
+      "tensor_name": "tensor_12_to_14"
+    },
+    {
+      "source": 12,
+      "target": 15,
+      "tensor_size": 7126,
+      "tensor_name": "tensor_12_to_15"
+    },
+    {
+      "source": 12,
+      "target": 17,
+      "tensor_size": 10085,
+      "tensor_name": "tensor_12_to_17"
+    },
+    {
+      "source": 12,
+      "target": 18,
+      "tensor_size": 10101,
+      "tensor_name": "tensor_12_to_18"
+    },
+    {
+      "source": 12,
+      "target": 22,
+      "tensor_size": 1643,
+      "tensor_name": "tensor_12_to_22"
+    },
+    {
+      "source": 12,
+      "target": 24,
+      "tensor_size": 1906,
+      "tensor_name": "tensor_12_to_24"
+    },
+    {
+      "source": 12,
+      "target": 27,
+      "tensor_size": 10012,
+      "tensor_name": "tensor_12_to_27"
+    },
+    {
+      "source": 13,
+      "target": 18,
+      "tensor_size": 4666,
+      "tensor_name": "tensor_13_to_18"
+    },
+    {
+      "source": 13,
+      "target": 19,
+      "tensor_size": 2320,
+      "tensor_name": "tensor_13_to_19"
+    },
+    {
+      "source": 13,
+      "target": 20,
+      "tensor_size": 9460,
+      "tensor_name": "tensor_13_to_20"
+    },
+    {
+      "source": 13,
+      "target": 23,
+      "tensor_size": 3919,
+      "tensor_name": "tensor_13_to_23"
+    },
+    {
+      "source": 13,
+      "target": 26,
+      "tensor_size": 7617,
+      "tensor_name": "tensor_13_to_26"
+    },
+    {
+      "source": 13,
+      "target": 27,
+      "tensor_size": 1953,
+      "tensor_name": "tensor_13_to_27"
+    },
+    {
+      "source": 14,
+      "target": 15,
+      "tensor_size": 6390,
+      "tensor_name": "tensor_14_to_15"
+    },
+    {
+      "source": 14,
+      "target": 16,
+      "tensor_size": 9735,
+      "tensor_name": "tensor_14_to_16"
+    },
+    {
+      "source": 14,
+      "target": 18,
+      "tensor_size": 4236,
+      "tensor_name": "tensor_14_to_18"
+    },
+    {
+      "source": 14,
+      "target": 19,
+      "tensor_size": 3433,
+      "tensor_name": "tensor_14_to_19"
+    },
+    {
+      "source": 14,
+      "target": 20,
+      "tensor_size": 9223,
+      "tensor_name": "tensor_14_to_20"
+    },
+    {
+      "source": 14,
+      "target": 21,
+      "tensor_size": 4447,
+      "tensor_name": "tensor_14_to_21"
+    },
+    {
+      "source": 14,
+      "target": 22,
+      "tensor_size": 8000,
+      "tensor_name": "tensor_14_to_22"
+    },
+    {
+      "source": 14,
+      "target": 23,
+      "tensor_size": 8618,
+      "tensor_name": "tensor_14_to_23"
+    },
+    {
+      "source": 14,
+      "target": 25,
+      "tensor_size": 6182,
+      "tensor_name": "tensor_14_to_25"
+    },
+    {
+      "source": 14,
+      "target": 26,
+      "tensor_size": 4691,
+      "tensor_name": "tensor_14_to_26"
+    },
+    {
+      "source": 14,
+      "target": 27,
+      "tensor_size": 6997,
+      "tensor_name": "tensor_14_to_27"
+    },
+    {
+      "source": 15,
+      "target": 16,
+      "tensor_size": 7260,
+      "tensor_name": "tensor_15_to_16"
+    },
+    {
+      "source": 15,
+      "target": 18,
+      "tensor_size": 9301,
+      "tensor_name": "tensor_15_to_18"
+    },
+    {
+      "source": 15,
+      "target": 19,
+      "tensor_size": 3492,
+      "tensor_name": "tensor_15_to_19"
+    },
+    {
+      "source": 15,
+      "target": 20,
+      "tensor_size": 7241,
+      "tensor_name": "tensor_15_to_20"
+    },
+    {
+      "source": 15,
+      "target": 23,
+      "tensor_size": 4643,
+      "tensor_name": "tensor_15_to_23"
+    },
+    {
+      "source": 15,
+      "target": 24,
+      "tensor_size": 2660,
+      "tensor_name": "tensor_15_to_24"
+    },
+    {
+      "source": 15,
+      "target": 27,
+      "tensor_size": 9179,
+      "tensor_name": "tensor_15_to_27"
+    },
+    {
+      "source": 16,
+      "target": 17,
+      "tensor_size": 4607,
+      "tensor_name": "tensor_16_to_17"
+    },
+    {
+      "source": 16,
+      "target": 19,
+      "tensor_size": 5033,
+      "tensor_name": "tensor_16_to_19"
+    },
+    {
+      "source": 16,
+      "target": 20,
+      "tensor_size": 4350,
+      "tensor_name": "tensor_16_to_20"
+    },
+    {
+      "source": 16,
+      "target": 22,
+      "tensor_size": 9172,
+      "tensor_name": "tensor_16_to_22"
+    },
+    {
+      "source": 16,
+      "target": 23,
+      "tensor_size": 3241,
+      "tensor_name": "tensor_16_to_23"
+    },
+    {
+      "source": 16,
+      "target": 24,
+      "tensor_size": 5991,
+      "tensor_name": "tensor_16_to_24"
+    },
+    {
+      "source": 16,
+      "target": 25,
+      "tensor_size": 3393,
+      "tensor_name": "tensor_16_to_25"
+    },
+    {
+      "source": 16,
+      "target": 27,
+      "tensor_size": 4662,
+      "tensor_name": "tensor_16_to_27"
+    },
+    {
+      "source": 16,
+      "target": 28,
+      "tensor_size": 10159,
+      "tensor_name": "tensor_16_to_28"
+    },
+    {
+      "source": 16,
+      "target": 29,
+      "tensor_size": 6746,
+      "tensor_name": "tensor_16_to_29"
+    },
+    {
+      "source": 17,
+      "target": 20,
+      "tensor_size": 5468,
+      "tensor_name": "tensor_17_to_20"
+    },
+    {
+      "source": 17,
+      "target": 23,
+      "tensor_size": 8642,
+      "tensor_name": "tensor_17_to_23"
+    },
+    {
+      "source": 17,
+      "target": 24,
+      "tensor_size": 4971,
+      "tensor_name": "tensor_17_to_24"
+    },
+    {
+      "source": 17,
+      "target": 25,
+      "tensor_size": 2700,
+      "tensor_name": "tensor_17_to_25"
+    },
+    {
+      "source": 17,
+      "target": 26,
+      "tensor_size": 2220,
+      "tensor_name": "tensor_17_to_26"
+    },
+    {
+      "source": 17,
+      "target": 27,
+      "tensor_size": 3811,
+      "tensor_name": "tensor_17_to_27"
+    },
+    {
+      "source": 17,
+      "target": 29,
+      "tensor_size": 8456,
+      "tensor_name": "tensor_17_to_29"
+    },
+    {
+      "source": 18,
+      "target": 19,
+      "tensor_size": 8951,
+      "tensor_name": "tensor_18_to_19"
+    },
+    {
+      "source": 18,
+      "target": 21,
+      "tensor_size": 4342,
+      "tensor_name": "tensor_18_to_21"
+    },
+    {
+      "source": 18,
+      "target": 22,
+      "tensor_size": 9882,
+      "tensor_name": "tensor_18_to_22"
+    },
+    {
+      "source": 18,
+      "target": 23,
+      "tensor_size": 7713,
+      "tensor_name": "tensor_18_to_23"
+    },
+    {
+      "source": 18,
+      "target": 26,
+      "tensor_size": 3200,
+      "tensor_name": "tensor_18_to_26"
+    },
+    {
+      "source": 18,
+      "target": 29,
+      "tensor_size": 4767,
+      "tensor_name": "tensor_18_to_29"
+    },
+    {
+      "source": 19,
+      "target": 20,
+      "tensor_size": 9816,
+      "tensor_name": "tensor_19_to_20"
+    },
+    {
+      "source": 19,
+      "target": 22,
+      "tensor_size": 5446,
+      "tensor_name": "tensor_19_to_22"
+    },
+    {
+      "source": 19,
+      "target": 23,
+      "tensor_size": 4848,
+      "tensor_name": "tensor_19_to_23"
+    },
+    {
+      "source": 19,
+      "target": 24,
+      "tensor_size": 10195,
+      "tensor_name": "tensor_19_to_24"
+    },
+    {
+      "source": 19,
+      "target": 26,
+      "tensor_size": 3475,
+      "tensor_name": "tensor_19_to_26"
+    },
+    {
+      "source": 19,
+      "target": 29,
+      "tensor_size": 1652,
+      "tensor_name": "tensor_19_to_29"
+    },
+    {
+      "source": 20,
+      "target": 22,
+      "tensor_size": 8802,
+      "tensor_name": "tensor_20_to_22"
+    },
+    {
+      "source": 20,
+      "target": 23,
+      "tensor_size": 4720,
+      "tensor_name": "tensor_20_to_23"
+    },
+    {
+      "source": 20,
+      "target": 24,
+      "tensor_size": 4698,
+      "tensor_name": "tensor_20_to_24"
+    },
+    {
+      "source": 20,
+      "target": 25,
+      "tensor_size": 4953,
+      "tensor_name": "tensor_20_to_25"
+    },
+    {
+      "source": 20,
+      "target": 26,
+      "tensor_size": 3789,
+      "tensor_name": "tensor_20_to_26"
+    },
+    {
+      "source": 20,
+      "target": 28,
+      "tensor_size": 5393,
+      "tensor_name": "tensor_20_to_28"
+    },
+    {
+      "source": 20,
+      "target": 29,
+      "tensor_size": 9331,
+      "tensor_name": "tensor_20_to_29"
+    },
+    {
+      "source": 21,
+      "target": 26,
+      "tensor_size": 5980,
+      "tensor_name": "tensor_21_to_26"
+    },
+    {
+      "source": 21,
+      "target": 28,
+      "tensor_size": 1716,
+      "tensor_name": "tensor_21_to_28"
+    },
+    {
+      "source": 22,
+      "target": 26,
+      "tensor_size": 4186,
+      "tensor_name": "tensor_22_to_26"
+    },
+    {
+      "source": 22,
+      "target": 27,
+      "tensor_size": 2129,
+      "tensor_name": "tensor_22_to_27"
+    },
+    {
+      "source": 22,
+      "target": 29,
+      "tensor_size": 4032,
+      "tensor_name": "tensor_22_to_29"
+    },
+    {
+      "source": 23,
+      "target": 25,
+      "tensor_size": 3185,
+      "tensor_name": "tensor_23_to_25"
+    },
+    {
+      "source": 23,
+      "target": 27,
+      "tensor_size": 9369,
+      "tensor_name": "tensor_23_to_27"
+    },
+    {
+      "source": 23,
+      "target": 28,
+      "tensor_size": 4723,
+      "tensor_name": "tensor_23_to_28"
+    },
+    {
+      "source": 24,
+      "target": 25,
+      "tensor_size": 4810,
+      "tensor_name": "tensor_24_to_25"
+    },
+    {
+      "source": 24,
+      "target": 26,
+      "tensor_size": 5224,
+      "tensor_name": "tensor_24_to_26"
+    },
+    {
+      "source": 24,
+      "target": 27,
+      "tensor_size": 2937,
+      "tensor_name": "tensor_24_to_27"
+    },
+    {
+      "source": 24,
+      "target": 29,
+      "tensor_size": 6544,
+      "tensor_name": "tensor_24_to_29"
+    },
+    {
+      "source": 25,
+      "target": 28,
+      "tensor_size": 2796,
+      "tensor_name": "tensor_25_to_28"
+    },
+    {
+      "source": 25,
+      "target": 29,
+      "tensor_size": 3804,
+      "tensor_name": "tensor_25_to_29"
+    },
+    {
+      "source": 26,
+      "target": 27,
+      "tensor_size": 8447,
+      "tensor_name": "tensor_26_to_27"
+    },
+    {
+      "source": 26,
+      "target": 28,
+      "tensor_size": 3895,
+      "tensor_name": "tensor_26_to_28"
+    }
+  ]
+}
