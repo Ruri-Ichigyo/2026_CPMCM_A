@@ -1,7 +1,0 @@
-﻿cache_hit_rate,case,cores,extra_traffic_bytes,l2_speedup_same_plan,makespan_cycles,peak_L1_bytes,peak_UB_bytes,problem,reduction_vs_topological_pct,scheduled_copy_bytes,selected_candidate,spill_bytes,topological_cycles
-,case_001,2,1152,,116868,13440,8192,1,22.9473934055501,1640704,cabp_N,0,151673
-,case_001,2,1152,,116868,13440,8192,2,21.77038777436392,1640704,cabp_2N,0,149391
-0.0,case_001,2,1152,1.0,116868,13440,8192,3,,1640704,cabp_2N,0,
-,case_002,2,43008,,134046,7680,10752,1,10.111048523376521,1267200,cabp_2N,0,149124
-,case_002,2,21504,,132232,7680,23040,2,6.324737886086707,1245696,cabp_3N,0,141160
-0.0,case_002,2,21504,1.0,132232,7680,23040,3,,1245696,cabp_3N,0,
