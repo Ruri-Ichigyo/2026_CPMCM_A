@@ -1,0 +1,109 @@
+{
+  "case": "case_014",
+  "cores": 1,
+  "rows": [
+    {
+      "case": "case_014",
+      "cores": 1,
+      "problem": 1,
+      "selected_candidate": "whole_graph",
+      "makespan_cycles": 17698626,
+      "extra_traffic_bytes": 71010720,
+      "scheduled_copy_bytes": 80943460,
+      "spill_bytes": 71010720,
+      "peak_L1_bytes": 524016,
+      "peak_UB_bytes": 132,
+      "cache_hit_rate": null
+    },
+    {
+      "case": "case_014",
+      "cores": 1,
+      "problem": 2,
+      "selected_candidate": "whole_graph",
+      "makespan_cycles": 17698626,
+      "extra_traffic_bytes": 71010720,
+      "scheduled_copy_bytes": 80943460,
+      "spill_bytes": 71010720,
+      "peak_L1_bytes": 524016,
+      "peak_UB_bytes": 132,
+      "cache_hit_rate": null
+    },
+    {
+      "case": "case_014",
+      "cores": 1,
+      "problem": 3,
+      "selected_candidate": "whole_graph",
+      "l2_speedup_same_plan": 1.0005101301883446,
+      "makespan_cycles": 17689602,
+      "extra_traffic_bytes": 71010720,
+      "scheduled_copy_bytes": 80943460,
+      "spill_bytes": 71010720,
+      "peak_L1_bytes": 524016,
+      "peak_UB_bytes": 132,
+      "cache_hit_rate": 0.12291025483195864
+    }
+  ],
+  "selection_audit": {
+    "p1_whole_graph": {
+      "candidate": "whole_graph",
+      "problem": 1,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": null,
+      "seconds": 708.2627736070426,
+      "makespan_cycles": 17698626,
+      "extra_traffic_bytes": 71010720,
+      "scheduled_copy_bytes": 80943460,
+      "spill_bytes": 71010720,
+      "peak_L1_bytes": 524016,
+      "peak_UB_bytes": 132,
+      "cache_hit_rate": null
+    },
+    "p2_whole_graph": {
+      "candidate": "whole_graph",
+      "problem": 2,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": null,
+      "seconds": 8.667529091995675,
+      "makespan_cycles": 17698626,
+      "extra_traffic_bytes": 71010720,
+      "scheduled_copy_bytes": 80943460,
+      "spill_bytes": 71010720,
+      "peak_L1_bytes": 524016,
+      "peak_UB_bytes": 132,
+      "cache_hit_rate": null
+    },
+    "p3_whole_graph": {
+      "candidate": "whole_graph",
+      "problem": 3,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": null,
+      "seconds": 9.18915986304637,
+      "makespan_cycles": 17689602,
+      "extra_traffic_bytes": 71010720,
+      "scheduled_copy_bytes": 80943460,
+      "spill_bytes": 71010720,
+      "peak_L1_bytes": 524016,
+      "peak_UB_bytes": 132,
+      "cache_hit_rate": 0.12291025483195864
+    }
+  },
+  "total_seconds": 728.8109692829894
+}

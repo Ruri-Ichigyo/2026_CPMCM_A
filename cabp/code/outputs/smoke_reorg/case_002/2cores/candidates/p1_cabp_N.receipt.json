@@ -1,0 +1,20 @@
+{
+  "candidate": "cabp_N",
+  "problem": 1,
+  "status": "ok",
+  "checks": {
+    "official_execution_validation": true,
+    "capacity_valid": true,
+    "traffic_accounting_valid": true,
+    "makespan_timeline_valid": true
+  },
+  "cached_from": null,
+  "seconds": 0.20252292702207342,
+  "makespan_cycles": 262354,
+  "extra_traffic_bytes": 9216,
+  "scheduled_copy_bytes": 1233408,
+  "spill_bytes": 0,
+  "peak_L1_bytes": 7680,
+  "peak_UB_bytes": 12288,
+  "cache_hit_rate": null
+}

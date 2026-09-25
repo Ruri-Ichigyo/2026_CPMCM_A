@@ -1,0 +1,20 @@
+{
+  "candidate": "topological64",
+  "problem": 1,
+  "status": "ok",
+  "checks": {
+    "official_execution_validation": true,
+    "capacity_valid": true,
+    "traffic_accounting_valid": true,
+    "makespan_timeline_valid": true
+  },
+  "cached_from": "/mnt/data/Projects/DataScience/Analysis/03-2026-CPMCM/04_solution/phase0_dns/results/phase0_official/case_002/topological_2cores.result.json",
+  "seconds": 0.04371083900332451,
+  "makespan_cycles": 149124,
+  "extra_traffic_bytes": 1026048,
+  "scheduled_copy_bytes": 2250240,
+  "spill_bytes": 0,
+  "peak_L1_bytes": 7680,
+  "peak_UB_bytes": 10752,
+  "cache_hit_rate": null
+}

@@ -1,0 +1,473 @@
+{
+  "case": "case_018",
+  "cores": 3,
+  "rows": [
+    {
+      "case": "case_018",
+      "cores": 3,
+      "problem": 1,
+      "selected_candidate": "cabp_2N",
+      "makespan_cycles": 332625,
+      "extra_traffic_bytes": 4861568,
+      "scheduled_copy_bytes": 6454416,
+      "spill_bytes": 45056,
+      "peak_L1_bytes": 524288,
+      "peak_UB_bytes": 65536,
+      "cache_hit_rate": null,
+      "topological_cycles": 902249,
+      "reduction_vs_topological_pct": 63.13379122614711
+    },
+    {
+      "case": "case_018",
+      "cores": 3,
+      "problem": 2,
+      "selected_candidate": "cabp_N_s2",
+      "makespan_cycles": 335064,
+      "extra_traffic_bytes": 3729408,
+      "scheduled_copy_bytes": 5322256,
+      "spill_bytes": 1261568,
+      "peak_L1_bytes": 524288,
+      "peak_UB_bytes": 65536,
+      "cache_hit_rate": null,
+      "topological_cycles": 920799,
+      "reduction_vs_topological_pct": 63.6116025321487
+    },
+    {
+      "case": "case_018",
+      "cores": 3,
+      "problem": 3,
+      "selected_candidate": "cabp_N_s2",
+      "l2_speedup_same_plan": 1.00404838888506,
+      "makespan_cycles": 333713,
+      "extra_traffic_bytes": 3729408,
+      "scheduled_copy_bytes": 5322256,
+      "spill_bytes": 1261568,
+      "peak_L1_bytes": 524288,
+      "peak_UB_bytes": 65536,
+      "cache_hit_rate": 0.5937733229813431
+    }
+  ],
+  "selection_audit": {
+    "p1_cabp_N": {
+      "candidate": "cabp_N",
+      "problem": 1,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": "/mnt/data/Projects/DataScience/Analysis/03-2026-CPMCM/A题_NPU多核调度/03_CABP新方案/code/outputs/stage1_pilot/case_018/3cores/candidates/cabp_N.result.json.gz",
+      "seconds": 0.0910920329624787,
+      "makespan_cycles": 341080,
+      "extra_traffic_bytes": 4020864,
+      "scheduled_copy_bytes": 5613712,
+      "spill_bytes": 1503232,
+      "peak_L1_bytes": 524288,
+      "peak_UB_bytes": 65536,
+      "cache_hit_rate": null
+    },
+    "p1_cabp_2N": {
+      "candidate": "cabp_2N",
+      "problem": 1,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": "/mnt/data/Projects/DataScience/Analysis/03-2026-CPMCM/A题_NPU多核调度/03_CABP新方案/code/outputs/stage1_pilot/case_018/3cores/candidates/cabp_2N.result.json.gz",
+      "seconds": 0.09741007798584178,
+      "makespan_cycles": 332625,
+      "extra_traffic_bytes": 4861568,
+      "scheduled_copy_bytes": 6454416,
+      "spill_bytes": 45056,
+      "peak_L1_bytes": 524288,
+      "peak_UB_bytes": 65536,
+      "cache_hit_rate": null
+    },
+    "p1_topological64": {
+      "candidate": "topological64",
+      "problem": 1,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": "/mnt/data/Projects/DataScience/Analysis/03-2026-CPMCM/A题_NPU多核调度/03_CABP新方案/code/outputs/stage1_pilot/case_018/3cores/candidates/topological64.result.json.gz",
+      "seconds": 0.1263855270226486,
+      "makespan_cycles": 902249,
+      "extra_traffic_bytes": 7033648,
+      "scheduled_copy_bytes": 8626496,
+      "spill_bytes": 0,
+      "peak_L1_bytes": 131072,
+      "peak_UB_bytes": 106496,
+      "cache_hit_rate": null
+    },
+    "p1_topo_48": {
+      "candidate": "topo_48",
+      "problem": 1,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": "/mnt/data/Projects/DataScience/Analysis/03-2026-CPMCM/A题_NPU多核调度/03_CABP新方案/code/outputs/stage1_pilot/case_018/3cores/candidates/topo_48.result.json.gz",
+      "seconds": 0.13454762200126424,
+      "makespan_cycles": 661993,
+      "extra_traffic_bytes": 8137008,
+      "scheduled_copy_bytes": 9729856,
+      "spill_bytes": 0,
+      "peak_L1_bytes": 122880,
+      "peak_UB_bytes": 73728,
+      "cache_hit_rate": null
+    },
+    "p1_cabp_3N": {
+      "candidate": "cabp_3N",
+      "problem": 1,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": "/mnt/data/Projects/DataScience/Analysis/03-2026-CPMCM/A题_NPU多核调度/03_CABP新方案/code/outputs/stage1_pilot/case_018/3cores/candidates/cabp_3N.result.json.gz",
+      "seconds": 0.11258697003358975,
+      "makespan_cycles": 336887,
+      "extra_traffic_bytes": 6507136,
+      "scheduled_copy_bytes": 8099984,
+      "spill_bytes": 0,
+      "peak_L1_bytes": 389120,
+      "peak_UB_bytes": 65536,
+      "cache_hit_rate": null
+    },
+    "p1_cabp_N_s2": {
+      "candidate": "cabp_N_s2",
+      "problem": 1,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": "/mnt/data/Projects/DataScience/Analysis/03-2026-CPMCM/A题_NPU多核调度/03_CABP新方案/code/outputs/stage1_pilot/case_018/3cores/candidates/cabp_N_s2.result.json.gz",
+      "seconds": 0.08755795797333121,
+      "makespan_cycles": 335064,
+      "extra_traffic_bytes": 3729408,
+      "scheduled_copy_bytes": 5322256,
+      "spill_bytes": 1261568,
+      "peak_L1_bytes": 524288,
+      "peak_UB_bytes": 65536,
+      "cache_hit_rate": null
+    },
+    "p1_cabp_N_s3": {
+      "candidate": "cabp_N_s3",
+      "problem": 1,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": "/mnt/data/Projects/DataScience/Analysis/03-2026-CPMCM/A题_NPU多核调度/03_CABP新方案/code/outputs/stage1_pilot/case_018/3cores/candidates/cabp_N_s3.result.json.gz",
+      "seconds": 0.08411260799039155,
+      "makespan_cycles": 337743,
+      "extra_traffic_bytes": 3304064,
+      "scheduled_copy_bytes": 4896912,
+      "spill_bytes": 774144,
+      "peak_L1_bytes": 524288,
+      "peak_UB_bytes": 65536,
+      "cache_hit_rate": null
+    },
+    "p1_cabp_2N_s2": {
+      "candidate": "cabp_2N_s2",
+      "problem": 1,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": "/mnt/data/Projects/DataScience/Analysis/03-2026-CPMCM/A题_NPU多核调度/03_CABP新方案/code/outputs/stage1_pilot/case_018/3cores/candidates/cabp_2N_s2.result.json.gz",
+      "seconds": 0.09994700999232009,
+      "makespan_cycles": 337097,
+      "extra_traffic_bytes": 4919296,
+      "scheduled_copy_bytes": 6512144,
+      "spill_bytes": 24576,
+      "peak_L1_bytes": 520192,
+      "peak_UB_bytes": 65536,
+      "cache_hit_rate": null
+    },
+    "p1_cabp_2N_i3": {
+      "candidate": "cabp_2N_i3",
+      "problem": 1,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": "/mnt/data/Projects/DataScience/Analysis/03-2026-CPMCM/A题_NPU多核调度/03_CABP新方案/code/outputs/stage1_pilot/case_018/3cores/candidates/cabp_2N_i3.result.json.gz",
+      "seconds": 0.09872616396751255,
+      "makespan_cycles": 332625,
+      "extra_traffic_bytes": 4861568,
+      "scheduled_copy_bytes": 6454416,
+      "spill_bytes": 45056,
+      "peak_L1_bytes": 524288,
+      "peak_UB_bytes": 65536,
+      "cache_hit_rate": null
+    },
+    "p1_cabp_2N_i10": {
+      "candidate": "cabp_2N_i10",
+      "problem": 1,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": "/mnt/data/Projects/DataScience/Analysis/03-2026-CPMCM/A题_NPU多核调度/03_CABP新方案/code/outputs/stage1_pilot/case_018/3cores/candidates/cabp_2N_i10.result.json.gz",
+      "seconds": 0.10078845295356587,
+      "makespan_cycles": 333261,
+      "extra_traffic_bytes": 5079040,
+      "scheduled_copy_bytes": 6671888,
+      "spill_bytes": 24576,
+      "peak_L1_bytes": 524288,
+      "peak_UB_bytes": 65536,
+      "cache_hit_rate": null
+    },
+    "p2_cabp_N": {
+      "candidate": "cabp_N",
+      "problem": 2,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": "/mnt/data/Projects/DataScience/Analysis/03-2026-CPMCM/A题_NPU多核调度/03_CABP新方案/code/outputs/stage2_p23/case_018/3cores/candidates/p2_cabp_N.result.json.gz",
+      "seconds": 0.06215081101981923,
+      "makespan_cycles": 341080,
+      "extra_traffic_bytes": 4020864,
+      "scheduled_copy_bytes": 5613712,
+      "spill_bytes": 1503232,
+      "peak_L1_bytes": 524288,
+      "peak_UB_bytes": 65536,
+      "cache_hit_rate": null
+    },
+    "p2_cabp_2N": {
+      "candidate": "cabp_2N",
+      "problem": 2,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": "/mnt/data/Projects/DataScience/Analysis/03-2026-CPMCM/A题_NPU多核调度/03_CABP新方案/code/outputs/stage2_p23/case_018/3cores/candidates/p2_cabp_2N.result.json.gz",
+      "seconds": 0.061971693008672446,
+      "makespan_cycles": 340246,
+      "extra_traffic_bytes": 3903104,
+      "scheduled_copy_bytes": 5495952,
+      "spill_bytes": 1385472,
+      "peak_L1_bytes": 524288,
+      "peak_UB_bytes": 65536,
+      "cache_hit_rate": null
+    },
+    "p2_topological64": {
+      "candidate": "topological64",
+      "problem": 2,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": "/mnt/data/Projects/DataScience/Analysis/03-2026-CPMCM/A题_NPU多核调度/03_CABP新方案/code/outputs/stage2_p23/case_018/3cores/candidates/p2_topological64.result.json.gz",
+      "seconds": 0.06528922100551426,
+      "makespan_cycles": 920799,
+      "extra_traffic_bytes": 1687804,
+      "scheduled_copy_bytes": 3280652,
+      "spill_bytes": 852012,
+      "peak_L1_bytes": 524288,
+      "peak_UB_bytes": 131072,
+      "cache_hit_rate": null
+    },
+    "p2_topo_48": {
+      "candidate": "topo_48",
+      "problem": 2,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": "/mnt/data/Projects/DataScience/Analysis/03-2026-CPMCM/A题_NPU多核调度/03_CABP新方案/code/outputs/stage2_p23/case_018/3cores/candidates/p2_topo_48.result.json.gz",
+      "seconds": 0.06939922797027975,
+      "makespan_cycles": 675105,
+      "extra_traffic_bytes": 2044648,
+      "scheduled_copy_bytes": 3637496,
+      "spill_bytes": 638976,
+      "peak_L1_bytes": 524288,
+      "peak_UB_bytes": 131072,
+      "cache_hit_rate": null
+    },
+    "p2_cabp_3N": {
+      "candidate": "cabp_3N",
+      "problem": 2,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": "/mnt/data/Projects/DataScience/Analysis/03-2026-CPMCM/A题_NPU多核调度/03_CABP新方案/code/outputs/stage2_p23/case_018/3cores/candidates/p2_cabp_3N.result.json.gz",
+      "seconds": 0.06381896702805534,
+      "makespan_cycles": 366014,
+      "extra_traffic_bytes": 4140032,
+      "scheduled_copy_bytes": 5732880,
+      "spill_bytes": 1766400,
+      "peak_L1_bytes": 524288,
+      "peak_UB_bytes": 65536,
+      "cache_hit_rate": null
+    },
+    "p2_cabp_N_s2": {
+      "candidate": "cabp_N_s2",
+      "problem": 2,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": "/mnt/data/Projects/DataScience/Analysis/03-2026-CPMCM/A题_NPU多核调度/03_CABP新方案/code/outputs/stage2_p23/case_018/3cores/candidates/p2_cabp_N_s2.result.json.gz",
+      "seconds": 0.06150663603330031,
+      "makespan_cycles": 335064,
+      "extra_traffic_bytes": 3729408,
+      "scheduled_copy_bytes": 5322256,
+      "spill_bytes": 1261568,
+      "peak_L1_bytes": 524288,
+      "peak_UB_bytes": 65536,
+      "cache_hit_rate": null
+    },
+    "p2_cabp_N_s3": {
+      "candidate": "cabp_N_s3",
+      "problem": 2,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": "/mnt/data/Projects/DataScience/Analysis/03-2026-CPMCM/A题_NPU多核调度/03_CABP新方案/code/outputs/stage2_p23/case_018/3cores/candidates/p2_cabp_N_s3.result.json.gz",
+      "seconds": 0.06044977100100368,
+      "makespan_cycles": 337743,
+      "extra_traffic_bytes": 3304064,
+      "scheduled_copy_bytes": 4896912,
+      "spill_bytes": 774144,
+      "peak_L1_bytes": 524288,
+      "peak_UB_bytes": 65536,
+      "cache_hit_rate": null
+    },
+    "p2_cabp_2N_s2": {
+      "candidate": "cabp_2N_s2",
+      "problem": 2,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": "/mnt/data/Projects/DataScience/Analysis/03-2026-CPMCM/A题_NPU多核调度/03_CABP新方案/code/outputs/stage2_p23/case_018/3cores/candidates/p2_cabp_2N_s2.result.json.gz",
+      "seconds": 0.07777003000956029,
+      "makespan_cycles": 348368,
+      "extra_traffic_bytes": 3766656,
+      "scheduled_copy_bytes": 5359504,
+      "spill_bytes": 1339776,
+      "peak_L1_bytes": 524288,
+      "peak_UB_bytes": 65536,
+      "cache_hit_rate": null
+    },
+    "p2_cabp_2N_i3": {
+      "candidate": "cabp_2N_i3",
+      "problem": 2,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": "/mnt/data/Projects/DataScience/Analysis/03-2026-CPMCM/A题_NPU多核调度/03_CABP新方案/code/outputs/stage2_p23/case_018/3cores/candidates/p2_cabp_2N_i3.result.json.gz",
+      "seconds": 0.06298164301551878,
+      "makespan_cycles": 340246,
+      "extra_traffic_bytes": 3903104,
+      "scheduled_copy_bytes": 5495952,
+      "spill_bytes": 1385472,
+      "peak_L1_bytes": 524288,
+      "peak_UB_bytes": 65536,
+      "cache_hit_rate": null
+    },
+    "p2_cabp_2N_i10": {
+      "candidate": "cabp_2N_i10",
+      "problem": 2,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": "/mnt/data/Projects/DataScience/Analysis/03-2026-CPMCM/A题_NPU多核调度/03_CABP新方案/code/outputs/stage2_p23/case_018/3cores/candidates/p2_cabp_2N_i10.result.json.gz",
+      "seconds": 0.06455287098651752,
+      "makespan_cycles": 359457,
+      "extra_traffic_bytes": 4567040,
+      "scheduled_copy_bytes": 6159888,
+      "spill_bytes": 2099200,
+      "peak_L1_bytes": 524288,
+      "peak_UB_bytes": 65536,
+      "cache_hit_rate": null
+    },
+    "p3_cabp_N_s2": {
+      "candidate": "cabp_N_s2",
+      "problem": 3,
+      "status": "ok",
+      "checks": {
+        "official_execution_validation": true,
+        "capacity_valid": true,
+        "traffic_accounting_valid": true,
+        "makespan_timeline_valid": true
+      },
+      "cached_from": null,
+      "seconds": 0.44162805401720107,
+      "makespan_cycles": 333713,
+      "extra_traffic_bytes": 3729408,
+      "scheduled_copy_bytes": 5322256,
+      "spill_bytes": 1261568,
+      "peak_L1_bytes": 524288,
+      "peak_UB_bytes": 65536,
+      "cache_hit_rate": 0.5937733229813431
+    }
+  },
+  "total_seconds": 2.78163142001722
+}

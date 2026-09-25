@@ -1,0 +1,648 @@
+{
+  "cabp_N": {
+    "seed": 0,
+    "merge": true,
+    "parts_factor": 1,
+    "partition": {
+      "edge_cut_weight": 6912,
+      "requested_parts": 3,
+      "initial_parts": 3,
+      "partition_compute_loads": [
+        748944,
+        688584,
+        703656
+      ],
+      "initial_max_mean_load": 1.049340925394548
+    },
+    "repair": {
+      "repaired": true,
+      "parts_before": 3,
+      "parts_after": 6
+    },
+    "merge_events": [
+      {
+        "pair": [
+          0,
+          4
+        ],
+        "bytes": 23040,
+        "accepted": false,
+        "memory_bound": {
+          "L1": 4018560,
+          "UB": 0
+        },
+        "combined_compute": 748944,
+        "reason": "conservative_capacity_bound"
+      }
+    ],
+    "scheduling": {
+      "upward_ranks": {
+        "5": 67721.6,
+        "4": 85470.4,
+        "3": 270580.8,
+        "2": 909496.0,
+        "1": 546099.2,
+        "0": 938139.2
+      },
+      "estimated_task_costs": {
+        "0": 666532.8,
+        "2": 637864.0,
+        "1": 546099.2,
+        "3": 184008.0,
+        "4": 85470.4,
+        "5": 67721.6
+      },
+      "predicted_core_finish": [
+        936211.2000000001,
+        919362.4,
+        546099.2
+      ],
+      "subgraphs_per_core": [
+        3,
+        2,
+        1
+      ],
+      "dependency_pairs": 6
+    }
+  },
+  "cabp_2N": {
+    "seed": 0,
+    "merge": true,
+    "parts_factor": 2,
+    "partition": {
+      "edge_cut_weight": 13824,
+      "requested_parts": 6,
+      "initial_parts": 6,
+      "partition_compute_loads": [
+        366936,
+        344304,
+        359352,
+        342984,
+        366936,
+        360672
+      ],
+      "initial_max_mean_load": 1.028223637015782
+    },
+    "repair": {
+      "repaired": true,
+      "parts_before": 6,
+      "parts_after": 12
+    },
+    "merge_events": [
+      {
+        "pair": [
+          2,
+          10
+        ],
+        "bytes": 43008,
+        "accepted": false,
+        "memory_bound": {
+          "L1": 1535616,
+          "UB": 0
+        },
+        "combined_compute": 359352,
+        "reason": "conservative_capacity_bound"
+      }
+    ],
+    "scheduling": {
+      "upward_ranks": {
+        "11": 134334.4,
+        "10": 159734.4,
+        "9": 266073.6,
+        "8": 238491.2,
+        "7": 266124.8,
+        "6": 291473.6,
+        "5": 479860.8,
+        "4": 290953.6,
+        "3": 290953.6,
+        "2": 477652.8,
+        "1": 290953.6,
+        "0": 290953.6
+      },
+      "estimated_task_costs": {
+        "0": 290953.6,
+        "3": 290953.6,
+        "4": 290953.6,
+        "2": 185128.0,
+        "7": 105313.6,
+        "10": 159734.4,
+        "5": 212736.0,
+        "8": 103105.6,
+        "11": 134334.4,
+        "6": 130688.0,
+        "9": 130688.0,
+        "1": 290953.6
+      },
+      "predicted_core_finish": [
+        769037.6,
+        710175.2,
+        847229.6
+      ],
+      "subgraphs_per_core": [
+        4,
+        4,
+        4
+      ],
+      "dependency_pairs": 10
+    }
+  },
+  "cabp_3N": {
+    "seed": 0,
+    "merge": true,
+    "parts_factor": 3,
+    "partition": {
+      "edge_cut_weight": 19200,
+      "requested_parts": 9,
+      "initial_parts": 9,
+      "partition_compute_loads": [
+        224184,
+        267648,
+        267648,
+        227952,
+        230664,
+        230760,
+        230712,
+        230664,
+        230952
+      ],
+      "initial_max_mean_load": 1.125
+    },
+    "repair": {
+      "repaired": true,
+      "parts_before": 9,
+      "parts_after": 18
+    },
+    "merge_events": [
+      {
+        "pair": [
+          3,
+          17
+        ],
+        "bytes": 23040,
+        "accepted": false,
+        "memory_bound": {
+          "L1": 1184640,
+          "UB": 0
+        },
+        "combined_compute": 217488,
+        "reason": "conservative_capacity_bound"
+      },
+      {
+        "pair": [
+          4,
+          12
+        ],
+        "bytes": 23040,
+        "accepted": false,
+        "memory_bound": {
+          "L1": 1603968,
+          "UB": 0
+        },
+        "combined_compute": 230664,
+        "reason": "conservative_capacity_bound"
+      },
+      {
+        "pair": [
+          5,
+          13
+        ],
+        "bytes": 23040,
+        "accepted": false,
+        "memory_bound": {
+          "L1": 1605504,
+          "UB": 0
+        },
+        "combined_compute": 230760,
+        "reason": "conservative_capacity_bound"
+      }
+    ],
+    "scheduling": {
+      "upward_ranks": {
+        "17": 93121.6,
+        "16": 149995.2,
+        "15": 101094.4,
+        "14": 109080.0,
+        "13": 93121.6,
+        "12": 93121.6,
+        "11": 166992.00000000003,
+        "10": 73646.4,
+        "9": 369112.0,
+        "8": 172054.40000000002,
+        "7": 505019.2,
+        "6": 497008.0,
+        "5": 512953.6,
+        "4": 512992.0,
+        "3": 295990.4,
+        "2": 290953.6,
+        "1": 290953.6,
+        "0": 475324.80000000005
+      },
+      "estimated_task_costs": {
+        "1": 290953.6,
+        "7": 134856.0,
+        "9": 258980.8,
+        "15": 101094.4,
+        "6": 126870.4,
+        "14": 109080.0,
+        "5": 142816.0,
+        "13": 93121.6,
+        "0": 105161.6,
+        "10": 73646.4,
+        "4": 142828.8,
+        "12": 93121.6,
+        "3": 122884.8,
+        "8": 4036.8,
+        "11": 15971.2,
+        "16": 55848.0,
+        "17": 93121.6,
+        "2": 290953.6
+      },
+      "predicted_core_finish": [
+        751283.2,
+        741532.7999999999,
+        764031.2
+      ],
+      "subgraphs_per_core": [
+        5,
+        5,
+        8
+      ],
+      "dependency_pairs": 21
+    }
+  },
+  "cabp_N_s2": {
+    "seed": 2,
+    "merge": true,
+    "parts_factor": 1,
+    "partition": {
+      "edge_cut_weight": 6912,
+      "requested_parts": 3,
+      "initial_parts": 3,
+      "partition_compute_loads": [
+        748944,
+        703656,
+        688584
+      ],
+      "initial_max_mean_load": 1.049340925394548
+    },
+    "repair": {
+      "repaired": true,
+      "parts_before": 3,
+      "parts_after": 6
+    },
+    "merge_events": [
+      {
+        "pair": [
+          0,
+          4
+        ],
+        "bytes": 23040,
+        "accepted": false,
+        "memory_bound": {
+          "L1": 4018560,
+          "UB": 0
+        },
+        "combined_compute": 748944,
+        "reason": "conservative_capacity_bound"
+      }
+    ],
+    "scheduling": {
+      "upward_ranks": {
+        "5": 67721.6,
+        "4": 85470.4,
+        "3": 270580.8,
+        "2": 546099.2,
+        "1": 909496.0,
+        "0": 938139.2
+      },
+      "estimated_task_costs": {
+        "1": 637864.0,
+        "3": 184008.0,
+        "5": 67721.6,
+        "2": 546099.2,
+        "0": 666532.8,
+        "4": 85470.4
+      },
+      "predicted_core_finish": [
+        936211.2000000001,
+        919362.4,
+        546099.2
+      ],
+      "subgraphs_per_core": [
+        3,
+        2,
+        1
+      ],
+      "dependency_pairs": 6
+    }
+  },
+  "cabp_N_s3": {
+    "seed": 3,
+    "merge": true,
+    "parts_factor": 1,
+    "partition": {
+      "edge_cut_weight": 6912,
+      "requested_parts": 3,
+      "initial_parts": 3,
+      "partition_compute_loads": [
+        748944,
+        703656,
+        688584
+      ],
+      "initial_max_mean_load": 1.049340925394548
+    },
+    "repair": {
+      "repaired": true,
+      "parts_before": 3,
+      "parts_after": 6
+    },
+    "merge_events": [
+      {
+        "pair": [
+          0,
+          4
+        ],
+        "bytes": 23040,
+        "accepted": false,
+        "memory_bound": {
+          "L1": 4018560,
+          "UB": 0
+        },
+        "combined_compute": 748944,
+        "reason": "conservative_capacity_bound"
+      }
+    ],
+    "scheduling": {
+      "upward_ranks": {
+        "5": 67721.6,
+        "4": 85470.4,
+        "3": 270580.8,
+        "2": 546099.2,
+        "1": 909496.0,
+        "0": 938139.2
+      },
+      "estimated_task_costs": {
+        "2": 546099.2,
+        "1": 637864.0,
+        "0": 666532.8,
+        "3": 184008.0,
+        "4": 85470.4,
+        "5": 67721.6
+      },
+      "predicted_core_finish": [
+        936211.2000000001,
+        919362.4,
+        546099.2
+      ],
+      "subgraphs_per_core": [
+        3,
+        2,
+        1
+      ],
+      "dependency_pairs": 6
+    }
+  },
+  "cabp_2N_s2": {
+    "seed": 2,
+    "merge": true,
+    "parts_factor": 2,
+    "partition": {
+      "edge_cut_weight": 14592,
+      "requested_parts": 6,
+      "initial_parts": 6,
+      "partition_compute_loads": [
+        356304,
+        366936,
+        347352,
+        342984,
+        360672,
+        366936
+      ],
+      "initial_max_mean_load": 1.028223637015782
+    },
+    "repair": {
+      "repaired": true,
+      "parts_before": 6,
+      "parts_after": 12
+    },
+    "merge_events": [
+      {
+        "pair": [
+          2,
+          10
+        ],
+        "bytes": 43008,
+        "accepted": false,
+        "memory_bound": {
+          "L1": 1401984,
+          "UB": 0
+        },
+        "combined_compute": 347352,
+        "reason": "conservative_capacity_bound"
+      }
+    ],
+    "scheduling": {
+      "upward_ranks": {
+        "11": 134334.4,
+        "10": 146132.8,
+        "9": 266073.6,
+        "8": 238491.2,
+        "7": 277872.0,
+        "6": 266073.6,
+        "5": 290953.6,
+        "4": 479860.8,
+        "3": 290953.6,
+        "2": 464051.2,
+        "1": 290953.6,
+        "0": 290953.6
+      },
+      "estimated_task_costs": {
+        "4": 212736.0,
+        "9": 130688.0,
+        "11": 134334.4,
+        "1": 290953.6,
+        "2": 185128.0,
+        "6": 118889.6,
+        "10": 146132.8,
+        "0": 290953.6,
+        "8": 103105.6,
+        "5": 290953.6,
+        "7": 130688.0,
+        "3": 290953.6
+      },
+      "predicted_core_finish": [
+        769012.0,
+        710175.2,
+        847229.6
+      ],
+      "subgraphs_per_core": [
+        4,
+        4,
+        4
+      ],
+      "dependency_pairs": 10
+    }
+  },
+  "cabp_2N_i3": {
+    "seed": 0,
+    "merge": true,
+    "parts_factor": 2,
+    "partition": {
+      "edge_cut_weight": 16128,
+      "requested_parts": 6,
+      "initial_parts": 6,
+      "partition_compute_loads": [
+        346968,
+        366936,
+        356688,
+        366936,
+        347424,
+        356232
+      ],
+      "initial_max_mean_load": 1.028223637015782
+    },
+    "repair": {
+      "repaired": true,
+      "parts_before": 6,
+      "parts_after": 12
+    },
+    "merge_events": [
+      {
+        "pair": [
+          2,
+          10
+        ],
+        "bytes": 43008,
+        "accepted": false,
+        "memory_bound": {
+          "L1": 1533312,
+          "UB": 0
+        },
+        "combined_compute": 356688,
+        "reason": "conservative_capacity_bound"
+      }
+    ],
+    "scheduling": {
+      "upward_ranks": {
+        "11": 134334.4,
+        "10": 159734.4,
+        "9": 254275.2,
+        "8": 266073.6,
+        "7": 291473.6,
+        "6": 269112.0,
+        "5": 290953.6,
+        "4": 464051.19999999995,
+        "3": 290953.6,
+        "2": 475062.4,
+        "1": 290953.6,
+        "0": 290953.6
+      },
+      "estimated_task_costs": {
+        "1": 290953.6,
+        "3": 290953.6,
+        "4": 196926.4,
+        "8": 130688.0,
+        "11": 134334.4,
+        "2": 182537.6,
+        "6": 108300.8,
+        "10": 159734.4,
+        "5": 290953.6,
+        "0": 290953.6,
+        "9": 118889.6,
+        "7": 130688.0
+      },
+      "predicted_core_finish": [
+        764213.6,
+        849804.8,
+        712795.2
+      ],
+      "subgraphs_per_core": [
+        4,
+        5,
+        3
+      ],
+      "dependency_pairs": 10
+    }
+  },
+  "cabp_2N_i10": {
+    "seed": 0,
+    "merge": true,
+    "parts_factor": 2,
+    "partition": {
+      "edge_cut_weight": 14592,
+      "requested_parts": 6,
+      "initial_parts": 6,
+      "partition_compute_loads": [
+        366936,
+        351024,
+        352632,
+        339144,
+        366936,
+        364512
+      ],
+      "initial_max_mean_load": 1.028223637015782
+    },
+    "repair": {
+      "repaired": true,
+      "parts_before": 6,
+      "parts_after": 12
+    },
+    "merge_events": [
+      {
+        "pair": [
+          2,
+          10
+        ],
+        "bytes": 43008,
+        "accepted": false,
+        "memory_bound": {
+          "L1": 1446528,
+          "UB": 0
+        },
+        "combined_compute": 352632,
+        "reason": "conservative_capacity_bound"
+      }
+    ],
+    "scheduling": {
+      "upward_ranks": {
+        "11": 165633.6,
+        "10": 134334.4,
+        "9": 297372.80000000005,
+        "8": 266124.8,
+        "7": 248401.6,
+        "6": 266073.6,
+        "5": 483552.00000000006,
+        "4": 290953.6,
+        "3": 290953.6,
+        "2": 469976.0,
+        "1": 290953.6,
+        "0": 290953.6
+      },
+      "estimated_task_costs": {
+        "0": 290953.6,
+        "5": 185128.0,
+        "9": 130688.0,
+        "11": 165633.6,
+        "8": 99414.4,
+        "1": 290953.6,
+        "4": 290953.6,
+        "2": 202851.2,
+        "6": 130688.0,
+        "10": 134334.4,
+        "3": 290953.6,
+        "7": 113016.0
+      },
+      "predicted_core_finish": [
+        772703.2,
+        706535.2,
+        847229.6
+      ],
+      "subgraphs_per_core": [
+        4,
+        4,
+        4
+      ],
+      "dependency_pairs": 10
+    }
+  }
+}

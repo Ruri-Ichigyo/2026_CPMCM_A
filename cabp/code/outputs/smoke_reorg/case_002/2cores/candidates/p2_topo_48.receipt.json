@@ -1,0 +1,20 @@
+{
+  "candidate": "topo_48",
+  "problem": 2,
+  "status": "ok",
+  "checks": {
+    "official_execution_validation": true,
+    "capacity_valid": true,
+    "traffic_accounting_valid": true,
+    "makespan_timeline_valid": true
+  },
+  "cached_from": null,
+  "seconds": 0.14500109700020403,
+  "makespan_cycles": 136958,
+  "extra_traffic_bytes": 362496,
+  "scheduled_copy_bytes": 1586688,
+  "spill_bytes": 52224,
+  "peak_L1_bytes": 7680,
+  "peak_UB_bytes": 130560,
+  "cache_hit_rate": null
+}

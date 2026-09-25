@@ -1,0 +1,12 @@
+{
+  "repository_snapshot": "74af33282955d930ac23923af033689bd4e6076d",
+  "original_files_verified": 343,
+  "original_files_modified": [],
+  "cases": 100,
+  "final_official_results": 1500,
+  "same_plan_l2_comparisons": 500,
+  "report_csv_verified": true,
+  "figure_source_verified": true,
+  "complete_100_cases": true,
+  "valid": true
+}
