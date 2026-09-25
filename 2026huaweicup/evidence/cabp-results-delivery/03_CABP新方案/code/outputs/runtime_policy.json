@@ -1,7 +1,0 @@
-{
-  "policy": "PyPy for problem 1 with >=2000 original ops; CPython otherwise",
-  "official_source_unchanged": true,
-  "verification": "reports/interpreter_equivalence.json",
-  "driver_sha256": "0db96f31cc3861587fc685be1157b22026d9690e65e730937a57b9b878ab2f60",
-  "interpreter_archive_sha256": "1410db3a7ae47603e2b7cbfd7ff6390b891b2e041c9eb4f1599f333677bccb3e"
-}
