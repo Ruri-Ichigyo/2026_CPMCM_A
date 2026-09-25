@@ -1,0 +1,120 @@
+{
+  "nodes": [
+    {
+      "id": 0,
+      "exec_time": 60,
+      "output_size": 9862,
+      "name": "op_0"
+    },
+    {
+      "id": 1,
+      "exec_time": 30,
+      "output_size": 6417,
+      "name": "op_1"
+    },
+    {
+      "id": 2,
+      "exec_time": 69,
+      "output_size": 9457,
+      "name": "op_2"
+    },
+    {
+      "id": 3,
+      "exec_time": 62,
+      "output_size": 8065,
+      "name": "op_3"
+    },
+    {
+      "id": 4,
+      "exec_time": 69,
+      "output_size": 1799,
+      "name": "op_4"
+    },
+    {
+      "id": 5,
+      "exec_time": 87,
+      "output_size": 4176,
+      "name": "op_5"
+    },
+    {
+      "id": 6,
+      "exec_time": 13,
+      "output_size": 4097,
+      "name": "op_6"
+    },
+    {
+      "id": 7,
+      "exec_time": 15,
+      "output_size": 4867,
+      "name": "op_7"
+    },
+    {
+      "id": 8,
+      "exec_time": 72,
+      "output_size": 7897,
+      "name": "op_8"
+    },
+    {
+      "id": 9,
+      "exec_time": 43,
+      "output_size": 5321,
+      "name": "op_9"
+    }
+  ],
+  "edges": [
+    {
+      "source": 0,
+      "target": 1,
+      "tensor_size": 9816,
+      "tensor_name": "tensor_0_to_1"
+    },
+    {
+      "source": 1,
+      "target": 2,
+      "tensor_size": 8537,
+      "tensor_name": "tensor_1_to_2"
+    },
+    {
+      "source": 2,
+      "target": 3,
+      "tensor_size": 7259,
+      "tensor_name": "tensor_2_to_3"
+    },
+    {
+      "source": 3,
+      "target": 4,
+      "tensor_size": 9250,
+      "tensor_name": "tensor_3_to_4"
+    },
+    {
+      "source": 4,
+      "target": 5,
+      "tensor_size": 2609,
+      "tensor_name": "tensor_4_to_5"
+    },
+    {
+      "source": 5,
+      "target": 6,
+      "tensor_size": 2045,
+      "tensor_name": "tensor_5_to_6"
+    },
+    {
+      "source": 6,
+      "target": 7,
+      "tensor_size": 9013,
+      "tensor_name": "tensor_6_to_7"
+    },
+    {
+      "source": 7,
+      "target": 8,
+      "tensor_size": 6699,
+      "tensor_name": "tensor_7_to_8"
+    },
+    {
+      "source": 8,
+      "target": 9,
+      "tensor_size": 2019,
+      "tensor_name": "tensor_8_to_9"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "official_evaluation": true,
+  "problem": 1,
+  "cases": 10,
+  "comparisons": 40,
+  "by_cores": {
+    "2": {
+      "mean_makespan_reduction_pct": -8.62764099708441,
+      "mean_memory_reduction_pct": -5.484620664367987,
+      "wins": 1,
+      "ties": 2,
+      "losses": 7,
+      "cases_meeting_both_thresholds": 0
+    },
+    "3": {
+      "mean_makespan_reduction_pct": -9.246087187656382,
+      "mean_memory_reduction_pct": -5.484620664367987,
+      "wins": 1,
+      "ties": 2,
+      "losses": 7,
+      "cases_meeting_both_thresholds": 0
+    },
+    "4": {
+      "mean_makespan_reduction_pct": -9.169435652187286,
+      "mean_memory_reduction_pct": -5.484620664367987,
+      "wins": 1,
+      "ties": 2,
+      "losses": 7,
+      "cases_meeting_both_thresholds": 0
+    },
+    "5": {
+      "mean_makespan_reduction_pct": -9.901271689423496,
+      "mean_memory_reduction_pct": -5.484620664367987,
+      "wins": 0,
+      "ties": 2,
+      "losses": 8,
+      "cases_meeting_both_thresholds": 0
+    }
+  },
+  "phase0_gate": "NOT_PASSED",
+  "gate_rule": "Each tested case/core: makespan reduction >=5%, memory proxy reduction >=10%; at least 10 cases",
+  "next_step": "Stop DNS expansion; review modeling mismatch and fallback"
+}
