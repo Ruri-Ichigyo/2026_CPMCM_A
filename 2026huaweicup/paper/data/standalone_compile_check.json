@@ -1,0 +1,10 @@
+{
+  "isolated_copy_without_parent_evidence": true,
+  "checks": {
+    "main.typ": true,
+    "supplementary_results.typ": true,
+    "cover.typ": true,
+    "working_toc_option": true
+  },
+  "after_final_mean_notation_fix": true
+}

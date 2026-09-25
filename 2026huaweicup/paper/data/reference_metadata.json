@@ -1,0 +1,315 @@
+{
+  "10.1145/344588.344618": {
+    "title": [
+      "Static scheduling algorithms for allocating directed task graphs to multiprocessors"
+    ],
+    "author": [
+      {
+        "given": "Yu-Kwong",
+        "family": "Kwok",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Univ. of Hong Kong, Hong Kong"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Ishfaq",
+        "family": "Ahmad",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Hong Kong Univ. of Science and Technology, Hong Kong"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "ACM Computing Surveys"
+    ],
+    "volume": "31",
+    "issue": "4",
+    "page": "406-471",
+    "published": {
+      "date-parts": [
+        [
+          1999,
+          12
+        ]
+      ]
+    },
+    "DOI": "10.1145/344588.344618",
+    "URL": "https://doi.org/10.1145/344588.344618"
+  },
+  "10.1147/sj.52.0078": {
+    "title": [
+      "A study of replacement algorithms for a virtual-storage computer"
+    ],
+    "author": [
+      {
+        "given": "L. A.",
+        "family": "Belady",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IBM Systems Journal"
+    ],
+    "volume": "5",
+    "issue": "2",
+    "page": "78-101",
+    "published": {
+      "date-parts": [
+        [
+          1966
+        ]
+      ]
+    },
+    "DOI": "10.1147/sj.52.0078",
+    "URL": "https://doi.org/10.1147/sj.52.0078"
+  },
+  "10.1109/71.993206": {
+    "title": [
+      "Performance-effective and low-complexity task scheduling for heterogeneous computing"
+    ],
+    "author": [
+      {
+        "given": "H.",
+        "family": "Topcuoglu",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "S.",
+        "family": "Hariri",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "family": "Min-You Wu",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Transactions on Parallel and Distributed Systems"
+    ],
+    "volume": "13",
+    "issue": "3",
+    "page": "260-274",
+    "published": {
+      "date-parts": [
+        [
+          2002,
+          3
+        ]
+      ]
+    },
+    "DOI": "10.1109/71.993206",
+    "URL": "https://doi.org/10.1109/71.993206"
+  },
+  "10.1137/S1064827595287997": {
+    "title": [
+      "A Fast and High Quality Multilevel Scheme for Partitioning Irregular Graphs"
+    ],
+    "author": [
+      {
+        "given": "George",
+        "family": "Karypis",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Vipin",
+        "family": "Kumar",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "SIAM Journal on Scientific Computing"
+    ],
+    "volume": "20",
+    "issue": "1",
+    "page": "359-392",
+    "published": {
+      "date-parts": [
+        [
+          1998,
+          1
+        ]
+      ]
+    },
+    "DOI": "10.1137/s1064827595287997",
+    "URL": "https://doi.org/10.1137/s1064827595287997"
+  },
+  "10.1016/j.jpdc.2022.12.008": {
+    "title": [
+      "Tensor slicing and optimization for multicore NPUs"
+    ],
+    "author": [
+      {
+        "given": "Rafael",
+        "family": "Sousa",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Marcio",
+        "family": "Pereira",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Yongin",
+        "family": "Kwon",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Taeho",
+        "family": "Kim",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Namsoon",
+        "family": "Jung",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Chang Soo",
+        "family": "Kim",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Michael",
+        "family": "Frank",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Guido",
+        "family": "Araujo",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Journal of Parallel and Distributed Computing"
+    ],
+    "volume": "175",
+    "issue": null,
+    "page": "66-79",
+    "published": {
+      "date-parts": [
+        [
+          2023,
+          5
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.jpdc.2022.12.008",
+    "URL": "https://doi.org/10.1016/j.jpdc.2022.12.008"
+  }
+}

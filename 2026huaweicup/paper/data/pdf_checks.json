@@ -1,0 +1,120 @@
+{
+  "paper_preview.pdf": {
+    "pages": 18,
+    "outside_safe_page_chars": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "footer_sequence": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "all_pages_have_text": true,
+    "body_starts_page_2": true,
+    "old_EEG_text_absent": true,
+    "figure_numbers": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "font_names": [
+      "LEWVIT+STSongti-SC-Bold",
+      "NDPUBZ+NewCMMath-Book",
+      "PNMMBP+STHeitiSC-Medium",
+      "UBHUOU+STSongti-SC-Regular"
+    ],
+    "first_title_sizes": [
+      16.0
+    ]
+  },
+  "supplementary_results.pdf": {
+    "pages": 15,
+    "outside_safe_page_chars": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "footer_sequence": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "all_pages_have_text": true,
+    "all_500_rendered_rows_match_csv": true
+  },
+  "cover_preview.pdf": {
+    "pages": 1,
+    "outside_safe_page_chars": [
+      0
+    ],
+    "footer_sequence": [
+      ""
+    ],
+    "all_pages_have_text": true
+  }
+}
