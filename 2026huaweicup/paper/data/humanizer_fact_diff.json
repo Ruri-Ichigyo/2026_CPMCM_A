@@ -1,0 +1,68 @@
+{
+  "scope": "4处冗余/过渡句；技术事实、数值、公式、引用、名称、限定性段落保持不变",
+  "changes": [
+    {
+      "file": "analysis.typ",
+      "before": "这样的比较将“选择方案的影响”与“加入缓存的影响”区分开。",
+      "after": "这一比较分别考察方案选择和加入缓存对执行性能的影响。"
+    },
+    {
+      "file": "problem1.typ",
+      "before": "计算路径、张量大小、边界位置和可用并行度各不相同，因此需要同时查看逐例结果和单候选负例。",
+      "after": "算例的计算路径、张量大小、边界位置和可用并行度不同，平均值应结合逐例结果及单候选负例阅读。"
+    },
+    {
+      "file": "problem2.typ",
+      "before": "这种方法把复杂的场景差异留给官方评价处理，便于保持有限候选预算；代价是生成器不会主动为 B 的同核复用收益调整分组，也未显式惩罚更长的驻留时间。",
+      "after": "该方法由官方评价处理场景差异，候选预算保持固定；生成器不会主动为 B 的同核复用收益调整分组，也未显式惩罚更长的驻留时间。"
+    },
+    {
+      "file": "evaluation.typ",
+      "before": "实验保留校准与验证划分、全量逐例记录以及负例，避免只用少数平均指标描述方法。",
+      "after": "实验同时报告校准集、验证集和全量结果，并保留逐例记录及负例。"
+    }
+  ],
+  "protected_checks": {
+    "abstract.typ": true,
+    "conclusion.typ": true,
+    "evaluation.typ": true,
+    "appendix_code.typ": true,
+    "ai_statement.typ": true,
+    "assumptions_symbols.typ": true,
+    "problem1.typ": true,
+    "appendix_results.typ": true,
+    "problem_statement.typ": true,
+    "problem2.typ": true,
+    "analysis.typ": true,
+    "problem3.typ": true
+  },
+  "manual_strength_review": "未增加因果、显著性、最优性或复现性结论",
+  "postpass_annotation": "之后仅为校准分组及结论末段增加不可见 ptext 审计定位标记；未改文字。",
+  "reviewed_section_sha256": {
+    "abstract.typ": "335beaf0a3469033d758abdfeecd1f579997f917d25b2876bdb98fef890a64b4",
+    "conclusion.typ": "eef0b5832f51e68649f681d6252fa9de6f6303aa66d1d6f9c9e142307cfab574",
+    "evaluation.typ": "651b1ce14ae83b1b2cc785060deabd17a898979364701305fd723cc612d162ef",
+    "appendix_code.typ": "8dbaefb21d7e48c834b6127a6711644cb0f22cbbf42f90576d6064483331c24c",
+    "ai_statement.typ": "330e642041f277c40372ebc9029b93e68beedc0d0d0e0fd8135fb0fd4dc502d0",
+    "assumptions_symbols.typ": "c023c6b852ee46cde1ee50c112c5844400892982d4d01aa0bb5c9689f97b3f10",
+    "problem1.typ": "adae9d72895caece77e36a4ffb6ea0e2f9a72d6e86c12de342d2b45600e9f6d8",
+    "appendix_results.typ": "c022c8d40aea9d785850a0031dbfda0ced008a6f145fdfc993ae1dd6c9d84478",
+    "problem_statement.typ": "b20337583da8d84438ecd4012b81d7983faa8c698ed248567365fa01bd084a2b",
+    "problem2.typ": "1504a0333eff8de6871d724fe9bb75da2327a56009c8b815c64acb24d508cd39",
+    "analysis.typ": "570ae46fdcc69975677640b752d281feae7cebcec13c537b17d890204b783cc6",
+    "problem3.typ": "7965630b8772b2ade8d59b19395ef8b7019ebee02c7d3e964c1d5c044d541cb6"
+  },
+  "later_typesetting_fix": {
+    "scope": "均值符号渲染修复，非 humanizer 修改",
+    "before": "bar(S), bar(I), bar(h) 渲染为竖线",
+    "after": "overline(S), overline(I), overline(h) 渲染为上横线",
+    "equations": [
+      15,
+      16,
+      18,
+      19
+    ],
+    "mathematical_definition_and_values_unchanged": true,
+    "reference": "https://typst.app/docs/reference/math/underover/"
+  }
+}

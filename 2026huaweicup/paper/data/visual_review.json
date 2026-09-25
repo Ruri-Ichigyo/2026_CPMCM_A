@@ -1,0 +1,18 @@
+{
+  "paper_pages_reviewed": 18,
+  "supplement_pages_reviewed": 15,
+  "cover_pages_reviewed": 1,
+  "core_figures": 10,
+  "appendix_figures": 2,
+  "schematic_review_rounds": 2,
+  "latest_vs_reviewed_render_changed_pages": [
+    "page-08.png"
+  ],
+  "findings": "已移动逐例散点图的图例，避免遮盖数据；最终未见裁切、重叠或页码中断。",
+  "changed_page_08_reviewed": true,
+  "mean_notation_corrected_and_reviewed_pages": [
+    8,
+    11,
+    12
+  ]
+}

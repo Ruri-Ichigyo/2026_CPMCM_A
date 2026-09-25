@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/lanshi17/2026_CPMCM_A",
+  "branch": "codex/cabp-results-delivery",
+  "commit": "9d457c6e7cf0ec68e82918bfe41f96c1cd673309",
+  "master_commit": "8c4f34df60f2ba6f80e84eb9f4acd42e93c08d7c",
+  "tree_sha": "5d23a0cc2def98ba0c2be1ff1eb61f61678ef4dd",
+  "master_tree_identical": true,
+  "acquisition": "authenticated GitHub API commit-pinned archive; not a git checkout",
+  "zip_sha256": "7f1cbb3859d24a6f0c84be15a46c4d4f43866daf8eed07da20d1f535f1ed441f",
+  "main_typ_sha256": "f98f7c4df8312d0e5240dfca0d6a5cc50f5c7c1e600d16407cd322fbb6270aad",
+  "main_typ_unchanged": true,
+  "full_delivery_zip_missing": true,
+  "full_delivery_expected_sha256": "f28fde1901cb4ab48b63db26960a0774b070a3e6e9750b138ef87f37df5edd15"
+}

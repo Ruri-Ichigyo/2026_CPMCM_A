@@ -1,0 +1,13 @@
+{
+  "phase": "Phase 1 only",
+  "required_markdown_files": 4,
+  "repository_blobs_unchanged": 394,
+  "source_integrity_errors": [],
+  "template_unchanged": true,
+  "submitted_table_consistency_passed": true,
+  "full_experiment_reproducibility_passed": false,
+  "full_experiment_rerun": false,
+  "reason": "Missing original plans/results and local candidate-regeneration discrepancies",
+  "paper_body_written": false,
+  "paper_pdf_created": false
+}

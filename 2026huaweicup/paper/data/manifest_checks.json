@@ -1,0 +1,652 @@
+[
+  {
+    "batch": "final_pilot",
+    "file": "config",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "code/full_suite.py",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "code/cabp.py",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "code/official.py",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "code/run_experiment.py",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "official/contest_io.py",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "official/schedule_step1.py",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "official/multicore_cut_evaluate_problem_1.py",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "official/stub_multicore_cut_and_schedule.py",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "official/multicore_cut_evaluate_problem_3.py",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "official/schedule_step2.py",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "official/schedule_step3.py",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "official/singlecore_evaluate.py",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "official/evaluation_validation.py",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "official/multicore_cut_evaluate_problem_2.py",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "input/case_001",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "input/case_002",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "input/case_003",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "input/case_004",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "input/case_005",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "input/case_006",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "input/case_007",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "input/case_008",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "input/case_009",
+    "matched": true
+  },
+  {
+    "batch": "final_pilot",
+    "file": "input/case_010",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "config",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "code/full_suite.py",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "code/cabp.py",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "code/official.py",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "code/run_experiment.py",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "official/contest_io.py",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "official/schedule_step1.py",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "official/multicore_cut_evaluate_problem_1.py",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "official/stub_multicore_cut_and_schedule.py",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "official/multicore_cut_evaluate_problem_3.py",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "official/schedule_step2.py",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "official/schedule_step3.py",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "official/singlecore_evaluate.py",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "official/evaluation_validation.py",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "official/multicore_cut_evaluate_problem_2.py",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_011",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_012",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_013",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_014",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_015",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_016",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_017",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_018",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_019",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_020",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_021",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_022",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_023",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_024",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_025",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_026",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_027",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_028",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_029",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_030",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_031",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_032",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_033",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_034",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_035",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_036",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_037",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_038",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_039",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_040",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_041",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_042",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_043",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_044",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_045",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_046",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_047",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_048",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_049",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_050",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_051",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_052",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_053",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_054",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_055",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_056",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_057",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_058",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_059",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_060",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_061",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_062",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_063",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_064",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_065",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_066",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_067",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_068",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_069",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_070",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_071",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_072",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_073",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_074",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_075",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_076",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_077",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_078",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_079",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_080",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_081",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_082",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_083",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_084",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_085",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_086",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_087",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_088",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_089",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_090",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_091",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_092",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_093",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_094",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_095",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_096",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_097",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_098",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_099",
+    "matched": true
+  },
+  {
+    "batch": "full_validation",
+    "file": "input/case_100",
+    "matched": true
+  }
+]
