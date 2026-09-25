@@ -12,7 +12,13 @@
 #let ptext(body) = body
 #let fig(file, caption, width: 100%) = figure(image("figures/svg/" + file + ".svg", width: width), caption: caption, gap: 0.65em)
 #let result-table(body, caption) = figure(body, kind: table, caption: caption)
-#let refs = (kwok: 1, tso: 2, metis: 3, heft: 4, cabp: 5, memory: 6, belady: 7)
+#let refs = (
+  kwok: 1,
+  tso: 2,
+  metis: 3,
+  heft: 4,
+  memory: 5,
+)
 #let refcite(key) = box[
   #move(dy: -0.4em)[
     #text(
