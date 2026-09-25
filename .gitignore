@@ -1,0 +1,5 @@
+
+# Local temporary files
+.DS_Store
+*.bak-before-*
+.~lock.*#
