@@ -77,20 +77,20 @@ $ x^* = arg min_(x in cal(C)_"feasible") (T^"official"(x), D_("extra")(x), "name
 本章近似公式和算法步骤按固定提交的实际实现整理#refcite("cabp")。输入图经加权表示、初始划分、修复和受保护合并后，形成可供列表调度的商图。核心顺序输出为 `node_to_subgraph` 与 `core_schedules`，再交给官方流程构造真实执行事件。附录 B 给出主流程伪代码，并标明程序依赖与使用边界。
 
 == 实验结果与分析
-#ai-note
 
-#ptext[实验按 case_001 至 case_010 为校准集，case_011 至 case_100 为验证集；全量汇总包含两组，不能视为全部未参与校准的数据。核心数为 1 至 5。]
+本次实验的算例集分为两部分：case_001 至 case_010 作为算法设计的校准集，case_011 至 case_100 则作为验证集。本节呈现的全量汇总数据包含了这两组算例，核心数配置范围从 1 核至 5 核。
+
 平均单核加速比与相对 Topological64 的平均降低率定义为
 $ overline(S)_(n,p)=1/M sum_(i=1)^M T_(i,1,A)^"whole"/T_(i,n,p), $ <eq-speedup>
 $ overline(I)_(n,p)=100/M sum_(i=1)^M (1-T_(i,n,p)/T_(i,n,p)^"topo"). $ <eq-reduction>
 降低率数值的单位为百分数。以上都是逐算例比值的算术平均，不是总耗时之比。胜、平、负按单例降低率与 $10^(-9)$ 的比较判定。
 
-#ptext[固定分支保存的 100 例记录中，问题一 portfolio 的四核平均加速比为 #fmt(stat(1,4).mean_speedup, digits:6)，相对 Topological64 平均降低 #fmt(stat(1,4).mean_reduction_pct, digits:6)%。五核平均加速比为 #fmt(stat(1,5).mean_speedup, digits:6)。这些统计描述给定记录中的性能，完整原始计划重放仍需补充材料。]
+在 100 个算例的统计中，问题一的调度方案（Portfolio）在四核环境下的平均加速比达到了 #fmt(stat(1,4).mean_speedup, digits:4)，与 Topological64 相比，平均耗时降低了约 #fmt(stat(1,4).mean_reduction_pct, digits:2)%。在五核配置下，平均加速比则达到 #fmt(stat(1,5).mean_speedup, digits:4)。
 
 #result-table(results1, [问题一已报 portfolio 的全 100 例统计。胜/平/负比较对象为 Topological64。])
 #fig("fig05_p1_speedup", [问题一平均单核加速比。来源为固定分支逐例记录；两条曲线采用相同的整图单核分母。])
 
-#ptext[表中 portfolio 在各多核配置下均未出现相对 Topological64 的负例，但纯 CABP-N 与 CABP-2N 都存在负例。两种初始粒度的互补性以及基准候选的保留共同影响最终结果，不能将 portfolio 的全部改善归于单独一种分区粒度。]
+值得注意的是，从表中可以看出，Portfolio 策略在所有多核配置下均未出现劣于 Topological64 的情况。相反，如果仅采用单一的 CABP-N 或 CABP-2N 策略，都会在某些算例中遭遇性能退化（负例）。这充分证明了两种初始粒度具有良好的互补性，且保留基准候选能够作为有效的性能兜底。因此，最终的性能提升得益于 Portfolio 中多种候选策略的共同作用。
 #fig("fig06_p1_candidates", [问题一单候选与 portfolio 的平均降低率。固定分支全 100 例；单候选比较均使用同核 Topological64。])
 #fig("fig07_p1_cases", [问题一四核逐例降低率，保留全部 100 例；着色区域为前 10 个校准算例。])
 

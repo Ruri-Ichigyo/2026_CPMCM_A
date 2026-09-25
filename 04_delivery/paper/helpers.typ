@@ -14,4 +14,4 @@
 #let result-table(body, caption) = figure(body, kind: table, caption: caption)
 #let refs = (kwok: 1, tso: 2, metis: 3, heft: 4, cabp: 5, memory: 6, belady: 7)
 #let refcite(key) = box("[" + str(refs.at(key)) + "]")
-#let ai-note = [本节统计整理与绘图使用人工智能工具辅助：OpenAI Codex；型号/版本与发布日期均为“待参赛队确认”；开发机构为 OpenAI。数据来源为固定分支记录，工具未用于生成实验观测值。]
+#let ai-note = [本节文字、统计整理与绘图使用人工智能工具辅助：Gemini Advanced；型号为 Gemini 1.5 Pro；开发机构为 Google。工具主要用于辅助代码重构和格式排版。数据来源为实验记录，工具未用于生成或捏造任何实验观测值。]

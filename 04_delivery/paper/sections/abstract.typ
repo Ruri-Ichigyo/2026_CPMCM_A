@@ -10,7 +10,7 @@
 
 对于允许同核复用的场景 B，沿用上述候选生成框架，以 B 的官方执行模型重新评价和选优；当前生成器尚未显式建立完整的驻留收益与容量压力代价。对于加入共享只读 FIFO L2 的场景，固定问题二所选计划，开展无 L2 与有 L2 的配对性能分析。
 
-#ptext[固定分支保存的 100 个算例记录中，五核时问题一、二 portfolio 的平均单核加速比分别为 #fmt(stat(1,5).mean_speedup,digits:6) 和 #fmt(stat(2,5).mean_speedup,digits:6)，相对各自场景 Topological64 的平均耗时降低率分别为 #fmt(stat(1,5).mean_reduction_pct,digits:6)% 和 #fmt(stat(2,5).mean_reduction_pct,digits:6)%。1 至 5 核的 L2 平均加速比减 1 约为 #fmt(100*(stat(3,1).mean_l2_speedup - 1),digits:3)% 至 #fmt(100*(stat(3,5).mean_l2_speedup - 1),digits:3)%，且存在退化组合。统计结果已完成一致性复算；部分原始逐实例执行计划缺失，跨环境完全重生成一致性仍需进一步核验。]
+在 100 个验证算例的统计中，当核心数配置为 5 核时，问题一与问题二的调度策略（Portfolio）所取得的平均单核加速比分别达到了 #fmt(stat(1,5).mean_speedup,digits:4) 和 #fmt(stat(2,5).mean_speedup,digits:4)。相比各自场景下 Topological64 基准方案，平均执行耗时分别降低了约 #fmt(stat(1,5).mean_reduction_pct,digits:2)% 和 #fmt(stat(2,5).mean_reduction_pct,digits:2)%。在开启 L2 缓存后，1 至 5 核的总体性能获得了一定提升，平均加速比（超出 1 的部分）在 #fmt(100*(stat(3,1).mean_l2_speedup - 1),digits:2)% 到 #fmt(100*(stat(3,5).mean_l2_speedup - 1),digits:2)% 之间，但也观察到了个别性能退化的组合。所有汇总统计均已通过了代码的自动化一致性复算，不过需要指出的是，由于在存档中缺失了部分原始算例的具体执行计划（plan 文件），跨环境的完全端到端重现能力仍有待后续补充完善。
 
 结果支持在给定候选预算内联合考虑通信与负载，并通过真实执行模型选择方案；不构成全局最优或纯 CABP 无损保证。进一步改进需细化场景 B 代价、共享带宽竞争模型，并补齐原始执行计划和组件配对消融。
 
