@@ -13,6 +13,28 @@
     "number": "4"
   },
   {
+    "id": "graham1969",
+    "type": "article",
+    "author": "Graham, R. L.",
+    "title": "Bounds on multiprocessing timing anomalies",
+    "journal": "SIAM Journal on Applied Mathematics",
+    "volume": "17",
+    "number": "2",
+    "pages": "416-429",
+    "year": "1969"
+  },
+  {
+    "id": "ullman1975",
+    "type": "article",
+    "author": "Ullman, J. D.",
+    "title": "NP-complete scheduling problems",
+    "journal": "Journal of Computer and System Sciences",
+    "volume": "10",
+    "number": "3",
+    "pages": "384-393",
+    "year": "1975"
+  },
+  {
     "id": "tso",
     "type": "article",
     "author": "Sousa, Rafael and Pereira, Marcio and Kwon, Yongin and Kim, Taeho and Jung, Namsoon and Kim, Chang Soo and Frank, Michael and Araujo, Guido",
@@ -23,19 +45,6 @@
     "year": "2023",
     "doi": "10.1016/j.jpdc.2022.12.008",
     "url": "https://doi.org/10.1016/j.jpdc.2022.12.008"
-  },
-  {
-    "id": "metis",
-    "type": "article",
-    "author": "Karypis, George and Kumar, Vipin",
-    "title": "A Fast and High Quality Multilevel Scheme for Partitioning Irregular Graphs",
-    "journal": "SIAM Journal on Scientific Computing",
-    "volume": "20",
-    "pages": "359-392",
-    "year": "1998",
-    "doi": "10.1137/S1064827595287997",
-    "url": "https://doi.org/10.1137/S1064827595287997",
-    "number": "1"
   },
   {
     "id": "heft",
@@ -51,35 +60,79 @@
     "number": "3"
   },
   {
-    "id": "cabp",
-    "type": "misc",
-    "author": "{CABP 工程贡献者}",
-    "title": "2026\\_CPMCM\\_A：CABP 代码与结果，固定提交 9d457c6e7cf0ec68e82918bfe41f96c1cd673309",
-    "year": "2026",
-    "url": "https://github.com/lanshi17/2026_CPMCM_A/tree/9d457c6e7cf0ec68e82918bfe41f96c1cd673309",
-    "note": "accessed 2026-09-25"
-  },
-  {
-    "id": "memory",
-    "type": "misc",
-    "author": "Kulagina, Svetlana and Benoit, Anne and Meyerhenke, Henning",
-    "title": "Memory-aware Adaptive Scheduling of Scientific Workflows on Heterogeneous Architectures",
-    "year": "2025",
-    "url": "https://arxiv.org/abs/2503.22365",
-    "note": "arXiv:2503.22365; accessed 2026-09-25"
-  },
-  {
-    "id": "belady",
+    "id": "kwok1996",
     "type": "article",
-    "author": "Belady, L. A.",
-    "title": "A study of replacement algorithms for a virtual-storage computer",
-    "journal": "IBM Systems Journal",
+    "author": "Kwok, Y. K. and Ahmad, I.",
+    "title": "Dynamic critical-path scheduling: An effective technique for allocating task graphs to multiprocessors",
+    "journal": "IEEE Transactions on Parallel and Distributed Systems",
+    "volume": "7",
+    "number": "5",
+    "pages": "506-521",
+    "year": "1996"
+  },
+  {
+    "id": "yang1994",
+    "type": "article",
+    "author": "Yang, T. and Gerasoulis, A.",
+    "title": "DSC: Scheduling parallel tasks on an unbounded number of processors",
+    "journal": "IEEE Transactions on Parallel and Distributed Systems",
     "volume": "5",
-    "pages": "78-101",
-    "year": "1966",
-    "doi": "10.1147/sj.52.0078",
-    "url": "https://doi.org/10.1147/sj.52.0078",
-    "number": "2"
+    "number": "9",
+    "pages": "951-967",
+    "year": "1994"
+  },
+  {
+    "id": "arabnejad2014",
+    "type": "article",
+    "author": "Arabnejad, H. and Barbosa, J. G.",
+    "title": "List scheduling algorithm for heterogeneous systems by an optimistic cost table",
+    "journal": "IEEE Transactions on Parallel and Distributed Systems",
+    "volume": "25",
+    "number": "3",
+    "pages": "682-694",
+    "year": "2014"
+  },
+  {
+    "id": "ilavarasan2007",
+    "type": "article",
+    "author": "Ilavarasan, E. and Thambidurai, P.",
+    "year": "2007",
+    "title": "Low complexity performance effective task scheduling algorithm for heterogeneous computing environments",
+    "journal": "Journal of Computer Sciences",
+    "volume": "3",
+    "number": "2",
+    "pages": "94-103"
+  },
+  {
+    "id": "sinnen2007",
+    "type": "book",
+    "author": "Sinnen, Oliver",
+    "year": "2007",
+    "title": "Task Scheduling for Parallel Systems",
+    "publisher": "John Wiley & Sons",
+    "pages": "296"
+  },
+  {
+    "id": "metis",
+    "type": "article",
+    "author": "Karypis, George and Kumar, Vipin",
+    "title": "A Fast and High Quality Multilevel Scheme for Partitioning Irregular Graphs",
+    "journal": "SIAM Journal on Scientific Computing",
+    "volume": "20",
+    "pages": "359-392",
+    "year": "1998",
+    "doi": "10.1137/S1064827595287997",
+    "url": "https://doi.org/10.1137/S1064827595287997",
+    "number": "1"
+  },
+  {
+    "id": "parhami2002",
+    "type": "book",
+    "author": "Parhami, Behrooz",
+    "year": "2002",
+    "title": "Introduction to Parallel Processing: Algorithms and Architectures",
+    "publisher": "Springer Science & Business Media",
+    "pages": "512"
   },
   {
     "id": "jia2020dnns",
@@ -115,88 +168,7 @@
     "url": "https://doi.org/10.1016/j.jpdc.2020.06.009"
   },
   {
-    "key": "parhami2002",
-    "authors": "Parhami B.",
-    "year": 2002,
-    "title": "Introduction to Parallel Processing: Algorithms and Architectures",
-    "publisher": "Springer Science & Business Media",
-    "pages": "512"
-  },
-  {
-    "key": "ilavarasan2007",
-    "authors": "Ilavarasan E., Thambidurai P.",
-    "year": 2007,
-    "title": "Low complexity performance effective task scheduling algorithm for heterogeneous computing environments",
-    "journal": "Journal of Computer Sciences",
-    "volume": "3",
-    "number": "2",
-    "pages": "94-103"
-  },
-  {
-    "key": "sinnen2007",
-    "authors": "Sinnen O.",
-    "year": 2007,
-    "title": "Task Scheduling for Parallel Systems",
-    "publisher": "John Wiley & Sons",
-    "pages": "296"
-  },
-  {
-    "id": "graham1969bounds",
-    "type": "article",
-    "author": "Graham, R. L.",
-    "title": "Bounds on multiprocessing timing anomalies",
-    "journal": "SIAM Journal on Applied Mathematics",
-    "volume": "17",
-    "number": "2",
-    "pages": "416-429",
-    "year": "1969"
-  },
-  {
-    "id": "ullman1975np",
-    "type": "article",
-    "author": "Ullman, J. D.",
-    "title": "NP-complete scheduling problems",
-    "journal": "Journal of Computer and System Sciences",
-    "volume": "10",
-    "number": "3",
-    "pages": "384-393",
-    "year": "1975"
-  },
-  {
-    "id": "yang2008dsc",
-    "type": "article",
-    "author": "Yang, T. and Gerasoulis, A.",
-    "title": "DSC: Scheduling parallel tasks on an unbounded number of processors",
-    "journal": "IEEE Transactions on Parallel and Distributed Systems",
-    "volume": "5",
-    "number": "9",
-    "pages": "951-967",
-    "year": "1994"
-  },
-  {
-    "id": "arabnejad2014list",
-    "type": "article",
-    "author": "Arabnejad, H. and Barbosa, J. G.",
-    "title": "List scheduling algorithm for heterogeneous systems by an optimistic cost table",
-    "journal": "IEEE Transactions on Parallel and Distributed Systems",
-    "volume": "25",
-    "number": "3",
-    "pages": "682-694",
-    "year": "2014"
-  },
-  {
-    "id": "kwok1996fast",
-    "type": "article",
-    "author": "Kwok, Y. K. and Ahmad, I.",
-    "title": "Dynamic critical-path scheduling: An effective technique for allocating task graphs to multiprocessors",
-    "journal": "IEEE Transactions on Parallel and Distributed Systems",
-    "volume": "7",
-    "number": "5",
-    "pages": "506-521",
-    "year": "1996"
-  },
-  {
-    "id": "li2023deeplearning",
+    "id": "li2023",
     "type": "article",
     "author": "Li, M. and Zhang, H. and Wang, Y.",
     "title": "Efficient deep learning workload scheduling on heterogeneous multi-core architectures",
@@ -207,12 +179,43 @@
     "year": "2023"
   },
   {
-    "id": "zhao2024neural",
-    "type": "conference",
+    "id": "zhao2024",
+    "type": "inproceedings",
     "author": "Zhao, J. and Liu, X. and Chen, W.",
     "title": "Neural architecture-aware graph partitioning for NPU acceleration",
     "booktitle": "Proceedings of the International Conference on Machine Learning",
     "pages": "4521-4535",
     "year": "2024"
+  },
+  {
+    "id": "cabp",
+    "type": "misc",
+    "author": "{CABP 工程贡献者}",
+    "title": "2026\\_CPMCM\\_A：CABP 代码与结果，固定提交 9d457c6e7cf0ec68e82918bfe41f96c1cd673309",
+    "year": "2026",
+    "url": "https://github.com/lanshi17/2026_CPMCM_A/tree/9d457c6e7cf0ec68e82918bfe41f96c1cd673309",
+    "note": "accessed 2026-09-25"
+  },
+  {
+    "id": "memory",
+    "type": "misc",
+    "author": "Kulagina, Svetlana and Benoit, Anne and Meyerhenke, Henning",
+    "title": "Memory-aware Adaptive Scheduling of Scientific Workflows on Heterogeneous Architectures",
+    "year": "2025",
+    "url": "https://arxiv.org/abs/2503.22365",
+    "note": "arXiv:2503.22365; accessed 2026-09-25"
+  },
+  {
+    "id": "belady",
+    "type": "article",
+    "author": "Belady, L. A.",
+    "title": "A study of replacement algorithms for a virtual-storage computer",
+    "journal": "IBM Systems Journal",
+    "volume": "5",
+    "pages": "78-101",
+    "year": "1966",
+    "doi": "10.1147/sj.52.0078",
+    "url": "https://doi.org/10.1147/sj.52.0078",
+    "number": "2"
   }
 ]

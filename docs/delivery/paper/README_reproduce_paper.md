@@ -39,7 +39,7 @@ python3 scripts/check_paper.py
 python3 scripts/check_pdf.py
 ```
 
-`build_paper.py` 默认只刷新自动表格，已存在的正文和入口保持不变；只有显式加 `--regenerate-text` 才会从初稿重建文字，使用前备份人工修改。`check_pdf.py` 需要 pdfplumber。`make_figures.py` 需要 matplotlib/numpy 及宋体，并读取父目录少量源统计；图内观测值来自核验 CSV/JSON，不来自截图或提示词。
+`build_paper.py` 默认只刷新自动表格，已存在的正文和入口保持不变；只有显式加 `--regenerate-text` 才会从初稿重建文字，使用前备份人工修改。`check_pdf.py` 需要 pdfplumber。`make_figures.py` 需要 matplotlib/numpy 与 SciencePlots（`python3 -m pip install SciencePlots`）：机制示意图沿用宋体，数据统计图统一采用 `science`+`no-latex` 期刊风格；无宋体的系统自动回退 `fonts/NotoSerifCJKsc-*.otf`。fig02/fig04/figS1/figS2 的溯源路径指向 `03_implementation/cabp/`（与原 evidence 交付件逐字节一致）。读取父目录少量源统计；图内观测值来自核验 CSV/JSON，不来自截图或提示词。
 
 统计复算不执行完整官方模拟。正式图中的结果固定于 GitHub 分支 codex/cabp-results-delivery 的提交 9d457c6e7cf0ec68e82918bfe41f96c1cd673309。本机重新生成的样本结果仅用于复现审计，不得替换正式表。必要旧目录依赖只是官方附件与 Topological64 工具，不是 DNS 主算法。
 

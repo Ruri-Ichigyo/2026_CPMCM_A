@@ -12,9 +12,13 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle,FancyArrowPatch
 from matplotlib import font_manager
 import numpy as np
+import scienceplots  # noqa: F401 注册 'science'/'no-latex' 样式；仅数据统计图使用，机制示意图不受影响
 FONT='/System/Library/Fonts/Supplemental/Songti.ttc'
 if Path(FONT).exists():font_manager.fontManager.addfont(FONT)
-plt.rcParams.update({'font.family':'Songti SC','axes.unicode_minus':False,'font.size':11,
+for _n in ['NotoSerifCJKsc-Regular.otf','NotoSerifCJKsc-Bold.otf']:
+ _p=P/'fonts'/_n
+ if _p.exists():font_manager.fontManager.addfont(_p)
+plt.rcParams.update({'font.family':['Songti SC','Noto Serif CJK SC','Noto Serif CJK JP'],'axes.unicode_minus':False,'font.size':11,
  'pdf.fonttype':42,'ps.fonttype':42,'svg.fonttype':'path','axes.spines.top':False,'axes.spines.right':False})
 D=P/'data';F=P/'figures'
 for d in ['source','pdf','svg','png']:(F/d).mkdir(exist_ok=True)
@@ -81,7 +85,7 @@ diagram('fig02_roadmap',800,325,[
  ('out',15,205,230,75,'统计与适用范围\n保留负例和证据边界',green),
  ('compare',285,205,230,75,'三题结果比较\nB / L2 使用同方案',green),
  ('eval',555,205,230,75,'官方评估与选优\n可行性、时间、流量',orange),
- ],[[(246,52),(284,52)],[(516,52),(554,52)],[(670,91),(670,204)],[(554,242),(516,242)],[(284,242),(246,242)]],['../evidence/cabp-results-delivery/03_CABP新方案/code/full_suite.py'])
+ ],[[(246,52),(284,52)],[(516,52),(554,52)],[(670,91),(670,204)],[(554,242),(516,242)],[(284,242),(246,242)]],['../../03_implementation/cabp/code/full_suite.py'])
 diagram('fig03_granularity',800,375,[
  ('clabel',20,15,350,45,'粗粒度：子图内保留依赖',blue),
  ('flabel',430,15,350,45,'细粒度：增加可调度单元',orange),
@@ -101,8 +105,12 @@ diagram('fig04_algorithm',800,610,[
  ('score',285,385,230,65,'A / B 官方评分\n过滤不可行候选',green),
  ('select',555,385,230,65,'按时间、流量、名称\n字典序择优',green),
  ('l2',390,515,350,65,'问题二获选计划\n原样评估 FIFO L2',green),
- ],[[(400,71),(400,92),(205,92),(205,114)],[(400,92),(595,92),(595,114)],[(205,186),(205,229)],[(595,186),(765,186),(765,330),(205,330),(205,311)],[(341,270),(459,270)],[(595,311),(595,345),(400,345),(400,384)],[(246,418),(284,418)],[(516,418),(554,418)],[(670,451),(670,490),(565,490),(565,514)]],['../evidence/cabp-results-delivery/03_CABP新方案/code/cabp.py','../evidence/cabp-results-delivery/03_CABP新方案/code/full_suite.py'])
+ ],[[(400,71),(400,92),(205,92),(205,114)],[(400,92),(595,92),(595,114)],[(205,186),(205,229)],[(595,186),(765,186),(765,330),(205,330),(205,311)],[(341,270),(459,270)],[(595,311),(595,345),(400,345),(400,384)],[(246,418),(284,418)],[(516,418),(554,418)],[(670,451),(670,490),(565,490),(565,514)]],['../../03_implementation/cabp/code/cabp.py','../../03_implementation/cabp/code/full_suite.py'])
 
+# 数据统计图统一换用 SciencePlots 学术期刊风格（无 LaTeX 依赖，SVG 仍以路径嵌字）。
+plt.style.use(['science','no-latex'])
+plt.rcParams.update({'font.family':['DejaVu Serif','Songti SC','Noto Serif CJK SC','Noto Serif CJK JP'],
+ 'axes.unicode_minus':False,'font.size':10,'pdf.fonttype':42,'ps.fonttype':42,'svg.fonttype':'path'})
 cores=np.arange(1,6)
 fig,ax=plt.subplots(figsize=(6.1,3.45))
 for problem,label,style,color in [(1,'固定预算 portfolio','o-',colors['portfolio'])]:
@@ -151,7 +159,7 @@ for i,v in enumerate(ratios):ax.text(i,v+.0005,f'{v:.5f}',ha='center',fontsize=9
 clean(ax);fig.tight_layout()
 save(fig,'fig10_l2_slower',['data/l2_slower_cases.csv'],'T3/T2，列出全部5个已报退化组合（3个case）')
 
-R=P.parent/'evidence/cabp-results-delivery/03_CABP新方案'
+R=P.parent.parent/'03_implementation/cabp'
 cal=json.loads((R/'figures/calibration_data.json').read_text())
 fig,axs=plt.subplots(1,2,figsize=(6.3,3.15))
 for factor,offset,color in [(1,-.17,colors['cabp_N']),(2,.17,colors['cabp_2N'])]:
@@ -164,11 +172,11 @@ for n in range(2,6):
 axs[1].set(xlabel='METIS 随机种子',ylabel='校准集平均降低率（%）',xticks=range(5));axs[1].legend(frameon=False,fontsize=8,ncol=2)
 for ax in axs:clean(ax)
 fig.tight_layout()
-save(fig,'figS1_sensitivity',['../evidence/cabp-results-delivery/03_CABP新方案/figures/calibration_data.json'],'前10图：N/2N seed0；N分区seed0-4，非全量消融')
+save(fig,'figS1_sensitivity',['../../03_implementation/cabp/figures/calibration_data.json'],'前10图：N/2N seed0；N分区seed0-4，非全量消融')
 merge=json.loads((R/'reports/merge_audit.json').read_text());labels={'conservative_capacity_bound':'容量上界','preserve_task_parallelism':'保留任务数','accepted':'接受','quotient_cycle':'商图环','already_merged':'对象已合并','load_balance_guard':'负载保护'}
 fig,ax=plt.subplots(figsize=(6.1,3.1));items=sorted(merge['reasons'].items(),key=lambda kv:kv[1]);ax.barh([labels[k] for k,v in items],[v for k,v in items],color=[colors['portfolio'] if k=='accepted' else '#A5B5BF' for k,v in items]);ax.set(xlabel='筛选事件数',xlim=(0,1120))
 for y,(k,v) in enumerate(items):ax.text(v+10,y,str(v),va='center')
 ax.grid(axis='x',alpha=.2);ax.set_axisbelow(True);fig.tight_layout()
-save(fig,'figS2_merge',['../evidence/cabp-results-delivery/03_CABP新方案/reports/merge_audit.json'],'按 reason 统计1421个事件；并非性能收益消融')
+save(fig,'figS2_merge',['../../03_implementation/cabp/reports/merge_audit.json'],'按 reason 统计1421个事件；并非性能收益消融')
 (F/'source/figure_manifest.json').write_text(json.dumps(ledger,ensure_ascii=False,indent=2)+'\n')
 print('Generated',len(ledger),'figures')

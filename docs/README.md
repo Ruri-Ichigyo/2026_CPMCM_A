@@ -50,3 +50,8 @@ docs/
 - 实验数据、代码和论文源文件发生变化时，同步更新对应的实现或交付文档。
 - 已完成或已否决的工作移入 `archive/`，并保留其当时结论与日期。
 - 新的实施计划和代码审阅分别使用 [`templates/plan.md`](templates/plan.md) 与 [`templates/codereview.md`](templates/codereview.md)，完成后归档到 `archive/plans/` 或 `archive/codereview/`。
+
+## 论文绘图说明
+
+- [学术图表设计](delivery/paper/ACADEMIC_FIGURE_DESIGN.md)
+- [AI 绘图提示词](delivery/paper/AI_DRAWING_PROMPTS.md)

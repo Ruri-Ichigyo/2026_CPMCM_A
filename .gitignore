@@ -1,11 +1,4 @@
 # ============================================================
-# 归档：原主体工程仓库的完整 .git（35,528 个对象）
-# 含 master 全部历史与 9 个未推送提交，仅本地保留
-# 查看：git --git-dir=99_archive/repo_history.git log --oneline -5
-# ============================================================
-99_archive/repo_history.git/
-
-# ============================================================
 # 可重新生成的实验产物
 # ============================================================
 03_implementation/cabp/code/outputs/
@@ -60,3 +53,8 @@ Thumbs.db
 # 论文构建字体：二进制不入库，克隆后执行 sh fonts/fetch.sh
 04_delivery/paper/fonts/*.otf
 04_delivery/paper/fonts/*.ttf
+
+# Local plotting cache and environment secrets
+.mpl-cache/
+.env
+.env.*

@@ -55,7 +55,7 @@ put('helpers.typ',r'''
 #let ptext(body) = body
 #let fig(file, caption, width: 100%) = figure(image("figures/svg/" + file + ".svg", width: width), caption: caption, gap: 0.65em)
 #let result-table(body, caption) = figure(body, kind: table, caption: caption)
-#let refs = (kwok: 1, tso: 2, metis: 3, heft: 4, cabp: 5, memory: 6, belady: 7)
+#let refs = (kwok: 1, graham1969: 2, ullman1975: 3, tso: 4, heft: 5, kwok1996: 6, yang1994: 7, arabnejad2014: 8, ilavarasan2007: 9, sinnen2007: 10, metis: 11, parhami2002: 12, jia2020dnns: 13, chen2021tvm: 14, herrmann2020: 15, li2023: 16, zhao2024: 17, cabp: 18, memory: 19, belady: 20)
 #let refcite(key) = box("[" + str(refs.at(key)) + "]")
 #let ai-note = [本节统计整理与绘图使用人工智能工具辅助：OpenAI Codex；型号/版本与发布日期均为“待参赛队确认”；开发机构为 OpenAI。数据来源为固定分支记录，工具未用于生成实验观测值。]
 ''')

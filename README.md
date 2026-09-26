@@ -39,13 +39,12 @@
 | --- | --- |
 | [`00_problem/`](00_problem/) | 官方代码、配置与 100 个输入算例 |
 | [`01_references/`](01_references/) | 文献 PDF 与竞赛规范文件 |
-| [`02_modeling/`](02_modeling/) | 建模过程产生的数据与其他非 Markdown 材料 |
 | [`03_implementation/cabp/`](03_implementation/cabp/) | 最终 CABP 代码、官方评估、结果数据与图表 |
 | [`03_implementation/cabp_plusplus/`](03_implementation/cabp_plusplus/) | CABP++ 探索代码，未纳入最终结果 |
 | [`03_implementation/dns/`](03_implementation/dns/) | 早期 DNS 代码与实验数据 |
 | [`04_delivery/paper/`](04_delivery/paper/) | Typst 论文源文件、图表、核验数据和 PDF |
 | [`docs/`](docs/) | 问题说明、参考资料、建模、实现、交付与归档文档 |
-| [`99_archive/`](99_archive/) | 历史工程 Git 数据等非 Markdown 归档材料 |
+| [`99_archive/`](99_archive/) | 交付包归档与协作者论文预览等非 Markdown 材料 |
 
 ## 快速运行
 
@@ -76,12 +75,12 @@ python code/full_suite.py --cases 1:100 --cores 1 2 3 4 5 --workers 4 \
 
 ## 论文编译与核验
 
-论文入口是 [`main.typ`](04_delivery/paper/main.typ)，当前输出包括 [`paper_final.pdf`](04_delivery/paper/paper_final.pdf) 和 [`supplementary_results.pdf`](04_delivery/paper/supplementary_results.pdf)。在论文目录安装 Typst 0.15.0 后可编译：
+论文入口是 [`main.typ`](04_delivery/paper/main.typ)，当前输出为 [`main.pdf`](04_delivery/paper/main.pdf)（63 页，含附录 D 全量逐例结果）。字体不入库，首次构建前执行 `sh fonts/fetch.sh`，然后：
 
 ```bash
 cd 04_delivery/paper
-typst compile main.typ paper_final.pdf
+typst compile --font-path fonts --ignore-system-fonts main.typ main.pdf
 typst compile supplementary_results.typ supplementary_results.pdf
 ```
 
-数据重建、图表生成、证据核验与字体要求见 [`论文复现说明`](docs/delivery/paper/README_reproduce_paper.md)。
+数据重建、图表生成、证据核验见 [`论文复现说明`](docs/delivery/paper/README_reproduce_paper.md)。

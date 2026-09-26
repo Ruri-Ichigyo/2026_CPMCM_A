@@ -184,9 +184,10 @@
 ## 六、Semantic Scholar验证脚本（供后续使用）
 
 ```python
+import os
 import requests
 
-API_KEY = "s2k-D8NRMiip6ISjvxugiGy4MYOpP9FGcJHbvmH5gfsC"
+API_KEY = os.environ["SEMANTIC_SCHOLAR_API_KEY"]
 headers = {"x-api-key": API_KEY}
 
 # 验证DOI

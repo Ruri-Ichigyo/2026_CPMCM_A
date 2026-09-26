@@ -1,33 +1,34 @@
 """本程序及代码是在人工智能工具辅助下完成的。
 工具：OpenAI Codex；型号/版本：[待参赛队确认]；开发机构：OpenAI；发布日期：[待参赛队确认]。
+从 data/references_verified.json（核验后的唯一数据源）生成 bibliography.bib 与 bibliography.typ。
+条目顺序必须等于正文 refcite 初引顺序（GB/T 7714 顺序编码制），与 helpers.typ 的 refs 编号一致。
 """
 from pathlib import Path
-import json
+import json,re
 P=Path(__file__).resolve().parents[1]
-meta=json.loads((P/'data/reference_metadata.json').read_text())
-order=[('kwok','10.1145/344588.344618'),('tso','10.1016/j.jpdc.2022.12.008'),('metis','10.1137/S1064827595287997'),('heft','10.1109/71.993206'),('cabp','repository'),('memory',None),('belady','10.1147/sj.52.0078')]
-records=[]
-for key,doi in order:
- if doi == "repository":
-  d=dict(id=key,type="misc",author="{CABP 工程贡献者}",title=r"2026\_CPMCM\_A：CABP 代码与结果，固定提交 9d457c6e7cf0ec68e82918bfe41f96c1cd673309",year="2026",url="https://github.com/lanshi17/2026_CPMCM_A/tree/9d457c6e7cf0ec68e82918bfe41f96c1cd673309",note="accessed 2026-09-25")
- elif doi:
-  m=meta[doi]
-  authors=[a['family']+', '+a.get('given','') for a in m['author']]
-  if key=='heft':authors=['Topcuoglu, Haluk','Hariri, Salim','Wu, Min-You']
-  d=dict(id=key,type='article',author=' and '.join(authors),title=m['title'][0],journal=m['container-title'][0],volume=m['volume'],pages=m['page'],year=str(m['published']['date-parts'][0][0]),doi=doi,url='https://doi.org/'+doi)
-  if m.get('issue'):d['number']=m['issue']
- else:
-  d=dict(id=key,type='misc',author='Kulagina, Svetlana and Benoit, Anne and Meyerhenke, Henning',title='Memory-aware Adaptive Scheduling of Scientific Workflows on Heterogeneous Architectures',year='2025',url='https://arxiv.org/abs/2503.22365',note='arXiv:2503.22365; accessed 2026-09-25')
- records.append(d)
-(P/'data/references_verified.json').write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\n')
+refs=json.loads((P/'data/references_verified.json').read_text())
+order=['abstract','problem_statement','analysis','assumptions_symbols','problem1','problem2','problem3','evaluation','conclusion','ai_statement','appendix_code','appendix_results']
+text='\n'.join((P/'sections'/f'{s}.typ').read_text() for s in order)
+first=list(dict.fromkeys(re.findall(r'#refcite\("([^"]+)"\)',text)))
+ids=[r['id'] for r in refs]
+assert ids==first, f'references_verified.json 顺序与正文初引顺序不一致：{ids} vs {first}'
+def esc(s):return s.replace('\\_','_').replace('_','\\_')
 bib=[];typ=[]
-for i,r in enumerate(records,1):
- bib.append('@'+r['type']+'{'+r['id']+',\n'+',\n'.join('  '+k+' = {'+v+'}' for k,v in r.items() if k not in ['id','type'])+'\n}')
- authors=r['author'].replace(' and ','; ')
+for i,r in enumerate(refs,1):
+ fields=',\n'.join('  '+k+' = {'+v+'}' for k,v in r.items() if k not in ['id','type'])
+ bib.append('@'+r['type']+'{'+r['id']+',\n'+fields+'\n}')
+ a=r['author'].replace(' and ','; ').replace('{CABP 工程贡献者}','CABP 工程贡献者')
+ t=esc(r['title'])
  if r['type']=='article':
-  desc=authors+'，'+r['title']+'，'+r['journal']+'，'+r['volume']+('('+r['number']+')' if 'number' in r else '')+'：'+r['pages']+'，'+r['year']+'。'
-  extra=' DOI: '+r['doi']+'。'
- else:desc=authors+'，'+r['title']+'，'+r['url']+'，访问时间：2026 年 9 月 25 日。';extra=''
- typ.append(f'[{i}] '+(desc+extra).replace('\\_', '_').replace('_', '\\_').replace('{CABP 工程贡献者}', 'CABP 工程贡献者'))
+  s=a+'，'+t+'，'+esc(r['journal'])+'，'+r['volume']+(('('+r['number']+')') if 'number' in r else '')+'：'+r['pages']+'，'+r['year']+'。'
+  if 'doi' in r:s+=' DOI: '+r['doi']+'。'
+ elif r['type']=='inproceedings':
+  s=a+'，'+t+'，'+esc(r['booktitle'])+'：'+r['pages']+'，'+r['year']+'。'
+ elif r['type']=='book':
+  s=a+'，'+t+'，'+r['publisher']+'，'+r['year']+'。'
+ else:
+  s=a+'，'+t+'，'+esc(r['url'])+'，访问时间：2026 年 9 月 25 日。'
+ typ.append(f'[{i}] '+s)
 (P/'bibliography.bib').write_text('\n\n'.join(bib)+'\n')
 (P/'bibliography.typ').write_text('// 与 bibliography.bib 由 data/references_verified.json 同源生成，按正文初引顺序；格式遵从官方要求。\n#set par(first-line-indent:0em, hanging-indent:1.6em)\n\n'+'\n\n'.join(typ)+'\n')
+print('bibliography regenerated:',len(refs),'entries; appearance order verified')
