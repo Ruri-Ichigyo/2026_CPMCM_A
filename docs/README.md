@@ -2,6 +2,8 @@
 
 除项目根目录的 [`README.md`](../README.md) 外，项目 Markdown 文档均集中在本目录。代码、实验结果、官方输入、图表和论文源文件保留在原有功能目录，文档通过相对路径引用它们。
 
+[完整目录导航与存放规则](DIRECTORY_GUIDE.md)
+
 ## 从这里开始
 
 | 目的 | 文档 |
@@ -10,8 +12,8 @@
 | 查看运行、恢复与结果重建命令 | [`implementation/cabp/run-and-delivery.md`](implementation/cabp/run-and-delivery.md) |
 | 查看全量实验结果与限制 | [`implementation/cabp/reports/RESULTS_REPORT.md`](implementation/cabp/reports/RESULTS_REPORT.md) |
 | 编译和核验论文 | [`delivery/paper/README_reproduce_paper.md`](delivery/paper/README_reproduce_paper.md) |
-| 确认论文交付边界和人工事项 | [`delivery/paper/FINAL_AUDIT.md`](delivery/paper/FINAL_AUDIT.md) |
-| 查看本轮论文优化记录 | [`delivery/paper/optimization_summary.md`](delivery/paper/optimization_summary.md) |
+| 查看历史论文审阅 | [`archive/paper-history/FINAL_AUDIT.md`](archive/paper-history/FINAL_AUDIT.md) |
+| 查看历史论文优化记录 | [`archive/paper-history/optimization_summary.md`](archive/paper-history/optimization_summary.md) |
 
 ## 目录说明
 
@@ -19,9 +21,9 @@
 docs/
 ├── problem/                 # 题面附件中的算法说明
 ├── references/              # 文献笔记、参考文献与验证记录
-├── modeling/                # DNS、CABP 的建模设计和方案比较
+├── modeling/                # CABP 建模设计和方案比较
 ├── implementation/          # 当前 CABP 实现、实验报告和运行说明
-├── delivery/                # 论文复现、交付清单、终检与改进记录
+├── delivery/                # 当前论文构建、图表与证据说明
 ├── archive/                 # DNS、CABP++、重构和历史工程记录
 ├── active/                  # 正在进行的计划或审阅
 ├── planned/                 # 尚未开始的计划

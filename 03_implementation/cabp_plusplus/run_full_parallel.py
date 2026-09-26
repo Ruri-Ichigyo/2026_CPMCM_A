@@ -4,7 +4,7 @@ Runs 1500 experiments (100 cases x 5 core counts x 3 problems) across a
 worker pool. Per-case rows stream incrementally into ``results.csv`` so the
 run is resumable; plan archives and per-run detail JSONs are written alongside.
 
-Outputs (under --out-dir, default code/outputs/cabp_plus_full):
+Outputs (under --out-dir, default 03_implementation/cabp_plusplus/outputs/cabp_plus_full):
     results.csv              per-case table (13 columns, one row per experiment)
     summary.csv              overall + per-problem aggregates
     candidate_selection.csv  selection frequency of each candidate
@@ -20,7 +20,7 @@ evaluate_multicore_plan API.
 
 Usage (repo root):
     venv_cabp_plus/bin/python 03_implementation/cabp_plusplus/run_full_parallel.py \
-        --out-dir code/outputs/cabp_plus_full --workers 18 [--probe 2]
+        --out-dir 03_implementation/cabp_plusplus/outputs/cabp_plus_full --workers 18 [--probe 2]
 """
 
 import argparse
@@ -206,7 +206,7 @@ def _write_manifest(out_dir):
 
 def main():
     parser = argparse.ArgumentParser(description='CABP++ full campaign (parallel)')
-    parser.add_argument('--out-dir', default='code/outputs/cabp_plus_full')
+    parser.add_argument('--out-dir', default=str(Path(__file__).resolve().parent / 'outputs/cabp_plus_full'))
     parser.add_argument('--workers', type=int, default=max(1, os.cpu_count() - 2))
     parser.add_argument('--probe', type=int, default=0,
                         help='Run only the first N pending experiments (timing smoke)')

@@ -58,3 +58,6 @@ Thumbs.db
 .mpl-cache/
 .env
 .env.*
+
+# CABP++ local experiment outputs
+03_implementation/cabp_plusplus/outputs/

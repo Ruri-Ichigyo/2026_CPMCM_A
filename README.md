@@ -13,7 +13,7 @@
 - 全部候选评分记录共 **3,100** 条，逐例指标见 [`all_cases.csv`](03_implementation/cabp/reports/all_cases.csv)，方法、统计口径与限制见 [`结果报告`](docs/implementation/cabp/reports/RESULTS_REPORT.md)。
 - CABP++ 仅保留为后续探索。它在 `case_006`、4 核、问题一上为 37,281 周期，高于 CABP 的 27,957 周期，因此未用于论文结果或最终方案。
 - 已归档按竞赛规则命名的 63 页提交版 PDF 及其 MD5 校验文件；首页包含团队信息，第 2–63 页文本检索未发现学校名称、队员姓名或队伍编号。
-- 仓库文件已推送；竞赛平台上传和识别码提交仍需在平台完成。历史审阅记录见 [`论文终审`](docs/delivery/paper/FINAL_AUDIT.md)。
+- 竞赛平台上传和识别码提交需在平台完成。历史审阅记录见 [`论文终审`](docs/archive/paper-history/FINAL_AUDIT.md)。
 
 ## 参赛论文提交文件
 
@@ -21,15 +21,15 @@
 | --- | --- |
 | 试题编号 | **A** |
 | 队伍编号 | **26105370025** |
-| 提交版 PDF | [`A26105370025.pdf`](04_delivery/paper/A26105370025.pdf) |
+| 提交版 PDF | [`A26105370025.pdf`](04_delivery/submission/A26105370025.pdf) |
 | 页数 | 63 页，首页为团队信息封皮 |
-| MD5 校验文件 | [`A26105370025.md5`](04_delivery/paper/A26105370025.md5) |
+| MD5 校验文件 | [`A26105370025.md5`](04_delivery/submission/A26105370025.md5) |
 | 32 位论文识别码 | `02af007688c8ee53c215259150d6f426` |
 
 上传时选择 **A 题**，使用上表的 PDF 文件，并用 FileMD5.exe 复核识别码。Linux 下可在仓库根目录执行：
 
 ```bash
-(cd 04_delivery/paper && md5sum -c A26105370025.md5)
+(cd 04_delivery/submission && md5sum -c A26105370025.md5)
 ```
 
 复制、移动或重命名不会改变文件内容及 MD5；编辑或重新编译 PDF 后必须重新计算识别码。当前提交版是固定文件，后续源文件构建结果不保证与它逐字节一致。
@@ -62,9 +62,12 @@
 | [`03_implementation/cabp/`](03_implementation/cabp/) | 最终 CABP 代码、官方评估、结果数据与图表 |
 | [`03_implementation/cabp_plusplus/`](03_implementation/cabp_plusplus/) | CABP++ 探索代码，未纳入最终结果 |
 | [`03_implementation/dns/`](03_implementation/dns/) | 早期 DNS 代码与实验数据 |
-| [`04_delivery/paper/`](04_delivery/paper/) | Typst 论文源文件、图表、核验数据和 PDF |
+| [`04_delivery/submission/`](04_delivery/submission/) | 最终上传 PDF 与 MD5 校验文件 |
+| [`04_delivery/paper/`](04_delivery/paper/) | 可编辑论文工程：Typst 源码、图表、数据与构建脚本 |
 | [`docs/`](docs/) | 问题说明、参考资料、建模、实现、交付与归档文档 |
 | [`99_archive/`](99_archive/) | 交付包归档与协作者论文预览等非 Markdown 材料 |
+
+完整目录用途与存放规则见 [目录导航](docs/DIRECTORY_GUIDE.md)。压缩备份放在 `99_archive/packages/`，旧预览放在 `99_archive/previews/`，历史论文报告放在 `docs/archive/paper-history/`。
 
 ## 快速运行
 
@@ -105,4 +108,4 @@ typst compile --font-path fonts --ignore-system-fonts main.typ main.pdf
 
 `main.pdf` 为本地构建产物，不纳入 Git；用于本次提交的固定文件为上方的 `A26105370025.pdf`。封皮信息在 `main.typ` 开头维护，身份信息仅应出现在首页。
 
-数据重建、图表生成与证据核验见 [`论文复现说明`](docs/delivery/paper/README_reproduce_paper.md)；其中早期环境与目录描述属于历史记录，当前字体配置和直接编译命令以本节为准。图表设计说明见 [`学术图表设计`](docs/delivery/paper/ACADEMIC_FIGURE_DESIGN.md) 和 [`AI 绘图提示词`](docs/delivery/paper/AI_DRAWING_PROMPTS.md)。
+数据重建、图表生成与证据核验见 [`论文复现说明`](docs/delivery/paper/README_reproduce_paper.md)；历史编译说明单独归档，当前操作以该说明为准。图表设计说明见 [`学术图表设计`](docs/delivery/paper/ACADEMIC_FIGURE_DESIGN.md) 和 [`AI 绘图提示词`](docs/delivery/paper/AI_DRAWING_PROMPTS.md)。
