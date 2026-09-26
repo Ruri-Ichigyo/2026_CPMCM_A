@@ -15,3 +15,6 @@ typing_extensions==4.16.0
 # CCIS 实现与测试所需（原先手工装在 venv 中，未记录在本文件）
 networkx==3.7
 pytest
+
+# Publication statistical figures
+SciencePlots==2.2.2
