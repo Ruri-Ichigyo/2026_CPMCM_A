@@ -59,5 +59,6 @@ Thumbs.db
 .env
 .env.*
 
-# CABP++ local experiment outputs
-03_implementation/cabp_plusplus/outputs/
+
+
+04_delivery/paper/working_with_toc.pdf

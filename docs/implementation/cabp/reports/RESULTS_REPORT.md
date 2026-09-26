@@ -82,7 +82,7 @@ Python 3.14.4；PyMetis 2025.2.2；Matplotlib 3.11.2；固定依赖见 requireme
 
 ## 可复现运行方式
 
-参见 [运行与交付说明](../run-and-delivery.md)。代码入口 solve.py 可对任意官方格式图生成方案；full_suite.py 固定候选验证；build_results.py 从原始结果重建本报告与 PDF。所有 PDF 同名 PNG 用于预览；[source_data.json](../../../../03_implementation/cabp/figures/source_data.json) 保存最终绘图数据，generation_record.json 保存生成记录和来源哈希。
+参见 [运行与交付说明](../run-and-delivery.md)。代码入口 solve.py 可对任意官方格式图生成方案；full_suite.py 固定候选验证；build_results.py 从原始结果重建本报告与 PDF。所有 PDF 同名 PNG 用于预览；[source_data.json](../../../../03_implementation/cabp/figures/source_data.json.gz) 保存最终绘图数据，generation_record.json 保存生成记录和来源哈希。
 
 主要数据文件：[aggregate.json](../../../../03_implementation/cabp/reports/aggregate.json)（集合/问题/核数汇总）、[all_cases.csv](../../../../03_implementation/cabp/reports/all_cases.csv)（全部方案指标）、`03_implementation/cabp/code/outputs/`（方案、候选审计、压缩官方原始 JSON）和 `03_implementation/cabp/figures/`（数据图）。
 

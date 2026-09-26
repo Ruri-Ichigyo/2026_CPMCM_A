@@ -1,21 +1,21 @@
-# 项目目录导航
+# 论文目录与依赖
 
-| 目录 | 用途 | 存放规则 |
-| --- | --- | --- |
-| `00_problem/` | 官方题面、代码、配置和输入 | 保留原始资料 |
-| `01_references/` | 参考论文和竞赛规范 | 文献笔记放入 `docs/references/` |
-| `03_implementation/cabp/` | 正式算法与验证结果 | 论文实验以此处结果及对应报告为依据 |
-| `03_implementation/cabp_plusplus/` | CABP++ 探索实现 | 本机大体积结果放在 `outputs/`，不入 Git |
-| `03_implementation/dns/` | DNS 早期实现 | 保留历史复现依赖 |
-| `04_delivery/submission/` | 最终提交快照 | 仅放上传 PDF 和校验文件 |
-| `04_delivery/paper/` | 论文编辑工程 | 源码、数据、图表和脚本保持相对路径 |
-| `docs/delivery/paper/` | 当前论文说明 | 构建、绘图与证据说明 |
-| `02_modeling/` | CABP 建模设计及方案对比 | DNS 早期方案已归档 |
-| `docs/archive/paper-history/` | 历次论文审阅和完成报告 | 页数、日期、校验值只代表当时版本 |
-| `docs/archive/dns/` | DNS 历史说明及建模材料 | 历史依据，不作为当前任务清单 |
-| `99_archive/packages/` | 历史压缩交付包 | 保留原文件，包括已标明的副本 |
-| `99_archive/previews/` | 协作者与旧版 PDF 预览 | 不作为提交文件 |
+论文入口为 `04_delivery/paper/main.typ`。依赖按用途保留：
 
-根目录只保留 README、配置及功能目录；`.venv/` 和 `venv_cabp_plus/` 为本地解释器环境，为避免破坏绝对路径保留原位置。根目录 `00–04` 依次对应赛题、参考资料、建模、实现和交付。
+| 用途 | 必要文件或目录 |
+| --- | --- |
+| 排版编译 | `sections/`、`helpers.typ`、`generated_tables.typ`、`bibliography.typ`、`assets/`、`figures/`、`data/`、`fonts/` |
+| 图表生成 | `scripts/make_figures.py`、论文 CSV/JSON、CABP 的 `figures/calibration_data.json` 和 `reports/merge_audit.json` |
+| 表格与参考文献维护 | `scripts/build_paper.py`、`scripts/build_references.py` 及对应核验数据 |
+| 独立补充结果 | `supplementary_results.typ`、PDF 和 `scripts/build_supplement.py`；正文附录仍提及此附件 |
+| 算法与实验复现 | `03_implementation/cabp/`、`00_problem/official_attachment/` |
+| 拓扑基准 | `03_implementation/dns/code/official_dns.py`、`evaluator_wrapper.py` 和 `results/phase0_official/` 中的拓扑、单核结果 |
+| 来源与格式依据 | `00_problem/statement.docx`、`01_references/`、`docs/problem/` |
+| 建模过程 | `02_modeling/`：DNS、CABP 设计、阶段结果、方案比较及 CABP++ 探索文档 |
+| 固定提交 | `04_delivery/submission/` |
 
-新增计划放在 `docs/planned/`，实施中计划放在 `docs/active/`，已完成计划和审阅放入 `docs/archive/`。迁移明细见 [本次整理记录](archive/reorganization/2026-09-27-directory-organization.md)。
+`.venv/` 为本地 Python 依赖环境，不入库。字体二进制和实验原始大文件按 `.gitignore` 本地保留。
+
+已移出项目：CABP++ 实现及其环境、DNS 非基准算法与结果、历史归档、旧封皮和依赖旧工程路径的验收/打包脚本。移出文件保存在项目同级的带时间戳恢复目录，未删除；该目录不是论文依赖。
+
+保留原有功能目录名称，避免算法动态导入与来源记录失效。辅助脚本并不意味着全部已重新运行；本次检查范围见根目录 README 的可执行命令。
