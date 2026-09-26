@@ -39,9 +39,9 @@
   "manual_strength_review": "未增加因果、显著性、最优性或复现性结论",
   "postpass_annotation": "之后仅为校准分组及结论末段增加不可见 ptext 审计定位标记；未改文字。",
   "reviewed_section_sha256": {
-    "abstract.typ": "0296cdaa6dea540b57d8d7142da2c77e2f24395d4cf8125fa394cad0c79b7c74",
-    "conclusion.typ": "f77bcfccc492b89bdae70c6d7f9a586bdbab9cb09c503ece340bd51ee1572b95",
-    "evaluation.typ": "1aefe9103c1890c3d0923471bb50c310b75a0641f557f92b81b5c77c585a086d",
+    "abstract.typ": "3f2d15bd9eb6cf344aed2468415ed758c617e2faff7661e9b39f230244b1d18d",
+    "conclusion.typ": "296c2eaa1f0777add8aef1f70eb566fbba6ec542ebaf88d7b47d57f728653ccb",
+    "evaluation.typ": "251c34655b06a3f75082c0a596474e2f167624bf925a6664777d8049706b32f7",
     "appendix_code.typ": "eb44bfc146d1cf012413e0ce4dccd670a3b4f41914597f7093c1466adde02684",
     "ai_statement.typ": "18d7d4747399b4e79a83ac19bac35d0a66cfb5d2afc3f380d0900c57c76d5e68",
     "assumptions_symbols.typ": "d81a6b6fa4457d8fd15b7954068440bf1a746045d8b65d6208e346462058ade2",
