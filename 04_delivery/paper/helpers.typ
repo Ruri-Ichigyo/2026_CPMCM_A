@@ -12,7 +12,32 @@
 #let ptext(body) = body
 #let fig(file, caption, width: 100%) = figure(image("figures/svg/" + file + ".svg", width: width), caption: caption, gap: 0.65em)
 #let result-table(body, caption) = figure(body, kind: table, caption: caption)
-#let refs = (kwok: 1, graham1969: 2, ullman1975: 3, tso: 4, heft: 5, kwok1996: 6, yang1994: 7, arabnejad2014: 8, ilavarasan2007: 9, sinnen2007: 10, metis: 11, parhami2002: 12, jia2020dnns: 13, chen2021tvm: 14, herrmann2020: 15, li2023: 16, zhao2024: 17, cabp: 18, memory: 19, belady: 20)
+#let refs = (
+  kwok: 1,
+  graham1969: 2,
+  tso: 3,
+  chen2024npu: 4,
+  heft: 5,
+  metis: 6,
+  herrmann2020: 7,
+  herrmann2024: 8,
+  chen2018tvm: 9,
+  zheng2022alpa: 10,
+  kulagina2025: 11,
+  tang2023memory: 12,
+  coffman1972: 13,
+  li2024hyper: 14,
+  zhang2024dan: 15,
+  yu2023contention: 16,
+  li2024embed: 17,
+  wu2024bppts: 18,
+  song2024aeft: 19,
+  motenn2024: 20,
+  belady1966: 21,
+  zhu2024dco: 22,
+  kumar2024cobrra: 23,
+  ren2024perbank: 24,
+)
 #let refcite(key) = box[
   #move(dy: -0.4em)[
     #text(
