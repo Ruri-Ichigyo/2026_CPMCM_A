@@ -228,3 +228,5 @@
 #include "sections/ai_statement.typ"
 #include "sections/appendix_code.typ"
 #include "sections/appendix_results.typ"
+#pagebreak()
+#include "sections/appendix_d.typ"
