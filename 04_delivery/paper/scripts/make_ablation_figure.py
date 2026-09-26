@@ -66,8 +66,14 @@ def control_name(variant: str) -> str | None:
     return None
 
 
+def _num(value: float, digits: int) -> str:
+    """Format while collapsing negative zero so the table never shows "-0.0"."""
+    v = 0.0 if abs(value) < 0.5 * 10 ** -digits else value
+    return f"{v:.{digits}f}"
+
+
 def _cell(value: float) -> str:
-    return f"{value:.2f}"
+    return _num(value, 2)
 
 
 def write_typ_table(inputs: Path, out: Path) -> int:
@@ -84,7 +90,7 @@ def write_typ_table(inputs: Path, out: Path) -> int:
             rows.append([
                 name, PROBLEM_LABEL.get(problem, str(problem)), str(item["n"]),
                 _cell(item["mean_pct"]), _cell(item["median_pct"]),
-                f"[{item['p25_pct']:.1f}, {item['p75_pct']:.1f}]",
+                f"[{_num(item['p25_pct'], 1)}, {_num(item['p75_pct'], 1)}]",
                 f"{item['full_wins']}/{item['ties']}/{item['control_wins']}",
             ])
     # 表头单元格必须用逗号分隔：被 #import 的函数体内，相邻 [..][..] 会被当作合并内容传给 table.header。
@@ -96,8 +102,9 @@ def write_typ_table(inputs: Path, out: Path) -> int:
         "#figure(table(columns: 7, align: center, inset: 4pt, "
         "stroke: (bottom: 0.4pt + luma(75%)), table.header(repeat: true, " + head + "),\n"
         + body + "\n"
-        "), caption: [逐组件消融的逐例配对统计；差值定义为 100 × (关闭组件 − 完整 CABP) / 完整 CABP，"
-        ">0 表示该组件在实测中降低了 Makespan。每个单元格由真实官方评估记录汇总，n 为该口径下可配对的算例数。])\n"
+        "), caption: [逐组件消融的逐例配对统计；差值定义为 100 × (关闭组件 − 完整 CABP) / 完整 CABP，正值表示"
+        "该组件在实测中降低了 Makespan。每个单元格由真实官方评估记录汇总，n 为该口径下可配对的算例数。])"
+        "<ablation-table>\n"
         "]\n",
         encoding="utf-8",
     )

@@ -1,14 +1,22 @@
 """本程序及代码是在人工智能工具辅助下完成的。
 工具：OpenAI Codex；型号/版本：[待参赛队确认]；开发机构：OpenAI；发布日期：[待参赛队确认]。
+
+调用 Typst CLI（0.15.1）编译三份交付 PDF。固定 SOURCE_DATE_EPOCH，使同一源码
+每次编译得到逐字节相同的 PDF，FINAL_AUDIT.md 记录的 SHA256 才可复核。
 """
 from pathlib import Path
 import argparse
-import typst
+import os
+import subprocess
 p=argparse.ArgumentParser();p.add_argument('--working-toc',action='store_true');args=p.parse_args()
 P=Path(__file__).resolve().parents[1]
-for src,out in [('main.typ','paper_preview.pdf'),('supplementary_results.typ','supplementary_results.pdf'),('cover.typ','cover_preview.pdf')]:
- typst.compile(str(P/src),output=str(P/out),root=str(P))
+# 2026-01-01T00:00:00Z：仅用于可复现构建，不是真实交付时间。
+env={**os.environ,'SOURCE_DATE_EPOCH':'1767225600'}
+def build(src,out,extra=()):
+ subprocess.run(['typst','compile','--font-path',str(P/'fonts'),'--root',str(P),*extra,str(P/src),str(P/out)],check=True,env=env)
  print(out)
+for src,out in [('main.typ','paper_preview.pdf'),('supplementary_results.typ','supplementary_results.pdf'),('cover.typ','cover_preview.pdf')]:
+ build(src,out)
 if args.working_toc:
- typst.compile(str(P/'main.typ'),output=str(P/'working_with_toc.pdf'),root=str(P),sys_inputs={'toc':'true'})
+ build('main.typ','working_with_toc.pdf',extra=('--input','toc=true'))
  print('working_with_toc.pdf（非正式匿名版）')

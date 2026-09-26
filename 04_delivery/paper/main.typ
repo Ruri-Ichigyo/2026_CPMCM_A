@@ -65,23 +65,30 @@
 // 原则：段前略大、段后略小，层级越低越紧凑
 // ------------------------------------------------------------
 
-// 一级标题：如“一、问题重述”“四、问题一”
-#show heading.where(level: 1): set block(
+// 一级标题：如“一、问题重述”“四、问题一”——按华为杯规范：四号黑体，居中
+#show heading.where(level: 1): it => block(
   above: 1.35em,
-  below: 0.70em,
-)
+  below: 0.85em,
+  width: 100%,
+)[
+  #align(center)[#text(font: heiti, size: 14pt, weight: "bold")[#it]]
+]
 
-// 二级标题：如“4.1 模型建立”“4.2 优化目标与约束”
-#show heading.where(level: 2): set block(
+// 二级标题：如“4.1 模型建立”“4.2 优化目标与约束”——四号/小四号黑体
+#show heading.where(level: 2): it => block(
   above: 1.05em,
   below: 0.50em,
-)
+)[
+  #text(font: heiti, size: 12pt, weight: "bold")[#it]
+]
 
 // 三级标题：若后面使用“4.1.1”之类的小标题
-#show heading.where(level: 3): set block(
+#show heading.where(level: 3): it => block(
   above: 0.75em,
   below: 0.35em,
-)
+)[
+  #text(font: heiti, size: 12pt, weight: "bold")[#it]
+]
 
 
 // 保持现有编号、公式、图表和分章结构。
@@ -255,21 +262,22 @@
 
 #pagebreak()
 
-#include "sections/problem_statement.typ"
-#include "sections/analysis.typ"
-#include "sections/assumptions_symbols.typ"
-#include "sections/problem1.typ"
-#include "sections/problem2.typ"
-#include "sections/problem3.typ"
-#include "sections/evaluation.typ"
-#include "sections/conclusion.typ"
+#include("sections/problem_statement.typ")
+#include("sections/analysis.typ")
+#include("sections/assumptions_symbols.typ")
+#include("sections/problem1.typ")
+#include("sections/problem2.typ")
+#include("sections/problem3.typ")
+#include("sections/ablation_study.typ")
+#include("sections/evaluation.typ")
+#include("sections/conclusion.typ")
 #pagebreak()
-#heading(numbering:none)[参考文献]
-#include "bibliography.typ"
+#heading(numbering: none)[参考文献]
+#include("bibliography.typ")
 #pagebreak()
-#include "sections/ai_statement.typ"
-#include "sections/appendix_code.typ"
-#include "sections/appendix_results.typ"
+#include("sections/ai_statement.typ")
+#include("sections/appendix_code.typ")
+#include("sections/appendix_results.typ")
 
 #pagebreak()
 

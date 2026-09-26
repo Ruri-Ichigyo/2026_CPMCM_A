@@ -1,7 +1,7 @@
 #import "../helpers.typ": *
 
-
-#heading(numbering: none)[附录 B 核心算法伪代码]
+#set heading(numbering: none)
+= 附录 B 核心算法伪代码
 
 为便于说明本文求解过程，本附录给出 CABP 候选生成、固定预算多候选择优以及共享 L2 配对评价的核心伪代码。具体程序实现包括计算图构造、图划分、商图修复、通信热点合并、列表调度和完整执行评价等模块。
 

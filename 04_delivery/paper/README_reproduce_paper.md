@@ -6,7 +6,7 @@
 
 优先修改 sections/*.typ。数据表在 generated_tables.typ，由核验数据生成；不要手工改实验数值。bibliography.bib 与 bibliography.typ 同源维护。figures/svg 是正文插图，机制图原文件为 figures/source/*.drawio。
 
-要求 Typst 0.15.0 或本次使用的 Python typst 0.15.0（可用 `python3 -m pip install typst==0.15.0` 安装）；宋体 Songti SC/STSong、黑体 Heiti SC/PingFang SC。其他系统请安装合法可用的对应字体并修改入口字体名，再重新渲染检查；图 SVG 已含路径，不依赖字体文件。
+要求 Typst CLI 0.15.1；宋体 Songti SC/STSong、黑体 Heiti SC/PingFang SC。其他系统请安装合法可用的对应字体并修改入口字体名，再重新渲染检查；图 SVG 已含路径，不依赖字体文件。
 
 在 paper 目录中使用 Typst CLI：
 
@@ -16,7 +16,7 @@ typst compile supplementary_results.typ supplementary_results.pdf
 typst compile cover.typ cover_preview.pdf
 ```
 
-Python 绑定方式：
+`scripts/compile_paper.py` 调用同一个 Typst CLI，并固定 `SOURCE_DATE_EPOCH=1767225600`，使同一源码每次编译得到逐字节相同的 PDF（`FINAL_AUDIT.md` 记录的 SHA256 依赖这一点）：
 
 ```bash
 python3 scripts/compile_paper.py
@@ -47,7 +47,7 @@ python3 scripts/check_pdf.py
 
 ## 本轮交付
 
-- paper_preview.pdf：18 页匿名技术草稿，摘要、8 章、7 条参考文献及 3 个附录。
+- paper_preview.pdf：匿名技术草稿，摘要、9 章、7 条参考文献及 3 个附录。
 - supplementary_results.pdf：15 页逐例结果，500 行汇列 1500 条三问记录。
 - cover_preview.pdf：1 页单独填写预览，身份信息为空；官方原 Word 封面仍为最终核对依据。
 - 核心图 10 张、附录图 2 张；前 4 张含 .drawio，全部有 PDF/SVG/PNG。
@@ -59,4 +59,4 @@ python3 scripts/check_pdf.py
 
 依据已读取的官方上传手册，最终论文文件名及附件名需要结合真实队号确定（A+队号.pdf / A+队号.rar），PDF 的 MD5 应在最后一次修改后计算，上传后避免改动与已交哈希不一致；附件要求 50 MB 以内。这里的可编辑 ZIP 是工作交付，不冒充竞赛要求的 RAR，不含队号，也未进行系统上传。最终格式、封面和 AI 使用说明请按提供的官方文件人工核对。
 
-需补证而非文字修改可解决的问题：历史原始计划和 result.gz 缺失、部分本机计划与历史记录差异未定位。全量组件配对消融已补齐：见 `03_implementation/cabp/code/outputs/ablation_paired_20260927/ABLATION_REPORT.md`（该运行目录被 .gitignore 排除，随仓库提交的是由此生成的 `generated_ablation_table.typ` 与 `figures/svg/fig_stat_ablation.svg`） 与本目录 `generated_ablation_table.typ`、`figures/svg/fig_stat_ablation.svg`，命令为 `03_implementation/cabp/code/run_ablation_v2.py`。其余限制不阻止技术草稿交付，但不应升级为“全部独立复现”。
+需补证而非文字修改可解决的问题：历史原始计划和 result.gz 缺失、部分本机计划与历史记录差异未定位。全量组件配对消融已补齐：见 `03_implementation/cabp/code/outputs/ablation_paired_20260927/ABLATION_REPORT.md`（该运行目录被 .gitignore 排除；随仓库提交的是 `03_implementation/cabp/reports/ablation_20260927/` 报告副本，以及由此生成的 `generated_ablation_table.typ` 与 `figures/svg/fig_stat_ablation.svg`），命令为 `03_implementation/cabp/code/run_ablation_v2.py`。其余限制不阻止技术草稿交付，但不应升级为“全部独立复现”。
