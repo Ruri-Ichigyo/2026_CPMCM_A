@@ -61,6 +61,21 @@ python code/run_experiment.py --cases 1:10 --seeds 0 --problem 3 --variants cabp
 python code/full_suite.py --cases 1:100 --workers 4 --output code/outputs/reproduce_full
 ```
 
+## 组件消融（真实运行）
+
+消融入口独立于上面的 portfolio 流程，逐变体单独构造方案并交给未修改的官方评估器打分，不做候选选优。
+
+```bash
+python code/run_ablation_v2.py --cases 1:100 --cores 2 3 4 5 --problems 1 2 3 \
+  --design paired --merge-mode conservative --merge-fraction 0.1 --merge-load-factor 1.05 \
+  --parts-factor 2 --seed 0 --workers 18 --output code/outputs/ablation_paired_20260927
+python code/build_ablation_report.py --inputs code/outputs/ablation_paired_20260927
+python ../../04_delivery/paper/scripts/make_ablation_figure.py \
+  --inputs code/outputs/ablation_paired_20260927 --preview-dir ../../04_delivery/paper/figures/preview
+```
+
+`paired` 为完整 CABP 加四个单组件对照（关 MÉTIS 分区、关层次化修复、关热点合并、关 rank/EFT 调度）；`factorial` 得到 2^4 全部组合用于交互分析，代价约为配对设计的 3 倍。`--resume` 依据 manifest 逐作业续跑，已完成的 `receipts/*.json` 直接复用。消融是单一确定性配置，不是 portfolio 成绩，报告与论文据此限定口径。
+
 新实验使用新目录。中断后使用相同命令追加 `--resume`，代码和配置哈希不一致时拒绝混用结果。原始官方 JSON 以 gzip 压缩保存；计划为普通 JSON，可直接传给官方 CLI。
 
 运行时可在另一个终端执行 `python code/progress.py`，只读查看完整任务数、候选评分数和错误，不影响实验。

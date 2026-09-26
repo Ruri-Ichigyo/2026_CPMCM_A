@@ -523,8 +523,8 @@ def build_component_plan(
 ) -> Tuple[Dict[str, object], Dict[str, object]]:
     """Construct one valid plan for a component-ablation treatment."""
 
-    if problem not in {1, 2}:
-        raise ValueError("component ablation supports problem 1 or 2")
+    if problem not in {1, 2, 3}:
+        raise ValueError("component ablation supports problems 1, 2 and 3")
     if cores < 1 or parts_factor < 1:
         raise ValueError("cores and parts_factor must be positive")
     if config.partition not in {"metis", "topological"}:
@@ -564,14 +564,14 @@ def build_component_plan(
             cores,
             dict(capacity),
             bandwidth=bandwidth,
-            scene="B" if problem == 2 else "A",
-            cross_copy_delay=scene_b_cross_copy_delay if problem == 2 else scene_a_cross_wait,
+            scene="A" if problem == 1 else "B",
+            cross_copy_delay=scene_a_cross_wait if problem == 1 else scene_b_cross_copy_delay,
             fraction=merge_fraction,
             load_factor=merge_load_factor,
             max_accepted=merge_max_accepted,
         )
 
-    if problem == 2:
+    if problem != 1:
         plan, scheduling = scene_b_list_schedule(
             graph,
             mapping,

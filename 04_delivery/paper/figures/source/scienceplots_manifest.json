@@ -8,8 +8,8 @@
   },
   "packages": {
     "SciencePlots": "2.2.2",
-    "matplotlib": "3.11.2",
-    "numpy": "2.5.3"
+    "matplotlib": "3.10.7+dfsg1",
+    "numpy": "2.3.5"
   },
   "style": [
     "science",
@@ -63,22 +63,22 @@
   "figures": [
     {
       "file": "figures/svg/fig_stat_scaling.svg",
-      "sha256": "f416d1480c53168f885d71366959e22d3d51be22e29e5044e83d39ba9611818f",
+      "sha256": "be2d9a921f8ace7a118bbab2ebcb08f1ca2305cbf60eaf336ef769b41178220b",
       "description": "Each group: all 100 cases; box Q1/median/Q3, whiskers 1.5 IQR; all observations shown with deterministic horizontal jitter; diamonds arithmetic means. Spread across cases, not confidence intervals."
     },
     {
       "file": "figures/svg/fig_stat_case_heatmap.svg",
-      "sha256": "332d1e64d4ba9387cc0c790203b3d126dfd38c63463e1ae1c1ff370cbb1c32ff",
+      "sha256": "001ffde61cb8f758e886cc7824792d28e13157d688ccbae8b29ead195afc9b5d",
       "description": "100*(1-T/T_topological64), 800 cells, 100 cases x 4 core counts x 2 scenes; common color scale, original case order, no exclusions; dashed line separates cases 001–010."
     },
     {
       "file": "figures/svg/fig_stat_l2_paired.svg",
-      "sha256": "caaa0204bfc23558d54470f4bb66afb7faa482abff49730ae9647931136c6afd",
+      "sha256": "aeeee4d853c550b7c77ac98ea5ca18160551042c7fa98fce874c04cb9cc1bafc",
       "description": "500 same-plan pairs; 100*(1-T_L2/T_noL2). Empirical CDF retains ties and negative gains; scatter shows every pair, overlapping points retained. No fitted causal relation or pooled independence assumption."
     },
     {
       "file": "figures/svg/fig_stat_budget.svg",
-      "sha256": "a73a8cbda7450ce1874c976328a53501c9a8717d18c9bd2f89185c426913f7db",
+      "sha256": "4d5dd0d87a5c42c91e21070571342d17329991a939a4da0e74569ba79d54b41c",
       "description": "100*(1-T_current/T_previous_3candidate); all 800 scene/case/core observations, including unchanged budgets. This is a portfolio policy comparison, not component ablation."
     }
   ]

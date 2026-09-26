@@ -18,6 +18,17 @@ R = P.parents[1] / '03_implementation/cabp/reports/latest_20260926'
 OUT = P / 'figures/svg'
 COLORS = ['#0072B2', '#D55E00', '#009E73', '#CC79A7', '#555555']
 
+import matplotlib.font_manager as font_manager
+font_dirs = [str(P / 'fonts')]
+font_files = font_manager.findSystemFonts(fontpaths=font_dirs)
+for font_file in font_files:
+    try:
+        font_manager.fontManager.addfont(font_file)
+    except:
+        pass
+plt.rcParams['font.family'] = 'Noto Sans CJK SC'
+
+
 def read(name):
     with (R / name).open(encoding='utf-8-sig') as f:
         return list(csv.DictReader(f))

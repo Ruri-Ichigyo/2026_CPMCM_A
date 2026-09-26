@@ -66,4 +66,7 @@ python code/solve.py ../../00_problem/official_attachment/data/case_006.json \
 python -m unittest discover -s code -p 'test_*.py' -v
 ```
 
+组件消融由 `code/run_ablation_v2.py` 真实运行（每次只关一个组件，官方评估器打分），
+结果用 `code/build_ablation_report.py` 汇总；命令见[运行说明](docs/implementation/cabp/run-and-delivery.md)。
+
 论文固定实验记录包含 100 个算例、1–5 核、3 个问题，共 1,500 条结果。详见 [结果报告](docs/implementation/cabp/reports/RESULTS_REPORT.md) 和 [运行说明](docs/implementation/cabp/run-and-delivery.md)。重新运行的结果应与论文固定数据分开存放。

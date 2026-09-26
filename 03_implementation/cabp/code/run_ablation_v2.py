@@ -280,7 +280,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Official CABP component-ablation runner")
     parser.add_argument("--cases", default="1:100", help="e.g. 6, 1:10, 1-10, or 1,3,8")
     parser.add_argument("--cores", nargs="+", type=int, default=[2, 3, 4, 5])
-    parser.add_argument("--problems", nargs="+", type=int, choices=[1, 2], default=[1, 2])
+    parser.add_argument("--problems", nargs="+", type=int, choices=[1, 2, 3], default=[1, 2])
     parser.add_argument("--design", choices=["paired", "factorial"], default="paired")
     parser.add_argument("--merge-mode", choices=["conservative", "adaptive"], default="adaptive")
     parser.add_argument("--seed", type=int, default=0)
