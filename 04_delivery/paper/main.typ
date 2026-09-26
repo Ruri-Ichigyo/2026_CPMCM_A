@@ -6,11 +6,12 @@
 #let member-three = [黄庭婷]
 
 // ------------------------------------------------------------
-// 1. 字体（针对 macOS，尽量避免大量“字体不存在”警告）
+// 1. 字体（本机构建：全部使用已安装的开源 CJK 字体，避免字体缺失警告；
+//    宋体/黑体/楷体语义分别由思源宋体、思源黑体、霞鹜文楷等承担）
 // ------------------------------------------------------------
-#let songti = ("Songti SC", "STSong")
-#let heiti = ("Heiti SC", "PingFang SC")
-#let kaiti = ("Kaiti SC", "STKaiti", "Songti SC")
+#let songti = ("Noto Serif CJK SC", "Source Han Serif SC")
+#let heiti = ("Noto Sans CJK SC", "Source Han Sans SC")
+#let kaiti = ("LXGW WenKai",)
 
 // ------------------------------------------------------------
 // 2. 全局页面与正文
