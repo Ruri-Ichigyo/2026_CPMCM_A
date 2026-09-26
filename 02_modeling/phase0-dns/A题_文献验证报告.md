@@ -12,7 +12,7 @@
 | 编号 | 文献 | 验证方式 | 引用数 | 状态 |
 |------|------|---------|--------|------|
 | [1] | HEFT (Topcuoglu 2002) | DOI: 10.1109/71.993206 | 3662 | ✓ 已验证 |
-| [4] | Coffman & Graham 1972 | DOI: 10.1007/BF00289513 | 74 | ✓ 已验证 |
+| [4] | Coffman & Graham 1972 | DOI: 10.1007/BF00288685 | 74 | ✓ 已验证 |
 | [5] | MA-HEFT (Herrmann 2025) | arXiv:2503.22365 | - | ✓ 已验证 |
 | [6] | DCO (Zhu 2024) | arXiv:2512.07312 | 0 | ✓ 已验证 |
 | [7] | NPU Study (Chen 2024) | arXiv:2510.05632 | 2 | ✓ 已验证 |
@@ -53,10 +53,10 @@
 ---
 
 ### [4] Coffman & Graham ✓
-**完整标题**：On non-determinancy in simple computing devices  
+**完整标题**：Optimal scheduling for two-processor systems  
 **作者**：E. G. Coffman, R. L. Graham  
 **发表**：Acta Informatica, 1972, 1(3)  
-**DOI**：10.1007/BF00289513  
+**DOI**：10.1007/BF00288685  
 **引用数**：74  
 **验证状态**：✓ 已验证
 

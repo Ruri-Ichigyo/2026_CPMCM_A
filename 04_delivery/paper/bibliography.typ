@@ -13,7 +13,7 @@
 
 [6] Karypis, George; Kumar, Vipin，A Fast and High Quality Multilevel Scheme for Partitioning Irregular Graphs，SIAM Journal on Scientific Computing，20(1)：359-392，1998。DOI: 10.1137/S1064827595287997。
 
-[7] Herrmann, Julián; Kho, Jonathan; Uçar, Bora; Kaya, Kamer; Çatalyürek, Ümit V.，Acyclic Partitioning of Large Directed Acyclic Graphs，Journal of Parallel and Distributed Computing，145：1-13，2020。DOI: 10.1016/j.jpdc.2020.06.009。
+[7] Herrmann, Julián; Kho, Jonathan; Uçar, Bora; Kaya, Kamer; Çatalyürek, Ümit V.，Acyclic Partitioning of Large Directed Acyclic Graphs，2017 17th IEEE/ACM International Symposium on Cluster, Cloud and Grid Computing (CCGRID)：371-380，2017。DOI: 10.1109/CCGRID.2017.101。
 
 [8] Çatalyürek, Ümit V.; Devine, Karen; Faraj, Marcelo; Gottesbüren, Lars; Heuer, Tobias; Meyerhenke, Henning; Sanders, Peter; Schlag, Sebastian; Schulz, Christian; Seemaier, Daniel，More Recent Advances in (Hyper)Graph Partitioning，ACM Computing Surveys，55(12)：1-38，2023。DOI: 10.1145/3571808。
 
@@ -21,21 +21,21 @@
 
 [10] Zheng, Lianmin; Li, Zhuohan; Zhang, Hao; Zhuang, Yonghao; Chen, Zhicai; Huang, Yanping; Wang, Yida; Xu, Yuan; Zhuo, Danyang; Xing, Eric P.; Gonzalez, Joseph E.; Stoica, Ion，Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning，16th USENIX Symposium on Operating Systems Design and Implementation (OSDI 22)：559-578，2022。
 
-[11] Kulagina, Svetlana; Meyerhenke, Henning; Benoit, Anne，Mapping Large Memory-Constrained Workflows onto Heterogeneous Platforms，53rd International Conference on Parallel Processing (ICPP '24)：215-225，2024。DOI: 10.1145/3673038.3673062。
+[11] Kulagina, Svetlana; Meyerhenke, Henning; Benoit, Anne，Mapping Large Memory-Constrained Workflows onto Heterogeneous Platforms，53rd International Conference on Parallel Processing (ICPP '24)：305-316，2024。DOI: 10.1145/3673038.3673068。
 
-[12] Gonthier, Maxime; Marchal, Loris; Thibault, Samuel，Taming Data Locality for Task Scheduling Under Memory Constraint in Runtime Systems，Future Generation Computer Systems，143：248-261，2023。DOI: 10.1016/j.future.2022.12.029。
+[12] Gonthier, Maxime; Marchal, Loris; Thibault, Samuel，Taming Data Locality for Task Scheduling Under Memory Constraint in Runtime Systems，Future Generation Computer Systems，143：305-321，2023。DOI: 10.1016/j.future.2023.01.024。
 
-[13] Coffman, Edward G.; Graham, Ronald L.，Optimal Scheduling for Two-Processor Systems，Acta Informatica，1(3)：200-213，1972。DOI: 10.1007/BF00289513。
+[13] Coffman, Edward G.; Graham, Ronald L.，Optimal Scheduling for Two-Processor Systems，Acta Informatica，1(3)：200-213，1972。DOI: 10.1007/BF00288685。
 
 [14] Jin, Zewen; Ai, Congkun; Zhang, Guangpeng; Zhang, Hanbo; Wang, Haoran; Xiao, Shihan; Lei, Da; Jin, Xuefeng; Su, Teng; Li, Cheng，HyperParallel-MoE: Multi-Core Interleaved Scheduling for Fast MoE Training on Ascend NPUs，arXiv preprint arXiv:2605.23764，2026。
 
 [15] Liu, Runhao; Pei, Minnan; Ding, Fei; Yao, Guangzhen; Li, You; Xiao, Peng; Li, Gang; Zhang, Peng，LATTICE: Constraint-Directed Scheduling, Memory Planning, and Pipeline Refinement for NPUs，arXiv preprint arXiv:2607.17422，2026。
 
-[16] Dagli, Ismet; Belviranli, Mehmet E.，Shared Memory-Contention-Aware Concurrent DNN Execution for Diversely Heterogeneous System-on-Chips，Proceedings of the 29th ACM SIGPLAN Annual Symposium on Principles and Practice of Parallel Programming (PPoPP '24)：112-126，2024。DOI: 10.1145/3627535.3638475。
+[16] Dagli, Ismet; Belviranli, Mehmet E.，Shared Memory-Contention-Aware Concurrent DNN Execution for Diversely Heterogeneous System-on-Chips，Proceedings of the 29th ACM SIGPLAN Annual Symposium on Principles and Practice of Parallel Programming (PPoPP '24)：243-256，2024。DOI: 10.1145/3627535.3638502。
 
 [17] Merkel, Nikolai; Mayer, Ruben; Markl, Volker; Jacobsen, Hans-Arno，EmbedPart: Embedding-Driven Graph Partitioning for Scalable Graph Neural Network Training，arXiv preprint arXiv:2604.01000，2026。
 
-[18] Djigal, Hamza; Feng, Jun; Lu, Jiamin; Ge, Jidong，IPPTS: An Efficient Algorithm for Scientific Workflow Scheduling in Heterogeneous Computing Systems，IEEE Transactions on Parallel and Distributed Systems，32(5)：1057-1071，2021。DOI: 10.1109/TPDS.2020.3040375。
+[18] Djigal, Hamza; Feng, Jun; Lu, Jiamin; Ge, Jidong，IPPTS: An Efficient Algorithm for Scientific Workflow Scheduling in Heterogeneous Computing Systems，IEEE Transactions on Parallel and Distributed Systems，32(5)：1057-1071，2021。DOI: 10.1109/TPDS.2020.3041829。
 
 [19] Devaraj, Rajesh，Comments on “IPPTS: An Efficient Algorithm for Scientific Workflow Scheduling in Heterogeneous Computing Systems”，IEEE Transactions on Parallel and Distributed Systems，34(3)：810-811，2023。DOI: 10.1109/TPDS.2022.3232326。
 
@@ -45,6 +45,6 @@
 
 [22] Zhou, Zhongchun; Lai, Chengtao; Gu, Yuhang; Zhang, Wei，DCO: Dynamic Cache Orchestration for LLM Accelerators through Predictive Management，arXiv preprint arXiv:2512.07312，2025。
 
-[23] Bagchi, Aritra; Joshi, Dinesh; Panda, Preeti Ranjan，COBRRA: Contention-Aware Cache Bypass with Request-Response Arbitration，ACM Transactions on Embedded Computing Systems，23(2)：1-26，2024。DOI: 10.1145/3632748。
+[23] Bagchi, Aritra; Joshi, Dinesh; Panda, Preeti Ranjan，COBRRA: Contention-Aware Cache Bypass with Request-Response Arbitration，ACM Transactions on Embedded Computing Systems，23(1)：1-30，2024。DOI: 10.1145/3632748。
 
-[24] Sullivan, Connor Rudy; Manley, Alexander M.; Alian, Mohammad; Yun, Heechul，Per-Bank Bandwidth Regulation of Shared Last-Level Cache for Real-Time Systems，2024 IEEE Real-Time Systems Symposium (RTSS)：215-228，2024。DOI: 10.1109/RTSS62706.2024.00036。
+[24] Sullivan, Connor Rudy; Manley, Alexander M.; Alian, Mohammad; Yun, Heechul，Per-Bank Bandwidth Regulation of Shared Last-Level Cache for Real-Time Systems，2024 IEEE Real-Time Systems Symposium (RTSS)：336-348，2024。DOI: 10.1109/RTSS62706.2024.00036。

@@ -60,7 +60,7 @@
 ### [4] 关键路径法
 **Coffman, E. G., & Graham, R. L.** (1972). *Optimal scheduling for two-processor systems*. Acta Informatica, **1**(3), 200-213.
 
-**DOI**: [10.1007/BF00289513](https://doi.org/10.1007/BF00289513)
+**DOI**: [10.1007/BF00288685](https://doi.org/10.1007/BF00288685)
 
 **内容**：
 - 定义关键路径（Critical Path）：DAG中从入口到出口的最长路径
@@ -395,7 +395,7 @@ cache_bandwidth_bytes_per_cycle 250
 
 [3] KWOK Y K, AHMAD I. Static scheduling algorithms for allocating directed task graphs to multiprocessors[J]. ACM Computing Surveys, 1999, 31(4): 406-471. DOI: 10.1145/344588.344618.
 
-[4] COFFMAN E G, GRAHAM R L. Optimal scheduling for two-processor systems[J]. Acta Informatica, 1972, 1(3): 200-213. DOI: 10.1007/BF00289513.
+[4] COFFMAN E G, GRAHAM R L. Optimal scheduling for two-processor systems[J]. Acta Informatica, 1972, 1(3): 200-213. DOI: 10.1007/BF00288685.
 
 [5] HERRMANN J, KULAGINA S, BENOIT A, et al. Memory-aware Adaptive Scheduling of Scientific Workflows on Heterogeneous Architectures[EB/OL]. arXiv:2503.22365, 2025. [2026-09-23]. https://arxiv.org/abs/2503.22365.
 
