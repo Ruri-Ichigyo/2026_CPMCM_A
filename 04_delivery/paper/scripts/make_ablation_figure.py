@@ -123,39 +123,42 @@ def main() -> None:
             "axes.spines.top": False, "axes.spines.right": False,
             "xtick.top": False, "ytick.right": False, "axes.unicode_minus": False,
         })
-        fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.2), layout="constrained")
+        fig, axes = plt.subplots(2, 2, figsize=(7.0, 5.2), layout="constrained")
         y = np.arange(len(order))
         height = 0.8 / max(len(problems), 1)
         for k, problem in enumerate(problems):
             means, lows, highs = [], [], []
             for name in order:
                 values = subset(name, problem)
+                p25, p75 = (np.percentile(values, [25, 75]) if values.size else (0.0, 0.0))
                 means.append(values.mean() if values.size else 0.0)
-                lows.append(values.mean() - values.min() if values.size else 0.0)
-                highs.append(values.max() - values.mean() if values.size else 0.0)
+                lows.append(abs(means[-1] - p25))
+                highs.append(abs(p75 - means[-1]))
             offset = (k - (len(problems) - 1) / 2) * height
-            axes[0].barh(y + offset, means, height * 0.92, color=COLORS[k], alpha=0.8,
-                         label=PROBLEM_LABEL.get(problem, str(problem)))
-            axes[0].errorbar(means, y + offset, xerr=[lows, highs], fmt="none",
-                             ecolor="#333333", elinewidth=0.7, capsize=2)
-        axes[0].axvline(0, color="#555555", lw=0.7, ls="--")
-        axes[0].set_yticks(y, order)
-        axes[0].set(xlabel="关闭组件后 Makespan 相对变化（%）", title="(a) 组件贡献（全核数配对）")
-        axes[0].legend(loc="lower right")
-        axes[0].grid(axis="x", alpha=0.15)
+            axes[0, 0].barh(y + offset, means, height * 0.92, color=COLORS[k], alpha=0.8,
+                            label=PROBLEM_LABEL.get(problem, str(problem)))
+            axes[0, 0].errorbar(means, y + offset, xerr=[lows, highs], fmt="none",
+                                ecolor="#333333", elinewidth=0.7, capsize=2)
+        axes[0, 0].axvline(0, color="#555555", lw=0.7, ls="--")
+        axes[0, 0].set_yticks(y, order)
+        axes[0, 0].set(xlabel="关闭组件后 Makespan 相对变化（%）", title="(a) 组件贡献（均值，误差条为 P25–P75）")
+        axes[0, 0].legend(loc="upper right", fontsize=7.5)
+        axes[0, 0].grid(axis="x", alpha=0.15)
 
         cores_list = sorted({row["cores"] for row in pairs})
-        for name, color, marker in zip(order, COLORS, ["o", "s", "^", "D"]):
-            for problem, ls in zip(problems, ["-", "--", ":"]):
+        panels = [(0, 1), (1, 0), (1, 1)]
+        for problem, (row, col) in zip(problems, panels):
+            ax = axes[row, col]
+            for name, color, marker in zip(order, COLORS, ["o", "s", "^", "D"]):
                 means = [subset(name, problem, c).mean() if subset(name, problem, c).size else np.nan
                          for c in cores_list]
-                axes[1].plot(cores_list, means, marker + ls, color=color, markersize=4,
-                             label=f"{name}·{PROBLEM_LABEL.get(problem, problem)}")
-        axes[1].axhline(0, color="#555555", lw=0.7, ls="--")
-        axes[1].set(xlabel="核心数", ylabel="关闭组件后 Makespan 相对变化（%）", title="(b) 逐核数效应",
-                    xticks=cores_list)
-        axes[1].legend(fontsize=6.5, loc="best", ncol=1)
-        axes[1].grid(alpha=0.15)
+                ax.plot(cores_list, means, marker + "-", color=color, markersize=4, label=name)
+            ax.axhline(0, color="#555555", lw=0.7, ls="--")
+            ax.set(xlabel="核心数", ylabel="关闭组件后 Makespan 相对变化（%）",
+                   title=f"({'bcd'[panels.index((row, col))]}) {PROBLEM_LABEL.get(problem, problem)}",
+                   xticks=cores_list)
+            ax.legend(fontsize=6.5, loc="upper left")
+            ax.grid(alpha=0.15)
         path = OUT / "fig_stat_ablation.svg"
         fig.savefig(path, metadata={"Date": None}, facecolor="white")
         if args.preview_dir:

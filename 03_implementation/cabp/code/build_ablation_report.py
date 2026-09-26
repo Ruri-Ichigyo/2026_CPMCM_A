@@ -47,9 +47,20 @@ FACTOR_NAME = {
 }
 
 
-def load_rows(run: Path) -> List[Dict[str, str]]:
-    with (run / "summary.csv").open(encoding="utf-8-sig") as stream:
-        return list(csv.DictReader(stream))
+def load_rows(run: Path) -> List[Dict[str, object]]:
+    """Prefer the finished ``summary.csv``; otherwise read per-job receipts.
+
+    The runner writes ``summary.csv`` only after the last job, so reading the
+    receipts lets a still-running or interrupted run be reported honestly.
+    """
+    summary = run / "summary.csv"
+    if summary.is_file():
+        with summary.open(encoding="utf-8-sig") as stream:
+            return list(csv.DictReader(stream))
+    rows = []
+    for path in sorted(run.glob("*/*/receipts/*.json")):
+        rows.append(json.loads(path.read_text(encoding="utf-8")))
+    return rows
 
 
 def finite(value: str) -> Optional[float]:
