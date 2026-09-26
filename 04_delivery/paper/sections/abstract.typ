@@ -1,7 +1,7 @@
 #import "../helpers.typ": *
 
 
-#align(center, text(font: ("Noto Sans CJK SC", "Source Han Sans SC"), size:16pt, weight:"bold")[基于通信感知平衡划分的多核 NPU 计算图调度与缓存性能分析])
+#align(center, text(font: ("Noto Sans CJK SC",), size:16pt, weight:"bold")[基于通信感知平衡划分的多核 NPU 计算图调度与缓存性能分析])
 #v(1em)
 #align(center)[摘要]
 多核神经网络处理器的执行时间同时受到操作依赖、计算负载、张量搬运与存储容量约束。针对三个逐步改变执行机制的场景，本文以操作分组、子图分核和核内顺序为决策，以官方执行模型的最终 Makespan 为主目标，以新增搬运为辅助指标，建立通信感知平衡划分与调度方法 CABP。该方法的核心创新在于双重权重建模（同时编码计算负载和通信代价）、分离式生成-评价架构、受保护的热点合并策略、Portfolio 多粒度组合以及商图无环修复算法。

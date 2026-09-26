@@ -6,11 +6,12 @@
 #let member-three = [黄庭婷]
 
 // ------------------------------------------------------------
-// 1. 字体（本机构建：全部使用已安装的开源 CJK 字体，避免字体缺失警告；
-//    宋体/黑体/楷体语义分别由思源宋体、思源黑体、霞鹜文楷等承担）
+// 1. 字体：全部使用 fonts/ 目录随附的开源 CJK 字体（sh fonts/fetch.sh 下载），
+//    构建：typst compile --font-path fonts --ignore-system-fonts main.typ main.pdf
+//    宋体→Noto Serif CJK SC（思源宋体同源），黑体→Noto Sans CJK SC，楷体→霞鹜文楷
 // ------------------------------------------------------------
-#let songti = ("Noto Serif CJK SC", "Source Han Serif SC")
-#let heiti = ("Noto Sans CJK SC", "Source Han Sans SC")
+#let songti = ("Noto Serif CJK SC",)
+#let heiti = ("Noto Sans CJK SC",)
 #let kaiti = ("LXGW WenKai",)
 
 // ------------------------------------------------------------

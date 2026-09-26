@@ -56,3 +56,7 @@ Thumbs.db
 # 本地临时文件（来自 PR 3）
 *.bak-before-*
 .~lock.*#
+
+# 论文构建字体：二进制不入库，克隆后执行 sh fonts/fetch.sh
+04_delivery/paper/fonts/*.otf
+04_delivery/paper/fonts/*.ttf
