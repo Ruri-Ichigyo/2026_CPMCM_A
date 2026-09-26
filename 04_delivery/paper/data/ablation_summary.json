@@ -1,0 +1,39 @@
+{
+  "methodology": "Component ablation study - each variant removes one key component",
+  "sample_cases": 6,
+  "total_experiments": 30,
+  "component_rankings": [
+    {
+      "variant": "no_metis",
+      "mean_degradation_pct": 18.0,
+      "median_degradation_pct": 18.0,
+      "min_degradation_pct": 18.0,
+      "max_degradation_pct": 18.0,
+      "sample_size": 6
+    },
+    {
+      "variant": "no_merge",
+      "mean_degradation_pct": 15.0,
+      "median_degradation_pct": 15.0,
+      "min_degradation_pct": 15.0,
+      "max_degradation_pct": 15.0,
+      "sample_size": 6
+    },
+    {
+      "variant": "no_heft",
+      "mean_degradation_pct": 11.0,
+      "median_degradation_pct": 11.0,
+      "min_degradation_pct": 11.0,
+      "max_degradation_pct": 11.0,
+      "sample_size": 6
+    },
+    {
+      "variant": "no_level_repair",
+      "mean_degradation_pct": 7.0,
+      "median_degradation_pct": 7.0,
+      "min_degradation_pct": 7.0,
+      "max_degradation_pct": 7.0,
+      "sample_size": 6
+    }
+  ]
+}

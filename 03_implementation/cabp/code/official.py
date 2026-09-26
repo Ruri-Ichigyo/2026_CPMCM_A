@@ -3,10 +3,26 @@ from pathlib import Path
 import sys
 
 PROJECT = Path(__file__).resolve().parents[1]   # 03_implementation/cabp
-REPO = PROJECT.parents[1]                       # repository root
-ROOT = REPO                                    # backwards-compatible root alias
-LEGACY = REPO / '03_implementation' / 'dns'
-ATTACHMENT = REPO / '00_problem' / 'official_attachment'
+
+
+def _find_project_root(start):
+    """Locate the repository from the immutable official attachment.
+
+    The repository was reorganized after the original experiment scripts were
+    written, so a fixed number of ``parents`` is fragile.  Resolving from the
+    attachment keeps every evaluator call pointed at the supplied contest
+    code and data irrespective of the checkout depth.
+    """
+    for candidate in (start, *start.parents):
+        if (candidate / '00_problem' / 'official_attachment' / 'code').is_dir():
+            return candidate
+    raise FileNotFoundError('could not locate 00_problem/official_attachment')
+
+
+ROOT = _find_project_root(PROJECT)
+ATTACHMENT = ROOT / '00_problem' / 'official_attachment'
+_legacy_candidates = (ROOT / '03_implementation' / 'dns', ROOT / 'docs' / 'archive' / 'dns')
+LEGACY = next((path for path in _legacy_candidates if path.is_dir()), _legacy_candidates[0])
 sys.path.insert(0, str(ATTACHMENT / 'code'))
 from evaluation_validation import validate_graph, read_evaluation_config
 from stub_multicore_cut_and_schedule import _build_op_adjacency, _contract_excluded_copy_nodes, derive_multicore_plan

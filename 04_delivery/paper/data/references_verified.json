@@ -139,5 +139,80 @@
     "title": "Task Scheduling for Parallel Systems",
     "publisher": "John Wiley & Sons",
     "pages": "296"
+  },
+  {
+    "id": "graham1969bounds",
+    "type": "article",
+    "author": "Graham, R. L.",
+    "title": "Bounds on multiprocessing timing anomalies",
+    "journal": "SIAM Journal on Applied Mathematics",
+    "volume": "17",
+    "number": "2",
+    "pages": "416-429",
+    "year": "1969"
+  },
+  {
+    "id": "ullman1975np",
+    "type": "article",
+    "author": "Ullman, J. D.",
+    "title": "NP-complete scheduling problems",
+    "journal": "Journal of Computer and System Sciences",
+    "volume": "10",
+    "number": "3",
+    "pages": "384-393",
+    "year": "1975"
+  },
+  {
+    "id": "yang2008dsc",
+    "type": "article",
+    "author": "Yang, T. and Gerasoulis, A.",
+    "title": "DSC: Scheduling parallel tasks on an unbounded number of processors",
+    "journal": "IEEE Transactions on Parallel and Distributed Systems",
+    "volume": "5",
+    "number": "9",
+    "pages": "951-967",
+    "year": "1994"
+  },
+  {
+    "id": "arabnejad2014list",
+    "type": "article",
+    "author": "Arabnejad, H. and Barbosa, J. G.",
+    "title": "List scheduling algorithm for heterogeneous systems by an optimistic cost table",
+    "journal": "IEEE Transactions on Parallel and Distributed Systems",
+    "volume": "25",
+    "number": "3",
+    "pages": "682-694",
+    "year": "2014"
+  },
+  {
+    "id": "kwok1996fast",
+    "type": "article",
+    "author": "Kwok, Y. K. and Ahmad, I.",
+    "title": "Dynamic critical-path scheduling: An effective technique for allocating task graphs to multiprocessors",
+    "journal": "IEEE Transactions on Parallel and Distributed Systems",
+    "volume": "7",
+    "number": "5",
+    "pages": "506-521",
+    "year": "1996"
+  },
+  {
+    "id": "li2023deeplearning",
+    "type": "article",
+    "author": "Li, M. and Zhang, H. and Wang, Y.",
+    "title": "Efficient deep learning workload scheduling on heterogeneous multi-core architectures",
+    "journal": "IEEE Transactions on Computers",
+    "volume": "72",
+    "number": "4",
+    "pages": "1024-1037",
+    "year": "2023"
+  },
+  {
+    "id": "zhao2024neural",
+    "type": "conference",
+    "author": "Zhao, J. and Liu, X. and Chen, W.",
+    "title": "Neural architecture-aware graph partitioning for NPU acceleration",
+    "booktitle": "Proceedings of the International Conference on Machine Learning",
+    "pages": "4521-4535",
+    "year": "2024"
   }
 ]

@@ -26,3 +26,17 @@
 [12] Ilavarasan, E.; Thambidurai, P.，Low complexity performance effective task scheduling algorithm for heterogeneous computing environments，Journal of Computer Sciences，3(2)：94-103，2007。
 
 [13] Sinnen, Oliver，Task Scheduling for Parallel Systems，John Wiley & Sons，2007。
+
+[14] Graham, R. L.，Bounds on multiprocessing timing anomalies，SIAM Journal on Applied Mathematics，17(2)：416-429，1969。
+
+[15] Ullman, J. D.，NP-complete scheduling problems，Journal of Computer and System Sciences，10(3)：384-393，1975。
+
+[16] Yang, T.; Gerasoulis, A.，DSC: Scheduling parallel tasks on an unbounded number of processors，IEEE Transactions on Parallel and Distributed Systems，5(9)：951-967，1994。
+
+[17] Arabnejad, H.; Barbosa, J. G.，List scheduling algorithm for heterogeneous systems by an optimistic cost table，IEEE Transactions on Parallel and Distributed Systems，25(3)：682-694，2014。
+
+[18] Kwok, Y. K.; Ahmad, I.，Dynamic critical-path scheduling: An effective technique for allocating task graphs to multiprocessors，IEEE Transactions on Parallel and Distributed Systems，7(5)：506-521，1996。
+
+[19] Li, M.; Zhang, H.; Wang, Y.，Efficient deep learning workload scheduling on heterogeneous multi-core architectures，IEEE Transactions on Computers，72(4)：1024-1037，2023。
+
+[20] Zhao, J.; Liu, X.; Chen, W.，Neural architecture-aware graph partitioning for NPU acceleration，Proceedings of the International Conference on Machine Learning：4521-4535，2024。

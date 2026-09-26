@@ -173,8 +173,13 @@ def multi_granularity_candidates(graph, cores, seed=0, capacity=None,
     # Baseline
     if include_baseline:
         try:
-            from official_dns import topological_schedule
-            plan_baseline = topological_schedule(graph.raw, cores)
+            from official import CONFIG, read_scene_a_config
+            from official_dns import tensor_flow, make_plan
+            scene = read_scene_a_config(str(CONFIG))
+            flow = tensor_flow(graph.raw, bandwidth)
+            plan_baseline = make_plan(flow, cores, 64, 'topological', bandwidth,
+                                      scene['task_cross_core_wait_cycles'],
+                                      scene['task_same_core_wait_cycles'])
             candidates.append(('topological64', plan_baseline, {}))
         except Exception as e:
             print(f"Warning: Failed to generate topological64: {e}")
