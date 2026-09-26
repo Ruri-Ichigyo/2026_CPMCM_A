@@ -1,8 +1,8 @@
 // 自动读取核验 CSV 汇列；原始计划重放仍为 PARTIAL。
 #set page(paper:"a4",flipped:true,margin:1.6cm,header:none,footer:context align(center,counter(page).display("1")))
-#set text(font:("Songti SC","STSong"),size:12pt,lang:"zh")
+#set text(font:("Noto Serif CJK SC", "PingFang SC"),size:12pt,lang:"zh")
 #set par(leading:0.25em)
-#align(center,text(font:("Heiti SC","PingFang SC"),size:16pt)[三问逐算例结果附件])
+#align(center,text(font:("Noto Sans CJK SC", "PingFang SC"),size:16pt)[三问逐算例结果附件])
 数据来源：固定提交 9d457c6e7cf0ec68e82918bfe41f96c1cd673309 的记录，经一致性复算。共 500 行，每行汇列一个算例及核数的三问结果（1500 条原记录）。时间单位为 cycles，新增搬运单位为 bytes。第 3 问的新增搬运为缓存模拟前的逻辑 COPY 口径；命中率为逐例字节命中率。
 
 AI 辅助整理：OpenAI Codex；型号/版本及发布日期：[待参赛队确认]；开发机构：OpenAI。历史原始计划缺失，以下不是全量独立重放证明。

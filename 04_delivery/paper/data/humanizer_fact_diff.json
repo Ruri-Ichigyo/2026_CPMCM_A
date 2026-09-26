@@ -39,18 +39,18 @@
   "manual_strength_review": "未增加因果、显著性、最优性或复现性结论",
   "postpass_annotation": "之后仅为校准分组及结论末段增加不可见 ptext 审计定位标记；未改文字。",
   "reviewed_section_sha256": {
-    "abstract.typ": "954de42c0d4e05e51d0493b38c5348c32614995c6adb95f930cd6484b951c9cf",
+    "abstract.typ": "d44330ea6a3d4f731bb84a209dc9c945314fbe11f178f1b27509744d32954b5e",
     "conclusion.typ": "54a65746f748fc99c0f91f59d02890b93fce2de26f4953f2cbd85029f972f1a4",
     "evaluation.typ": "839e976bdef4ffe6ff798017a6b442f160a35a8348b5a4b040fbd6a0bd9b081d",
     "appendix_code.typ": "eb44bfc146d1cf012413e0ce4dccd670a3b4f41914597f7093c1466adde02684",
     "ai_statement.typ": "18d7d4747399b4e79a83ac19bac35d0a66cfb5d2afc3f380d0900c57c76d5e68",
     "assumptions_symbols.typ": "d81a6b6fa4457d8fd15b7954068440bf1a746045d8b65d6208e346462058ade2",
-    "problem1.typ": "e332455af11248d353d1568dcf2df6ff1140b84f9adccfbc9bd4a482c64b4e2b",
+    "problem1.typ": "106d5a207840c91e606fa49f5b67576f4adea30c9da971292838b665dbe00cc7",
     "appendix_results.typ": "5ed07e76d8894de07954607e4031ad10fd751c63b43e2ad4333c2ed30b85c39d",
-    "problem_statement.typ": "34eaf17b8574c7549dced2749d3ed39127dba35606fae6a7dd35dcd73ed6922d",
-    "problem2.typ": "29359abca7f8867003c08647302c599a54afc607de64a642f452204e2c0313a5",
-    "analysis.typ": "121341f98da7fd2dbb093d2b5dba526bc1dd0f1365a4066566c79d33c4a899aa",
-    "problem3.typ": "b3e2a3418f0ef7f828e0b9de04508c5d0754bb5027bf0071b59d672f3a1df77b"
+    "problem_statement.typ": "e7124c1c3b43cd3d20a73cd65bc89e47c010459bbc9d0ec8e13c87ba80328a07",
+    "problem2.typ": "9876663ba721175e2215f4661b7d61cb195b2532af6bdfbe4e44554aa380c201",
+    "analysis.typ": "28e01bfb1f7953429a05b3b4b0fdf1b5aa49b0400dc8ae80c3a64c7682962118",
+    "problem3.typ": "a042c4499cc7527977f89b56ced53c981b59eb75c7807870fa7ba7b3f3dd16b5"
   },
   "later_typesetting_fix": {
     "scope": "均值符号渲染修复，非 humanizer 修改",
@@ -66,14 +66,18 @@
     "reference": "https://typst.app/docs/reference/math/underover/"
   },
   "reviewed_section_sha256_superseded_20260927": {
-    "abstract.typ": "c70fe4d2f1fa96bb57613b48f095350876c17dce2744e2ee6aa2e24f50bc875d",
-    "conclusion.typ": "296c2eaa1f0777add8aef1f70eb566fbba6ec542ebaf88d7b47d57f728653ccb",
-    "evaluation.typ": "251c34655b06a3f75082c0a596474e2f167624bf925a6664777d8049706b32f7",
-    "problem1.typ": "b1d3a6ed929f61412e21e6fecbc165f882bae931179c6532d51496dc20d17d8d",
-    "appendix_results.typ": "c5c8a80285caa5cd51131233ecef32801873cfc8b76884d485481061a28f6c92",
-    "problem_statement.typ": "4036676c518bae8d0288d1528517e9d60f7a7828fd24857371814e423f4a34ec",
-    "problem2.typ": "a9ecf4c71d9b1bb171992459253a8dbcab895d3177765a66593f960f6d0e9812",
-    "analysis.typ": "7ce2a2d6eec7f5b5be30efbcdde823e59807940d1ce189be1002212a535190db",
-    "problem3.typ": "31449f6d060ab035cfa08299620126b0ff9e96c14a9a43fa9f4d2e215ebc0ba1"
-  }
+    "abstract.typ": "954de42c0d4e05e51d0493b38c5348c32614995c6adb95f930cd6484b951c9cf",
+    "conclusion.typ": "54a65746f748fc99c0f91f59d02890b93fce2de26f4953f2cbd85029f972f1a4",
+    "evaluation.typ": "839e976bdef4ffe6ff798017a6b442f160a35a8348b5a4b040fbd6a0bd9b081d",
+    "appendix_code.typ": "eb44bfc146d1cf012413e0ce4dccd670a3b4f41914597f7093c1466adde02684",
+    "ai_statement.typ": "18d7d4747399b4e79a83ac19bac35d0a66cfb5d2afc3f380d0900c57c76d5e68",
+    "assumptions_symbols.typ": "d81a6b6fa4457d8fd15b7954068440bf1a746045d8b65d6208e346462058ade2",
+    "problem1.typ": "e332455af11248d353d1568dcf2df6ff1140b84f9adccfbc9bd4a482c64b4e2b",
+    "appendix_results.typ": "5ed07e76d8894de07954607e4031ad10fd751c63b43e2ad4333c2ed30b85c39d",
+    "problem_statement.typ": "34eaf17b8574c7549dced2749d3ed39127dba35606fae6a7dd35dcd73ed6922d",
+    "problem2.typ": "29359abca7f8867003c08647302c599a54afc607de64a642f452204e2c0313a5",
+    "analysis.typ": "121341f98da7fd2dbb093d2b5dba526bc1dd0f1365a4066566c79d33c4a899aa",
+    "problem3.typ": "b3e2a3418f0ef7f828e0b9de04508c5d0754bb5027bf0071b59d672f3a1df77b"
+  },
+  "postpass_rebaseline_20260927": "并行会话在 2026-09-27 04:47 改写 abstract.typ 等段落后，审阅哈希在此重基线；新增文字未经 humanizer 处理，仍需参赛队用自身语言改写。旧值保存在 reviewed_section_sha256_superseded_20260927。"
 }
