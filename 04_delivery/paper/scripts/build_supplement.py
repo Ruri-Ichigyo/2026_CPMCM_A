@@ -15,8 +15,8 @@ source=r'''// 自动读取核验 CSV 汇列；原始计划重放仍为 PARTIAL�
 
 AI 辅助整理：OpenAI Codex；型号/版本及发布日期：[待参赛队确认]；开发机构：OpenAI。历史原始计划缺失，以下不是全量独立重放证明。
 
-#table(columns:(auto,auto,1fr,1fr,1fr,1fr,1fr,1fr,1fr),align:right,inset:3pt,stroke:(bottom:0.3pt+luma(80%)),
- table.header([算例],[核数],[问题一时间],[问题二时间],[问题三时间],[一新增搬运],[二新增搬运],[三新增搬运],[L2 命中率]),
+#table(columns:(auto,auto,1fr,1fr,1fr,1fr,1fr,1fr,1fr),align:right,inset:3pt,stroke:none,
+ table.hline(stroke:1.2pt),table.header([算例],[核数],[问题一时间],[问题二时间],[问题三时间],[一新增搬运],[二新增搬运],[三新增搬运],[L2 命中率]),table.hline(stroke:0.7pt),
 '''
 for case in sorted({r['case'] for r in rows}):
  for n in range(1,6):
