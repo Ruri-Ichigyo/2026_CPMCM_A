@@ -1,8 +1,10 @@
 # 图表方案与交付清单（2026-09-27 更新）
 
-论文只使用 `figures/svg/` 下的 9 个 SVG；`figures/source/figure_index.json` 由
-`scripts/index_figures.py` 从分章正文的 `image(...)` 引用生成，是插图与正文对应关系的唯一清单。
-正文以 SVG 矢量嵌入，因此不保留 PDF/PNG 副本，也没有未被引用的图。
+论文正文使用 `figures/svg/` 下的 9 个 SVG；`figures/source/figure_index.json` 由
+`scripts/index_figures.py` 从 `main.typ` 实际包含的分章正文 `image(...)` 引用生成，是正文插图对应关系的唯一清单。
+正文以 SVG 矢量嵌入，不引用 PDF/PNG 副本。
+
+`figures/svg/` 下另有 15 个未被正文引用的 SVG（`fig01_hardware`…`figS2_merge` 共 12 个，以及 `fig_p3_*` 3 个），`figures/pdf/`、`figures/png/` 各 12 个历史副本，它们分别来自未纳入 `main.typ` 的 `sections/appendix_d.typ`、`sections/appendix_statistics.typ` 与旧版清单，当前不参与编译。
 
 | 正文图号 | 文件 | 类型及证据等级 | 分章 | 来源与口径 |
 |---|---|---|---|---|

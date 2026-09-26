@@ -1,7 +1,40 @@
 {
   "paper_preview.pdf": {
-    "pages": 18,
+    "pages": 50,
+    "all_pages_have_text": true,
     "outside_safe_page_chars": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -22,6 +55,7 @@
       0
     ],
     "footer_sequence": [
+      "",
       "1",
       "2",
       "3",
@@ -39,37 +73,80 @@
       "15",
       "16",
       "17",
-      "18"
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45",
+      "46",
+      "47",
+      "48",
+      "49"
     ],
-    "all_pages_have_text": true,
-    "body_starts_page_2": true,
     "old_EEG_text_absent": true,
+    "body_first_chapter_page": 5,
     "figure_numbers": [
       "1",
+      "1",
       "2",
+      "7",
       "3",
       "4",
+      "4",
+      "5",
       "5",
       "6",
+      "6",
+      "7",
       "7",
       "8",
       "9",
+      "9",
       "10",
-      "11",
-      "12"
+      "10"
+    ],
+    "table_numbers": [
+      "1",
+      "2",
+      "3",
+      "4"
     ],
     "font_names": [
-      "LEWVIT+STSongti-SC-Bold",
-      "NDPUBZ+NewCMMath-Book",
-      "PNMMBP+STHeitiSC-Medium",
-      "UBHUOU+STSongti-SC-Regular"
-    ],
-    "first_title_sizes": [
-      16.0
+      "ACPKXF+NotoSerifCJKsc-Bold",
+      "ANALFL+NotoSansMath-Regular",
+      "LWVJVY+NotoSerifCJKsc-Regular",
+      "MHZDWQ+NotoSansCJKsc-Bold",
+      "MIUATK+LXGWWenKai-Medium",
+      "TWKFLC+NewCMMath-Book",
+      "YYWUWU+NotoSansCJKsc-Regular"
     ]
   },
   "supplementary_results.pdf": {
     "pages": 15,
+    "all_pages_have_text": true,
     "outside_safe_page_chars": [
       0,
       0,
@@ -104,17 +181,17 @@
       "14",
       "15"
     ],
-    "all_pages_have_text": true,
     "all_500_rendered_rows_match_csv": true
   },
   "cover_preview.pdf": {
     "pages": 1,
+    "all_pages_have_text": true,
     "outside_safe_page_chars": [
       0
     ],
     "footer_sequence": [
       ""
-    ],
-    "all_pages_have_text": true
-  }
+    ]
+  },
+  "tool": "pdfplumber 0.11.10"
 }

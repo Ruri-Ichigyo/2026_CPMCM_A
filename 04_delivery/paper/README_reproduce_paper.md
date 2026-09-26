@@ -37,21 +37,21 @@ python3 scripts/make_ablation_figure.py --inputs ../../03_implementation/cabp/co
 python3 scripts/index_figures.py
 python3 scripts/compile_paper.py
 python3 scripts/check_paper.py
-python3 scripts/check_pdf.py
+.venv/bin/python scripts/check_pdf.py   # pdfplumber 装在项目 .venv 内
 ```
 
 `build_paper.py` 只从 `data/` 核验数据重建 `generated_tables.typ`；正文、入口、`helpers.typ`、`cover.typ` 均手工维护，脚本不改写文字。`check_pdf.py` 需要 pdfplumber。`make_scienceplots.py` 与 `make_ablation_figure.py` 需要 matplotlib/numpy，分别由 `reports/latest_20260926/` 与消融运行目录重绘统计图；图内观测值来自核验 CSV/JSON，不来自截图或提示词。
 
 统计复算不执行完整官方模拟。正式图中的结果固定于 GitHub 分支 codex/cabp-results-delivery 的提交 9d457c6e7cf0ec68e82918bfe41f96c1cd673309。本机重新生成的样本结果仅用于复现审计，不得替换正式表。必要旧目录依赖只是官方附件与 Topological64 工具，不是 DNS 主算法。
 
-没有生成依赖缺失历史轨迹的甘特图或缓存时间线；旧版机制图的 draw.io 源与 12 张未被正文引用的图已移出工程。
+没有生成依赖缺失历史轨迹的甘特图或缓存时间线；机制图的 draw.io 源文件与旧导出图已移出工程（备份在项目同级的 removed_20260927_* 目录）。figures/svg 下仍留有 15 个未被正文引用的 SVG（旧 12 图与 fig_p3_* 3 图），figures/pdf、figures/png 各 12 个历史副本，它们来自未纳入 main.typ 的 appendix_d/appendix_statistics 与旧版清单，当前不参与编译，去留待人工决定。
 
 ## 本轮交付
 
-- paper_preview.pdf：匿名技术草稿，摘要、9 章、7 条参考文献及 3 个附录。
+- paper_preview.pdf：匿名技术草稿，摘要、9 章、24 条参考文献及 3 个附录。
 - supplementary_results.pdf：15 页逐例结果，500 行汇列 1500 条三问记录。
 - cover_preview.pdf：1 页单独填写预览，身份信息为空；官方原 Word 封面仍为最终核对依据。
-- 插图 9 张（正文 9、附录 C 1 为图 1–10 编号），全部为矢量 SVG，无 PDF/PNG 副本。
+- 正文插图 9 张（图 1–10 编号，其中图 4 为文字框无文件），全部为矢量 SVG；另有 15 张未被正文引用的遗留 SVG 与 12 组 PDF/PNG 历史副本（见 `figure_plan.md`）。
 - draft_review.md：PARTIAL 段落、全部图表数字来源和内容风险检查。
 - AI_REVISION_CHECKLIST.md：仍需参赛者理解、改写和确认的具体事项。
 - FINAL_AUDIT.md：分项检查及未完成事项，不作全局提交就绪认证。
