@@ -4,7 +4,7 @@
 
 ## 首先查看
 
-全量计算已完成：100 个算例 × 5 个核数 × 3 个问题 = 1500 份最终成绩。固定候选验证共保留 3100 条候选评分，全部成功；另保留校准、随机种子、消融及分区敏感性阶段数据。12 项单元/接口测试通过。全量审计状态以 `reports/final_audit.json` 为准。
+全量计算已完成：100 个算例 × 5 个核数 × 3 个问题 = 1500 份最终成绩。固定候选验证共保留 3100 条候选评分，全部成功；另保留校准、随机种子、消融及分区敏感性阶段数据。12 项单元/接口测试通过。全量审计状态以 [`final_audit.json`](../../../03_implementation/cabp/reports/final_audit.json) 为准。
 
 100 图算术平均耗时降低（相对同核拓扑 64 操作分块）：
 
@@ -17,14 +17,14 @@
 
 上表为 N、2N、拓扑三个候选经过官方评分后的组合选优成绩，不是纯 CABP 一次运行的保证。单候选成绩、校准/验证分组和 L2 反例均在结果报告中保留。
 
-- `reports/RESULTS_REPORT.md`：全量实验数值、限制和图表引用。
-- `reports/all_cases.csv`：逐图逐核三题成绩。
-- `reports/candidate_scores.csv`、`candidate_aggregate.json`：不经过选优的单候选成绩，避免将组合选优收益误认为 CABP 本身的保证。
-- `reports/merge_audit.json`：每次热点合并筛选的接受/拒绝原因。
-- `reports/ANALYSIS_MODELING_REPORT.md`：模型到官方接口的适配说明。
-- `reports/final_audit.json`：完整性和原始文件哈希核查。只有 `complete_100_cases=true` 时，才可视作全部 100 图验证完成。
-- `code/outputs/*/completion.json`：相应批量运行是否完成。
-- `figures/*.pdf`：中文矢量数据图，同名 PNG 为预览，图内没有大标题。
+- [`reports/RESULTS_REPORT.md`](reports/RESULTS_REPORT.md)：全量实验数值、限制和图表引用。
+- [`all_cases.csv`](../../../03_implementation/cabp/reports/all_cases.csv)：逐图逐核三题成绩。
+- [`candidate_scores.csv`](../../../03_implementation/cabp/reports/candidate_scores.csv) 与 [`candidate_aggregate.json`](../../../03_implementation/cabp/reports/candidate_aggregate.json)：不经过选优的单候选成绩，避免将组合选优收益误认为 CABP 本身的保证。
+- [`merge_audit.json`](../../../03_implementation/cabp/reports/merge_audit.json)：每次热点合并筛选的接受/拒绝原因。
+- [`reports/ANALYSIS_MODELING_REPORT.md`](reports/ANALYSIS_MODELING_REPORT.md)：模型到官方接口的适配说明。
+- [`final_audit.json`](../../../03_implementation/cabp/reports/final_audit.json)：完整性和原始文件哈希核查。只有 `complete_100_cases=true` 时，才可视作全部 100 图验证完成。
+- `03_implementation/cabp/code/outputs/*/completion.json`：相应批量运行是否完成。
+- [`figures/`](../../../03_implementation/cabp/figures/)：中文矢量数据图，同名 PNG 为预览，图内没有大标题。
 
 ## 环境
 

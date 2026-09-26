@@ -14,3 +14,15 @@
 [6] Kulagina, Svetlana; Benoit, Anne; Meyerhenke, Henning，Memory-aware Adaptive Scheduling of Scientific Workflows on Heterogeneous Architectures，https://arxiv.org/abs/2503.22365，访问时间：2026 年 9 月 25 日。
 
 [7] Belady, L. A.，A study of replacement algorithms for a virtual-storage computer，IBM Systems Journal，5(2)：78-101，1966。 DOI: 10.1147/sj.52.0078。
+
+[8] Jia, Zhihao; Zaharia, Matei; Aiken, Alex，Beyond Data and Model Parallelism for Deep Neural Networks，Proceedings of Machine Learning and Systems，1：1-13，2019。
+
+[9] Chen, Tianqi; Moreau, Thierry; Jiang, Ziheng; Zheng, Lianmin; Yan, Eddie; Shen, Haichen; Cowan, Meghan; Wang, Leyuan; Hu, Yuwei; Ceze, Luis; Guestrin, Carlos; Krishnamurthy, Arvind，TVM: An Automated End-to-End Optimizing Compiler for Deep Learning，13th USENIX Symposium on Operating Systems Design and Implementation (OSDI 18)：578-594，2018。
+
+[10] Herrmann, Julián; Kho, Jonathan; Uçar, Bora; Kaya, Kamer; Çatalyürek, Ümit V.，Acyclic partitioning of large directed acyclic graphs，Journal of Parallel and Distributed Computing，145：1-13，2020。 DOI: 10.1016/j.jpdc.2020.06.009。
+
+[11] Parhami, Behrooz，Introduction to Parallel Processing: Algorithms and Architectures，Springer Science & Business Media，2002。
+
+[12] Ilavarasan, E.; Thambidurai, P.，Low complexity performance effective task scheduling algorithm for heterogeneous computing environments，Journal of Computer Sciences，3(2)：94-103，2007。
+
+[13] Sinnen, Oliver，Task Scheduling for Parallel Systems，John Wiley & Sons，2007。

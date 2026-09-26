@@ -80,5 +80,64 @@
     "doi": "10.1147/sj.52.0078",
     "url": "https://doi.org/10.1147/sj.52.0078",
     "number": "2"
+  },
+  {
+    "id": "jia2020dnns",
+    "type": "article",
+    "author": "Jia, Zhihao and Zaharia, Matei and Aiken, Alex",
+    "title": "Beyond Data and Model Parallelism for Deep Neural Networks",
+    "journal": "Proceedings of Machine Learning and Systems",
+    "volume": "1",
+    "pages": "1-13",
+    "year": "2019",
+    "url": "https://proceedings.mlsys.org/paper/2019/hash/c74d97b01eae257e44aa9d5bade97baf-Abstract.html"
+  },
+  {
+    "id": "chen2021tvm",
+    "type": "inproceedings",
+    "author": "Chen, Tianqi and Moreau, Thierry and Jiang, Ziheng and Zheng, Lianmin and Yan, Eddie and Shen, Haichen and Cowan, Meghan and Wang, Leyuan and Hu, Yuwei and Ceze, Luis and Guestrin, Carlos and Krishnamurthy, Arvind",
+    "title": "TVM: An Automated End-to-End Optimizing Compiler for Deep Learning",
+    "booktitle": "13th USENIX Symposium on Operating Systems Design and Implementation (OSDI 18)",
+    "pages": "578-594",
+    "year": "2018",
+    "url": "https://www.usenix.org/conference/osdi18/presentation/chen"
+  },
+  {
+    "id": "herrmann2020",
+    "type": "article",
+    "author": "Herrmann, Julián and Kho, Jonathan and Uçar, Bora and Kaya, Kamer and Çatalyürek, Ümit V.",
+    "title": "Acyclic partitioning of large directed acyclic graphs",
+    "journal": "Journal of Parallel and Distributed Computing",
+    "volume": "145",
+    "pages": "1-13",
+    "year": "2020",
+    "doi": "10.1016/j.jpdc.2020.06.009",
+    "url": "https://doi.org/10.1016/j.jpdc.2020.06.009"
+  },
+  {
+    "key": "parhami2002",
+    "authors": "Parhami B.",
+    "year": 2002,
+    "title": "Introduction to Parallel Processing: Algorithms and Architectures",
+    "publisher": "Springer Science & Business Media",
+    "pages": "512"
+  },
+  {
+    "key": "ilavarasan2007",
+    "authors": "Ilavarasan E., Thambidurai P.",
+    "year": 2007,
+    "title": "Low complexity performance effective task scheduling algorithm for heterogeneous computing environments",
+    "journal": "Journal of Computer Sciences",
+    "volume": "3",
+    "number": "2",
+    "pages": "94-103"
+  },
+  {
+    "key": "sinnen2007",
+    "authors": "Sinnen O.",
+    "year": 2007,
+    "title": "Task Scheduling for Parallel Systems",
+    "publisher": "John Wiley & Sons",
+    "pages": "296"
   }
 ]

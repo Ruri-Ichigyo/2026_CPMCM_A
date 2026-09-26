@@ -17,7 +17,7 @@ def main():
     paths=[]
     for folder in (PROJECT,LEGACY/'code',REPO.parent/'00_problem'/'official_attachment',LEGACY/'results/phase0_official'):
         paths.extend(p for p in folder.rglob('*') if p.is_file() and '__pycache__' not in p.parts)
-    paths += [REPO/'README_项目总览.md',REPO/'repository_tree.json']
+    paths += [REPO/'README.md',REPO/'repository_tree.json']
     # Preserve every original blob so the delivered snapshot can pass the
     # same source-integrity audit after extraction on another machine.
     tree=json.loads((REPO/'repository_tree.json').read_text())

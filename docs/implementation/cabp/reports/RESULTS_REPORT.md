@@ -10,7 +10,7 @@ Python 3.14.4；PyMetis 2025.2.2；Matplotlib 3.11.2；固定依赖见 requireme
 
 ## 数据读取与预处理
 
-前 10 图为校准集；case_011～100 在固定候选规则后验证。Op-Tensor 图保留原始固定位置和依赖；METIS 无向分区商图若有环则按拓扑层拆分。详细模型及修订见 ANALYSIS_MODELING_REPORT.md。
+前 10 图为校准集；case_011～100 在固定候选规则后验证。Op-Tensor 图保留原始固定位置和依赖；METIS 无向分区商图若有环则按拓扑层拆分。详细模型及修订见 [建模与接口报告](ANALYSIS_MODELING_REPORT.md)。
 
 ## 问题一与问题二结果
 
@@ -43,7 +43,7 @@ Python 3.14.4；PyMetis 2025.2.2；Matplotlib 3.11.2；固定依赖见 requireme
 | validation_011_100 | 2 | 4 | 90 | 3.0817 | 40.164% | 81/9/0 |
 | validation_011_100 | 2 | 5 | 90 | 3.5630 | 43.417% | 84/6/0 |
 
-问题一图：../figures/problem_1_speedup.pdf；问题二图：../figures/problem_2_speedup.pdf。逐图 4 核改善：../figures/per_case_improvement.pdf。完整附录数据：all_cases.csv。
+问题一图：[problem_1_speedup.pdf](../../../../03_implementation/cabp/figures/problem_1_speedup.pdf)；问题二图：[problem_2_speedup.pdf](../../../../03_implementation/cabp/figures/problem_2_speedup.pdf)。逐图 4 核改善：[per_case_improvement.pdf](../../../../03_implementation/cabp/figures/per_case_improvement.pdf)。完整附录数据：[all_cases.csv](../../../../03_implementation/cabp/reports/all_cases.csv)。
 
 ## 问题三结果
 
@@ -57,7 +57,7 @@ Python 3.14.4；PyMetis 2025.2.2；Matplotlib 3.11.2；固定依赖见 requireme
 | 4 | 1.016048 | 18.1860% | 2 |
 | 5 | 1.022037 | 20.4579% | 0 |
 
-图：../figures/problem_3_l2_comparison.pdf。实际收益如接近 1，则如实保留，不套用原计划 12%～18% 的预期。
+图：[problem_3_l2_comparison.pdf](../../../../03_implementation/cabp/figures/problem_3_l2_comparison.pdf)。实际收益如接近 1，则如实保留，不套用原计划 12%～18% 的预期。
 
 ## 灵敏度分析与消融
 
@@ -65,7 +65,7 @@ Python 3.14.4；PyMetis 2025.2.2；Matplotlib 3.11.2；固定依赖见 requireme
 
 5 个种子显示少数图明显敏感，并非每个种子都满足平均改善门槛。分区增为 2N 后，seed=0 的校准集平均改善分别为 18.940%、26.046%、33.830%、36.083%，40 组全部优于拓扑基准。于是冻结 N、2N、拓扑三个候选，用官方评估器在每个实例上固定预算选优。
 
-分区敏感性图：../figures/partition_sensitivity.pdf；种子稳定性图：../figures/seed_stability.pdf。来源：../figures/calibration_data.json。所有种子原始成绩在 ../code/outputs/stability/，初始消融在 phase1_seed0/，分区敏感性在 parts2_sensitivity/。
+分区敏感性图：[partition_sensitivity.pdf](../../../../03_implementation/cabp/figures/partition_sensitivity.pdf)；种子稳定性图：[seed_stability.pdf](../../../../03_implementation/cabp/figures/seed_stability.pdf)。来源：[calibration_data.json](../../../../03_implementation/cabp/figures/calibration_data.json)。所有种子原始成绩位于 `03_implementation/cabp/code/outputs/`。
 
 ## 约束与一致性校验
 
@@ -82,9 +82,9 @@ Python 3.14.4；PyMetis 2025.2.2；Matplotlib 3.11.2；固定依赖见 requireme
 
 ## 可复现运行方式
 
-参见 ../README_运行与交付.md。代码入口 solve.py 可对任意官方格式图生成方案；full_suite.py 固定候选验证；build_results.py 从原始结果重建本报告与 PDF。所有 PDF 同名 PNG 用于预览，../figures/source_data.json 保存最终绘图数据，generation_record.json 保存生成记录和来源哈希。
+参见 [运行与交付说明](../run-and-delivery.md)。代码入口 solve.py 可对任意官方格式图生成方案；full_suite.py 固定候选验证；build_results.py 从原始结果重建本报告与 PDF。所有 PDF 同名 PNG 用于预览；[source_data.json](../../../../03_implementation/cabp/figures/source_data.json) 保存最终绘图数据，generation_record.json 保存生成记录和来源哈希。
 
-主要数据文件：aggregate.json（集合/问题/核数汇总）、all_cases.csv（全部方案指标）、../code/outputs/final_pilot/ 和 full_validation/（方案、候选审计、压缩官方原始 JSON）、../figures/*.pdf（数据图）。
+主要数据文件：[aggregate.json](../../../../03_implementation/cabp/reports/aggregate.json)（集合/问题/核数汇总）、[all_cases.csv](../../../../03_implementation/cabp/reports/all_cases.csv)（全部方案指标）、`03_implementation/cabp/code/outputs/`（方案、候选审计、压缩官方原始 JSON）和 `03_implementation/cabp/figures/`（数据图）。
 
 ## 运行加速与跨解释器核对
 

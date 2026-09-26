@@ -233,15 +233,16 @@ def validate_implementation():
     print("4. DOCUMENTATION")
     print("-" * 70)
 
+    project_root = base_dir.parents[1]
     docs = [
-        'README_IMPLEMENTATION.md',
-        'CABP_PLUS_PLUS_IMPLEMENTATION_PLAN.md',
-        'CABP_PLUSPLUS_PROGRESS_REPORT.md'
+        project_root / 'docs/archive/cabp-plusplus/README_IMPLEMENTATION.md',
+        project_root / 'docs/archive/cabp-plusplus/CABP_PLUS_PLUS_IMPLEMENTATION_PLAN.md',
+        project_root / 'docs/archive/cabp-plusplus/CABP_PLUSPLUS_PROGRESS_REPORT.md',
     ]
 
     docs_found = 0
-    for doc_name in docs:
-        doc_path = Path('/mnt/data/Projects/DataScience/Analysis/03-2026-CPMCM') / doc_name
+    for doc_path in docs:
+        doc_name = doc_path.name
         if doc_path.exists():
             size = doc_path.stat().st_size
             print(f"  ✓ {doc_name}: {size:,} bytes")

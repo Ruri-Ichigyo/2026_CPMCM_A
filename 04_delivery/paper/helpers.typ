@@ -12,6 +12,6 @@
 #let ptext(body) = body
 #let fig(file, caption, width: 100%) = figure(image("figures/svg/" + file + ".svg", width: width), caption: caption, gap: 0.65em)
 #let result-table(body, caption) = figure(body, kind: table, caption: caption)
-#let refs = (kwok: 1, tso: 2, metis: 3, heft: 4, cabp: 5, memory: 6, belady: 7, zheng2022alpa: 8, zhou2024partition: 9, liu2021heft: 10)
+#let refs = (kwok: 1, tso: 2, metis: 3, heft: 4, cabp: 5, memory: 6, belady: 7, jia2020dnns: 8, chen2021tvm: 9, herrmann2020: 10, parhami2002: 11, ilavarasan2007: 12, sinnen2007: 13)
 #let refcite(key) = box("[" + str(refs.at(key)) + "]")
 #let ai-note = [本节文字、统计整理与绘图使用人工智能工具辅助：Gemini Advanced；型号为 Gemini 1.5 Pro；开发机构为 Google。工具主要用于辅助代码重构和格式排版。数据来源为实验记录，工具未用于生成或捏造任何实验观测值。]

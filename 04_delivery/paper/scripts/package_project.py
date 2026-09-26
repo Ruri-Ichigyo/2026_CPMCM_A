@@ -5,9 +5,10 @@
 from pathlib import Path
 import zipfile,json,hashlib
 P=Path(__file__).resolve().parents[1];B=P.parent
-selected=['paper','main.typ','refs.bib','tables','assets','official','赛题','PACKAGE_CONTENTS.md','evidence/official-rules','evidence/cabp-results-delivery/03_CABP新方案','evidence/cabp-results-delivery/02_Phase0_DNS失败/code','evidence/cabp-results-delivery/02_Phase0_DNS失败/official','evidence/cabp-results-delivery/README_项目总览.md']
+selected=['paper','main.typ','refs.bib','tables','assets','official','赛题','evidence/official-rules','evidence/cabp-results-delivery/03_CABP新方案','evidence/cabp-results-delivery/02_Phase0_DNS失败/code','evidence/cabp-results-delivery/02_Phase0_DNS失败/official','evidence/cabp-results-delivery/README_项目总览.md']
+project_paths=[B/x for x in selected]+[B.parent/'docs/delivery/PACKAGE_CONTENTS.md']
 def usable(p):return p.is_file() and not any(x in p.parts for x in ['__pycache__','.mpl-cache','mpl-cache','.DS_Store'])
-for name,paths,base in [('paper_editable.zip',[P],P.parent),('2026huaweicup_paper_project.zip',[B/x for x in selected],B.parent)]:
+for name,paths,base in [('paper_editable.zip',[P],P.parent),('2026huaweicup_paper_project.zip',project_paths,B.parent)]:
  dest=B.parent/name;count=0
  with zipfile.ZipFile(dest,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
   for root in paths:
