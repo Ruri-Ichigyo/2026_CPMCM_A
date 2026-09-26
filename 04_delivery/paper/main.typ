@@ -93,11 +93,18 @@
 
 // 保持现有编号、公式、图表和分章结构。
 #set math.equation(numbering: "(1)")
+
+// 图表学术与竞赛规范（符合 GB/T 7713.1、CY/T 170-2019 及华为杯排版规范）：
 #set figure(numbering: "1")
 #show figure.where(kind: table): set figure.caption(position: top)
-#show raw: set text(font: songti, size: 12pt)
+#show figure.caption: set text(font: songti, size: 10.5pt, weight: "bold")
+#show figure.caption: set align(center)
 #show figure.caption: set par(first-line-indent: 0em, justify: false)
+
+// 表格内部排版规范：表内文字五号宋体，数值与文本清晰居中，单元格无多余缩进
+#show table: set text(font: songti, size: 10.5pt)
 #show table.cell: set par(first-line-indent: 0em)
+#show raw: set text(font: songti, size: 12pt)
 
 #let fill-line(value) = block(width: 100%)[
   #move(dy: 4pt)[
