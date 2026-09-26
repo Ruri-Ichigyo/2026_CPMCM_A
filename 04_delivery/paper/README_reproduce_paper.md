@@ -33,7 +33,7 @@ python3 scripts/verify_evidence.py
 python3 scripts/build_paper.py
 python3 scripts/build_references.py
 python3 scripts/build_supplement.py
-python3 scripts/make_ablation_figure.py --inputs ../../03_implementation/cabp/reports/ablation_20260927
+python3 scripts/make_ablation_figure.py --inputs ../../03_implementation/cabp/code/outputs/ablation_paired_20260927
 python3 scripts/compile_paper.py
 python3 scripts/check_paper.py
 python3 scripts/check_pdf.py
@@ -59,4 +59,4 @@ python3 scripts/check_pdf.py
 
 依据已读取的官方上传手册，最终论文文件名及附件名需要结合真实队号确定（A+队号.pdf / A+队号.rar），PDF 的 MD5 应在最后一次修改后计算，上传后避免改动与已交哈希不一致；附件要求 50 MB 以内。这里的可编辑 ZIP 是工作交付，不冒充竞赛要求的 RAR，不含队号，也未进行系统上传。最终格式、封面和 AI 使用说明请按提供的官方文件人工核对。
 
-需补证而非文字修改可解决的问题：历史原始计划和 result.gz 缺失、部分本机计划与历史记录差异未定位。全量组件配对消融已补齐：见 `03_implementation/cabp/reports/ablation_20260927/ABLATION_REPORT.md` 与本目录 `generated_ablation_table.typ`、`figures/svg/fig_stat_ablation.svg`，命令为 `03_implementation/cabp/code/run_ablation_v2.py`。其余限制不阻止技术草稿交付，但不应升级为“全部独立复现”。
+需补证而非文字修改可解决的问题：历史原始计划和 result.gz 缺失、部分本机计划与历史记录差异未定位。全量组件配对消融已补齐：见 `03_implementation/cabp/code/outputs/ablation_paired_20260927/ABLATION_REPORT.md`（该运行目录被 .gitignore 排除，随仓库提交的是由此生成的 `generated_ablation_table.typ` 与 `figures/svg/fig_stat_ablation.svg`） 与本目录 `generated_ablation_table.typ`、`figures/svg/fig_stat_ablation.svg`，命令为 `03_implementation/cabp/code/run_ablation_v2.py`。其余限制不阻止技术草稿交付，但不应升级为“全部独立复现”。

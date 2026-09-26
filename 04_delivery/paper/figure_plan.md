@@ -17,7 +17,9 @@
 |11|figS1_sensitivity|已报记录复算，PARTIAL|../evidence/cabp-results-delivery/03_CABP新方案/figures/calibration_data.json|前10图：N/2N seed0；N分区seed0-4，非全量消融|
 |12|figS2_merge|已报记录复算，PARTIAL|../evidence/cabp-results-delivery/03_CABP新方案/reports/merge_audit.json|按 reason 统计1421个事件；并非性能收益消融|
 
-每图均有 PDF、SVG、PNG；前 4 图另有可编辑 draw.io XML。数据图由 Matplotlib 直接读取核验数据，未平滑、裁去负例或补造观测值。
+另有由 `scripts/make_scienceplots.py` 与 `scripts/make_ablation_figure.py` 生成的统计图，均以 `figures/svg/` 下的 SVG 交付（正文以 SVG 嵌入，故无对应 PDF/PNG）：`fig_stat_scaling`、`fig_stat_case_heatmap`、`fig_stat_l2_paired`、`fig_stat_budget`（来源 `03_implementation/cabp/reports/latest_20260926/` 及 `data/` 下同源核验表）与 `fig_stat_ablation`（组件消融实测，来源 `03_implementation/cabp/code/outputs/ablation_paired_20260927/`，报告 `ABLATION_REPORT.md` 由 `03_implementation/cabp/code/build_ablation_report.py` 生成）。
+
+第 1-12 图均有 PDF、SVG、PNG；前 4 图另有可编辑 draw.io XML。数据图由 Matplotlib 直接读取核验数据，未平滑、裁去负例或补造观测值。
 
 draw.io 原生 CLI 在本机不可用，故使用只支持本图所用矩形、文字、折线的受限渲染器：先写 XML，再读取 XML 几何生成矢量与位图。4 个源文件的技能 check_layout 检查均为 FAIL 0 / WARN 0；做过两轮视觉复核。复杂样式若后续在 diagrams.net 中添加，应使用原生导出重新检验。
 

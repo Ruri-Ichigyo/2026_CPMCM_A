@@ -261,7 +261,6 @@
 #include "sections/problem1.typ"
 #include "sections/problem2.typ"
 #include "sections/problem3.typ"
-#include "sections/ablation_study.typ"
 #include "sections/evaluation.typ"
 #include "sections/conclusion.typ"
 #pagebreak()

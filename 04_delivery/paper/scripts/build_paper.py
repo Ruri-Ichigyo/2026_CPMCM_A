@@ -55,7 +55,13 @@ put('helpers.typ',r'''
 #let ptext(body) = body
 #let fig(file, caption, width: 100%) = figure(image("figures/svg/" + file + ".svg", width: width), caption: caption, gap: 0.65em)
 #let result-table(body, caption) = figure(body, kind: table, caption: caption)
-#let refs = (kwok: 1, tso: 2, metis: 3, heft: 4, cabp: 5, memory: 6, belady: 7)
+#let refs = (
+  kwok: 1, graham1969: 2, tso: 3, chen2024npu: 4, heft: 5, metis: 6, herrmann2020: 7,
+  herrmann2024: 8, chen2018tvm: 9, zheng2022alpa: 10, kulagina2024: 11, gonthier2023: 12,
+  coffman1972: 13, jin2026hyper: 14, liu2026lattice: 15, dagli2024: 16, merkel2026: 17,
+  djigal2021: 18, devaraj2023: 19, chen2024motenn: 20, belady1966: 21, zhou2025dco: 22,
+  bagchi2024cobrra: 23, sullivan2024: 24,
+)  // 顺序必须与 data/references_verified.json 的 id 列表一致（check_paper.py 校验）
 #let refcite(key) = box("[" + str(refs.at(key)) + "]")
 #let ai-note = [本节统计整理与绘图使用人工智能工具辅助：OpenAI Codex；型号/版本与发布日期均为“待参赛队确认”；开发机构为 OpenAI。数据来源为固定分支记录，工具未用于生成实验观测值。]
 ''')
@@ -292,7 +298,7 @@ CABP 以张量字节数表达边界代价，以操作周期近似计算负载，
 固定预算 portfolio 明确区分候选生成和官方评价，保留拓扑基准并报告纯单候选结果，使最终改善的来源可以被检查。实验同时报告校准集、验证集和全量结果，并保留逐例记录及负例。
 
 == 模型局限
-近似代价以各 Pipe 周期和的最大值概括内部并行，未细化数据依赖与流水线重叠；DDR 动态竞争也没有直接进入候选生成模型。热点合并使用保守张量容量上界，可能拒绝实际驻留峰值可行的组合。其接受事件数不代表真实性能收益，当前缺少最终全量方案的完整配对消融。
+近似代价以各 Pipe 周期和的最大值概括内部并行，未细化数据依赖与流水线重叠；DDR 动态竞争也没有直接进入候选生成模型。热点合并使用保守张量容量上界，可能拒绝实际驻留峰值可行的组合。其接受事件数不代表真实性能收益；全量配对消融（正文第 7 章）显示关闭该合并后平均 Makespan 略降，故不列为性能来源。
 
 场景 B 生成器仍沿用 A 的近似代价，未显式优化同核复用和跨子图驻留；问题三采用固定 FIFO 服务规则，没有主动缓存控制能力。有限候选选择不能保证全局最优，也不能证明某个组件对全部算例都有正贡献。
 
@@ -350,7 +356,7 @@ sec('appendix_results',r'''
 #result-table(candidates2, [问题二纯 CABP 单候选的全 100 例比较。])
 #result-table(slower, [全部 L2 退化组合及已报原始周期值。])
 
-#ptext[初始分区数与 seed 敏感性仅来自前 10 图的校准记录，不能替代 100 图消融。早期校准中合并开关的汇总指标相同，只能说明该轮统计未观察到收益；缺少逐例原计划时，不能进一步声称每例执行过程完全相同。]
+#ptext[初始分区数与 seed 敏感性仅来自前 10 图的校准记录，不能替代全量组件消融，也不能证明泛化稳定性。全量组件消融另见正文第 7 章实测：METIS 分区为主导组件，层次化修复与 rank/EFT 调度为次要或小幅贡献，保守热点合并平均略负。]
 #fig("figS1_sensitivity", [校准集的初始粒度与随机种子敏感性。左图固定 seed=0，右图固定初始分区数为 N。])
 
 #ptext[最终两个 CABP 候选的合并审计共记录 1421 个筛选事件，其中 156 个接受。事件可能来自同一算例的不同候选或多个对子，不能解释为 156 个获益算例。缺少最终全量合并开关配对实验，当前无法估计合并组件对总体 Makespan 的独立贡献。]
@@ -369,7 +375,7 @@ sec('abstract',r'''
 
 #ptext[固定分支保存的 100 个算例记录中，五核时问题一、二 portfolio 的平均单核加速比分别为 #fmt(stat(1,5).mean_speedup,digits:6) 和 #fmt(stat(2,5).mean_speedup,digits:6)，相对各自场景 Topological64 的平均耗时降低率分别为 #fmt(stat(1,5).mean_reduction_pct,digits:6)% 和 #fmt(stat(2,5).mean_reduction_pct,digits:6)%。1 至 5 核的 L2 平均加速比减 1 约为 #fmt(100*(stat(3,1).mean_l2_speedup - 1),digits:3)% 至 #fmt(100*(stat(3,5).mean_l2_speedup - 1),digits:3)%，且存在退化组合。统计结果已完成一致性复算；部分原始逐实例执行计划缺失，跨环境完全重生成一致性仍需进一步核验。]
 
-结果支持在给定候选预算内联合考虑通信与负载，并通过真实执行模型选择方案；不构成全局最优或纯 CABP 无损保证。进一步改进需细化场景 B 代价、共享带宽竞争模型，并补齐原始执行计划和组件配对消融。
+结果支持在给定候选预算内联合考虑通信与负载，并通过真实执行模型选择方案；不构成全局最优或纯 CABP 无损保证。进一步改进需细化场景 B 代价、共享带宽竞争模型，并补齐原始执行计划与跨环境重生成核对。
 
 #v(0.8em)
 *关键词：* 多核 NPU；计算图划分；通信感知；列表调度；FIFO 缓存
