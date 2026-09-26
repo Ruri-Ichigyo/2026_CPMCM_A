@@ -1,9 +1,9 @@
 #set page(paper:"a4",margin:2.5cm)
-#set text(font:("Songti SC","STSong"),size:12pt,lang:"zh")
+#set text(font:("Noto Serif CJK SC", "PingFang SC"),size:12pt,lang:"zh")
 #set par(leading:0.25em)
 #align(center)[
 #v(2cm)
-#text(font:("Heiti SC","PingFang SC"),size:16pt)[“华为杯”第二十三届中国研究生数学建模竞赛]
+#text(font:("Noto Sans CJK SC", "PingFang SC"),size:16pt)[“华为杯”第二十三届中国研究生数学建模竞赛]
 #v(1cm)
 参赛论文封面信息页（单独填写）
 #v(1.5cm)

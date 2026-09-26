@@ -38,7 +38,7 @@ def write_tables(rows, lookup, values, summary):
     def table(headers, records, caption):
         head = ', '.join('['+x+']' for x in headers)
         body = '\n'.join('  '+', '.join('['+str(x)+']' for x in row)+',' for row in records)
-        return '#figure(table(columns: '+str(len(headers))+', align: center, inset: 4pt, stroke: (bottom: 0.4pt + luma(75%)), table.header(repeat: true, '+head+'),\n'+body+'\n), caption: ['+caption+'])\n'
+        return '#figure(table(columns: '+str(len(headers))+', align: center, inset: 4pt, stroke: none, table.hline(stroke: 1.2pt), table.header(repeat: true, '+head+'), table.hline(stroke: 0.7pt),\n'+body+'\n, table.hline(stroke: 1.2pt)), caption: ['+caption+'])\n'
     out = []
     for p in [1,2]:
         records=[[n,f"{values(p,n,'speedup_vs_official_singlecore').mean():.4f}",f"{values(p,n,'reduction_vs_topological_pct').mean():.2f}%"] for n in range(2,6)]

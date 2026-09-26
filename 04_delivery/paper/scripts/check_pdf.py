@@ -17,7 +17,7 @@ except ImportError:
     pdfplumber = None
 
 def poppler_pages(path):
-    out = subprocess.run(['pdftotext', str(path), '-'], capture_output=True, text=True, check=True).stdout
+    out = subprocess.run(['pdftotext', '-layout', str(path), '-'], capture_output=True, text=True, check=True).stdout
     pages = out.split('\f')
     if pages and not pages[-1].strip():
         pages.pop()
