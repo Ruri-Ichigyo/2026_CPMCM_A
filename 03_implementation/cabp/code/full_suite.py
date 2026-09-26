@@ -10,6 +10,7 @@ import csv
 import gzip
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import sys
@@ -98,6 +99,10 @@ def job_worker(job):
         flow=tensor_flow(raw,settings['bandwidth'])
         candidates['topological64']=make_plan(flow,cores,64,'topological',settings['bandwidth'],
                                               scene['task_cross_core_wait_cycles'],scene['task_same_core_wait_cycles'])
+        if os.environ.get('CABP_CANDIDATE_BUDGET','10') == '3' or (
+            os.environ.get('CABP_CANDIDATE_BUDGET') == 'adaptive' and len(raw['ops']) >= 2000
+        ):
+            return finish_candidates(name, cores, folder, started, raw, candidates, audit)
         candidates['topo_48']=make_plan(flow,cores,48,'topological',settings['bandwidth'],
                                         scene['task_cross_core_wait_cycles'],scene['task_same_core_wait_cycles'])
         plan,details=build_plan(graph,cores,seed=0,parts_factor=3,
@@ -119,6 +124,10 @@ def job_worker(job):
                                     cross_wait=scene['task_cross_core_wait_cycles'],same_wait=scene['task_same_core_wait_cycles'])
             key=f'cabp_2N_i{int(imb*100)}'
             candidates[key],audit[key]=plan,details
+    return finish_candidates(name, cores, folder, started, raw, candidates, audit)
+
+
+def finish_candidates(name, cores, folder, started, raw, candidates, audit):
     save(folder/'generation_audit.json',audit)
     for key,plan in candidates.items():
         save(folder/'candidates'/f'{key}.plan.json',plan)
@@ -210,7 +219,10 @@ def main():
     parser.add_argument('--workers',type=int,default=4)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--resume',action='store_true')
+    parser.add_argument('--candidate-budget',choices=['3','10','adaptive'],default='10',
+                        help='adaptive: 3 base candidates for >=2000 ops, otherwise all 10')
     args=parser.parse_args()
+    os.environ['CABP_CANDIDATE_BUDGET']=args.candidate_budget
     low,high=map(int,args.cases.split(':'))
     args.output.mkdir(parents=True,exist_ok=args.resume)
     files=[Path(__file__),Path(__file__).with_name('cabp.py'),Path(__file__).with_name('official.py'),Path(__file__).with_name('run_experiment.py')]
@@ -219,6 +231,8 @@ def main():
                               'cabp_N','cabp_N_s2','cabp_N_s3','topo_48','topological64'],
                   selection='Official makespan, then extra traffic; fixed per-instance search budget',
                   l2='Same selected scene-B plan, evaluated with official FIFO L2',
+                  candidate_budget=args.candidate_budget,
+                  adaptive_operation_threshold=2000 if args.candidate_budget=='adaptive' else None,
                   code_hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in files},
                   official_hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (ATTACHMENT/'code').glob('*.py')},
                   config_sha256=hashlib.sha256(CONFIG.read_bytes()).hexdigest(),

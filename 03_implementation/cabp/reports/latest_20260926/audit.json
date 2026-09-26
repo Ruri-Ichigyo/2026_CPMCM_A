@@ -1,0 +1,42 @@
+{
+  "source_commit": "8677b2ce91aa793cb5f6cb6a3dd4482e2796dc09",
+  "exported_utc": "2026-09-26T03:29:38.193445+00:00",
+  "python": "3.14.4",
+  "pymetis": "2025.2.2",
+  "cases": 100,
+  "completed_jobs": 500,
+  "final_results": 1500,
+  "candidate_scores": 5284,
+  "candidate_status_counts": {
+    "ok": 5284
+  },
+  "evaluation_origin_counts": {
+    "verified_previous_run": 2984,
+    "fresh_evaluation": 2108,
+    "current_run": 192
+  },
+  "candidate_budget": "adaptive",
+  "selection_budget_rows": {
+    "1": 300,
+    "10": 468,
+    "3": 732
+  },
+  "full_case_core_problem_coverage": true,
+  "selected_results_valid": true,
+  "selection_minimum_verified": true,
+  "identical_problem_2_3_plans": true,
+  "artifact_directory": "/home/zhang/2026_CPMCM_A_latest/03_implementation/cabp/code/outputs/deadline_20260926",
+  "previous_csv_sha256": "dcb404f9f0c647eed814172fb8879ee7f0afc75148230eb4d0d9fb1c328d2170",
+  "export_script_sha256": "c87bc250d9a534e0a93b0f2dc5251f06ddaf4421e80b045fea3c5301b07622fd",
+  "files_sha256": {
+    "aggregate.csv": "05c62e6ed31a5857fcaef06731f8187fb399f10859f8ce12f5446d01b20f3b42",
+    "all_cases.csv": "4366f275123d7caaf95385eda195bc76d3c2b48223249367fc1ad8d8b67ee430",
+    "artifact_hashes.csv": "8896fc724cd22465f15140247beb7515f982feee9454cea9cfe3e723e3383ea5",
+    "candidate_scores_p1.csv": "5768f5f3ef8ddfc66721f0a831b5ae436d6637d2f7ee81a08d0e7be27dec665e",
+    "candidate_scores_p2.csv": "f819d4cb176e84e5e54e568fdda0c3ede8d6879c11b7c032c0fdee6f36e7cd2a",
+    "candidate_scores_p3.csv": "a9a0409471a4c75a0481519938959ffbfa550dc39c8be716c3c7a8e28b3da6e9",
+    "execution_policy.json": "3a465c9e313a82562dd7a3e931cc0648df5aa2a6de384de617d0a7c89e256bc2",
+    "per_case.csv": "355a2162a29620cb12b2b7ddb4ad0b5eb531cbc57d6d9f721c58a2ff8de16c6f",
+    "run_manifest.json": "1eb9a4d73b2ab97352e596e1e4bbd5c5fc06067344a2fa03fe12e388a0456041"
+  }
+}

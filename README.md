@@ -14,6 +14,12 @@
 - CABP++ 仅保留为后续探索。它在 `case_006`、4 核、问题一上为 37,281 周期，低于 CABP 的 27,957 周期，因此未用于论文结果或最终方案。
 - 论文终稿材料位于 [`04_delivery/paper/`](04_delivery/paper/)；提交前仍需由参赛队完成队伍信息、AI 工具信息和文件提交等人工核对，详见 [`论文终审`](docs/delivery/paper/FINAL_AUDIT.md)。
 
+## 2026-09-26 限时逐 case 重跑
+
+最新代码在半小时交付预算下的结果见 [逐 case 汇总（100 行）](03_implementation/cabp/reports/latest_20260926/per_case.csv) 和 [逐 case／核数／问题明细（1,500 行）](03_implementation/cabp/reports/latest_20260926/all_cases.csv)，[运行说明与核验](docs/implementation/cabp/runs/20260926.md) 记录了配置和复现命令。
+
+本次采用显式 `--candidate-budget adaptive`：原始操作数少于 2,000 的 39 个图使用最新代码的 10 候选，其余 61 个图使用 CABP-N、CABP-2N、topological64 三个基础候选。单核采用整图，问题三沿用问题二选定方案。它不是所有图均跑满 10 候选的结果；每行记录实际候选数。只有官方源码、输入、配置及新生成方案全部匹配时才复用已有评分，统计中保留复用与新评估数量。上面的论文历史数据仍对应原来的三候选全量实验。
+
 ## 主要结果
 
 下表为 100 个算例上相对同核拓扑 64 操作分块基准的逐例耗时降低率算术平均。数值反映固定预算组合候选择优的结果，不代表单次 CABP 启发式的性能保证。

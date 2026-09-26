@@ -3,10 +3,10 @@ from pathlib import Path
 import sys
 
 PROJECT = Path(__file__).resolve().parents[1]   # 03_implementation/cabp
-REPO = PROJECT.parents[1]                       # 04_solution
-ROOT = REPO.parent                              # 项目根 03-2026-CPMCM
+REPO = PROJECT.parents[1]                       # repository root
+ROOT = REPO                                    # backwards-compatible root alias
 LEGACY = REPO / '03_implementation' / 'dns'
-ATTACHMENT = ROOT / '00_problem' / 'official_attachment'
+ATTACHMENT = REPO / '00_problem' / 'official_attachment'
 sys.path.insert(0, str(ATTACHMENT / 'code'))
 from evaluation_validation import validate_graph, read_evaluation_config
 from stub_multicore_cut_and_schedule import _build_op_adjacency, _contract_excluded_copy_nodes, derive_multicore_plan

@@ -1,0 +1,27 @@
+{
+  "cache_inputs": [
+    {
+      "path": "/home/zhang/2026_CPMCM_A_latest/03_implementation/cabp/code/outputs/latest_verified_20260926",
+      "manifest_sha256": "1c8b5224bc103ae55baf838be35779dace36cb517c25da020ece8cb7c2e2ed93",
+      "verified_inputs": 100
+    },
+    {
+      "path": "/home/zhang/2026_CPMCM_A_latest/03_implementation/cabp/code/outputs/latest_full_20260926",
+      "manifest_sha256": "b4d3a5e574631a8ade1e679ceaaa8037c67dd5358d8a8577b362b4cbc81768cf",
+      "verified_inputs": 100
+    },
+    {
+      "path": "/home/zhang/2026_CPMCM_A/03_CABP新方案/code/outputs/final_pilot",
+      "manifest_sha256": "b37056fe60a1939a878c07ae83db88007635562b03e5e822c7baa9329c77f444",
+      "verified_inputs": 10
+    },
+    {
+      "path": "/home/zhang/2026_CPMCM_A/03_CABP新方案/code/outputs/full_validation",
+      "manifest_sha256": "4e292c9928950241f5d8c1b99a440bb72847bd6d403bf351e329fdd070d2f0a7",
+      "verified_inputs": 90
+    }
+  ],
+  "reuse": "Exact plan equality; same official source, config and input hashes",
+  "interpreter_policy": "PyPy for problem 1 with >=2000 ops; CPython otherwise",
+  "driver_sha256": "e3c888c0c0e7d5c1694235cd96fe01bfa0680357d54492688e65797c3c962abd"
+}
