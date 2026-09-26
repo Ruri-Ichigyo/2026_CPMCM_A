@@ -44,3 +44,7 @@
 | `04_delivery/paper/paper 2.zip` | `99_archive/packages/paper 2.zip` |
 | `04_delivery/paper/v2.zip` | `99_archive/packages/v2.zip` |
 | `code/outputs/cabp_plus_full` | `03_implementation/cabp_plusplus/outputs/cabp_plus_full` |
+
+## 补充调整
+
+恢复 `02_modeling/`，由 `docs/modeling/` 整体迁入，保留 `phase1-cabp/` 与 `comparison/` 子目录；同步更新当前导航与相对链接。

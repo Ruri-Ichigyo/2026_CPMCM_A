@@ -1,6 +1,6 @@
 # 文档索引
 
-除项目根目录的 [`README.md`](../README.md) 外，项目 Markdown 文档均集中在本目录。代码、实验结果、官方输入、图表和论文源文件保留在原有功能目录，文档通过相对路径引用它们。
+本目录集中存放运行说明、论文说明与历史记录；建模设计单独存放在 [`02_modeling/`](../02_modeling/)。代码、实验结果、官方输入、图表和论文源文件保留在原有功能目录，文档通过相对路径引用它们。
 
 [完整目录导航与存放规则](DIRECTORY_GUIDE.md)
 
@@ -21,7 +21,6 @@
 docs/
 ├── problem/                 # 题面附件中的算法说明
 ├── references/              # 文献笔记、参考文献与验证记录
-├── modeling/                # CABP 建模设计和方案比较
 ├── implementation/          # 当前 CABP 实现、实验报告和运行说明
 ├── delivery/                # 当前论文构建、图表与证据说明
 ├── archive/                 # DNS、CABP++、重构和历史工程记录
@@ -48,7 +47,7 @@ docs/
 
 ## 文档维护规则
 
-- 新建 Markdown 文档放入与主题对应的 `docs/` 子目录；根目录只保留项目入口 `README.md`。
+- 建模设计文档放入 `02_modeling/`；其他说明放入与主题对应的 `docs/` 子目录。
 - 实验数据、代码和论文源文件发生变化时，同步更新对应的实现或交付文档。
 - 已完成或已否决的工作移入 `archive/`，并保留其当时结论与日期。
 - 新的实施计划和代码审阅分别使用 [`templates/plan.md`](templates/plan.md) 与 [`templates/codereview.md`](templates/codereview.md)，完成后归档到 `archive/plans/` 或 `archive/codereview/`。

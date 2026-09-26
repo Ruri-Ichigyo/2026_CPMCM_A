@@ -5,7 +5,7 @@
 
 本项目研究 NPU 多核任务图的划分、调度与片上 L2 缓存评估。最终论文使用 **CABP（Communication-Aware Balanced Partitioning）组合候选方案**：对 CABP-N、CABP-2N 与拓扑 64 操作分块候选逐一调用官方评估器，按 makespan 与额外搬运量择优。
 
-项目文档统一收录在 [`docs/`](docs/)，代码、数据、图表与 Typst 源文件仍保留在各自的功能目录中。
+建模设计集中在 [`02_modeling/`](02_modeling/)，运行说明、论文说明和历史记录收录在 [`docs/`](docs/)。代码、数据、图表与 Typst 源文件保留在各自的功能目录中。
 
 ## 当前状态
 
@@ -59,6 +59,7 @@
 | --- | --- |
 | [`00_problem/`](00_problem/) | 官方代码、配置与 100 个输入算例 |
 | [`01_references/`](01_references/) | 文献 PDF 与竞赛规范文件 |
+| [`02_modeling/`](02_modeling/) | CABP 建模设计、方案规划与效果对比 |
 | [`03_implementation/cabp/`](03_implementation/cabp/) | 最终 CABP 代码、官方评估、结果数据与图表 |
 | [`03_implementation/cabp_plusplus/`](03_implementation/cabp_plusplus/) | CABP++ 探索代码，未纳入最终结果 |
 | [`03_implementation/dns/`](03_implementation/dns/) | 早期 DNS 代码与实验数据 |
