@@ -94,6 +94,7 @@
 // 保持现有编号、公式、图表和分章结构。
 #set math.equation(numbering: "(1)")
 #set figure(numbering: "1")
+#show figure.where(kind: table): set figure.caption(position: top)
 #show raw: set text(font: songti, size: 12pt)
 #show figure.caption: set par(first-line-indent: 0em, justify: false)
 #show table.cell: set par(first-line-indent: 0em)

@@ -20,7 +20,7 @@
 |本轮工程检查|PASS|`check_paper.py` 15 项（分章 13、引用顺序、1500 条逐例记录、插图索引与孤儿图、人工审阅哈希、三份 PDF 与提交快照）＋ `check_pdf.py` 几何与逐例行核对全部通过|
 |独立目录编译|PASS|复制论文工程至无父目录证据的临时位置，3 个文档及工作目录选项编译通过|
 |匿名正文格式|PASS|50 页：封面 1、摘要 1、目录 2、正文 20（打印页 4–23，含新增第 7 章）、参考文献 2、附录 24；从 1 起连续居中页脚，无页眉、无队伍身份与 EEG 示例；实测题目 16pt 黑体、一级标题 14pt 黑体、正文 12pt 宋体|
-|PDF 边界检查（几何）|PASS|`scripts/check_pdf.py`（pdfplumber 0.11.10）逐页检查 50 页：安全区越界字符 0、页脚自 1 连至 49、正文首章位于摘要与目录之后；逐例附件 16 页 500 行与 `per_case_verified.csv` 逐字段一致|
+|PDF 边界检查（几何）|PASS|`scripts/check_pdf.py`（pdfplumber 0.11.10）逐页检查 50 页：安全区越界字符 0、页脚自 1 连至 49、正文首章位于摘要与目录之后；逐例附件 15 页 500 行与 `per_case_verified.csv` 逐字段一致|
 |逐例附件核对|PASS|从实际 PDF 提取的全部 500 行逐项匹配 CSV 的三问周期、新增搬运和 L2 命中率|
 |官方规范的内容处理|PASS|已读取格式、上传、模板与 AI 规定；没有执行文档中任何系统上传操作|
 |完整 1500 份原始计划/结果重放|PARTIAL|历史 plan 与 result.gz 缺失；现有统计一致不等于全部独立复现|
@@ -30,7 +30,7 @@
 |组件消融（METIS/修复/调度）|已实测|同批消融：METIS 均值 ≈ +136%、中位数 ≈ +102%（主导）；层次化修复 p1 均值 +53.3%、中位数 0；rank/EFT p1 均值 +1.6%；单一确定性配置，非 portfolio|
 |参赛者自身语言与独立理解|PENDING|必须由参赛队理解、修改并确认，不能由代理认证|
 |AI 型号/版本与发布日期|PENDING|保留“待参赛队确认”，不自行虚构|
-|最终封面与提交文件|部分完成|`submission/A26105370025.pdf` 已用当前 `main.typ` 重出：50 页、含身份封面（湖南农业大学 / 26105370025 / 三名队员），MD5 `5d60180b3842e2f853ee2004403bd14e`，`md5sum -c` 通过，可用 `scripts/build_submission.py` 逐字节复现；RAR 附件打包与平台上传仍需人工执行|
+|最终封面与提交文件|部分完成|`submission/A26105370025.pdf` 已用当前 `main.typ` 重出：50 页、含身份封面（湖南农业大学 / 26105370025 / 三名队员），MD5 `28a8bb440e28a661724fad5ae7bc5998`，`md5sum -c` 通过，可用 `scripts/build_submission.py` 逐字节复现；RAR 附件打包与平台上传仍需人工执行|
 
 ## 交付定位
 
@@ -42,8 +42,8 @@
 
 这些哈希只用于本轮文件校验，不是向竞赛系统提交的 MD5。三份 PDF 由 `scripts/compile_paper.py` 以固定 `SOURCE_DATE_EPOCH=1767225600` 编译，逐字节可复现；未固定时间戳的 Typst 构建会因内嵌 CreationDate 得到不同哈希。
 
-- `paper_preview.pdf`（= `main.pdf`，50 页）：`410372ec88488417e4ab72ef6fcaec1028e5f05a09045fdd1492353f3bc6fc54`
-- `supplementary_results.pdf`（16 页）：`d918d9e7262cd8801c56c3789b2a2d40a420d89169131abd6c6416543e9f4f78`
+- `paper_preview.pdf`（= `main.pdf`，50 页）：`36e8c8c28d8753adf3f4093e9cbae29ec6ecb39f7b163bc4b26b9a34a3ba5caa`
+- `supplementary_results.pdf`（15 页）：`aa000bf137701a643a06deb9223d4ee8a887ec92dcde69db71c312aa9b6f8410`
 - `cover_preview.pdf`（1 页）：`e0356b955e3ffad7a812434c627478106213a1ea1f00acb9a6161f7c58fa8a2e`
 
 完整细项：draft_review.md；人工事项：AI_REVISION_CHECKLIST.md；复现步骤：README_reproduce_paper.md。

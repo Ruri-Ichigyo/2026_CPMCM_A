@@ -49,13 +49,13 @@ python3 scripts/check_paper.py
 ## 本轮交付
 
 - paper_preview.pdf：匿名技术草稿，摘要、9 章、24 条参考文献及 3 个附录。
-- supplementary_results.pdf：16 页逐例结果，500 行汇列 1500 条三问记录。
+- supplementary_results.pdf：15 页逐例结果，500 行汇列 1500 条三问记录。
 - cover_preview.pdf：1 页单独填写预览，身份信息为空；官方原 Word 封面仍为最终核对依据。
 - 正文插图 9 张（图 1–10 编号，其中图 4 为文字框无文件），全部为矢量 SVG；另有 15 张未被正文引用的遗留 SVG 与 12 组 PDF/PNG 历史副本（见 `figure_plan.md`）。
 - draft_review.md：PARTIAL 段落、全部图表数字来源和内容风险检查。
 - AI_REVISION_CHECKLIST.md：仍需参赛者理解、改写和确认的具体事项。
 - FINAL_AUDIT.md：分项检查及未完成事项，不作全局提交就绪认证。
-- 正式提交快照：`../submission/A26105370025.pdf`（50 页，含身份封面），MD5 `5d60180b3842e2f853ee2004403bd14e`；由 `scripts/build_submission.py` 按固定 `SOURCE_DATE_EPOCH` 重出并重算同名校验文件。
+- 正式提交快照：`../submission/A26105370025.pdf`（50 页，含身份封面），MD5 `28a8bb440e28a661724fad5ae7bc5998`；由 `scripts/build_submission.py` 按固定 `SOURCE_DATE_EPOCH` 重出并重算同名校验文件。
 
 ## 正式提交前
 
