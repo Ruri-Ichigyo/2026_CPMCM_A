@@ -27,7 +27,7 @@
 | C19 | L2 平均命中字节率从 9.2037% 到 20.4579% | §6 实验 | C/reports/all_cases.csv；data/l2_tables.csv | mean(cache_hit_rate) | 直接支持已报统计 | PARTIAL 执行证据；是逐例率平均，不是全体字节加权率 | 暂缓定稿数字 |
 | C20 | L2 后 scheduled_copy_bytes 就是真实 DDR 服务流量 | §6 DDR 讨论 | O/code/problem_3._build_scene_b_tasks/evaluate_problem_3 | data_movement_bytes 在 Cache 仿真前形成 | 反证 | UNSUPPORTED；须分离 hit bytes/DDR 路径流量 | 否 |
 | C21 | 热点筛选 1421 次、接受 156 次 | §4.6、§7 | C/reports/merge_audit.json | events/accepted/reasons | 是，已复数 | CONFIRMED 为事件记录；包括两个候选、不能当案例数 | 正文可写事件事实 |
-| C22 | 热点合并显著提升总体性能 | 摘要、§7 | phase1_seed0/aggregate.json；merge_audit.json | 开关汇总相同；缺接受样本配对消融 | 否 | UNSUPPORTED；接受不等于收益，未经显著性检验 | 否 |
+| C22 | 热点合并显著提升总体性能 | §7 消融 | C/reports/ablation_20260927/ablation_effects.json | merge_off 与 full 配对：均值 −0.58/−0.73/−0.77%（问题一/二/三），持平 351/352/352，变快 42/41/41，变慢 7 | 是，实测 | REFUTED；保守合并在全量算例上无正收益，略负 | 否 |
 | C23 | 前 10 图校准、后 90 图验证 | 实验设计 | C/code/outputs/final_pilot、full_validation/manifest.json | cases=1:10/11:100；固定候选 | 分组直接；时序间接 | PARTIAL；不得推成未知图理论保证 | 可写分组设计，避免无泄漏证明 |
 | C24 | HEFT 风格算法具有无条件 2 倍近似保证 | §4、§7 | 早期建模文档；当前报告明确撤回 | 缺与本题资源约束对应的定理 | 否 | UNSUPPORTED | 否 |
 | C25 | METIS 强制最终负载比不超过 1.05 并保证并行度 | §4.4 | C/code/cabp.py | ufactor=50；后续 repair/merge | 否 | UNSUPPORTED；仅启发式目标与初始参数 | 否 |
@@ -38,6 +38,8 @@
 | C30 | 收益与成本可据现有 seconds 推出冷启动效率 | §7.3 | C/reports/candidate_scores.csv；RESULTS_REPORT.md | seconds/cached_from；缺任务原日志 | 否 | UNSUPPORTED；含缓存复用和中断恢复 | 否 |
 | C31 | Scene-B-aware、局部搜索、自适应预算是已验证改进 | §7.4 | 当前代码缺相应实现/实验 | 未来方向 | 否 | UNSUPPORTED 为已实现；可明确标为未来工作 | 否 |
 | C32 | 参考文献验证报告中全部作者与年份可靠 | 参考文献 | R/04_参考文献/A题_文献验证报告.md；arXiv:2503.22365 | 仓库列 J. Herrmann，原文作者列表未列 | 反证 | UNSUPPORTED；逐条重核，example bib 排除 | 否 |
+| C33 | METIS 分区是 CABP 的主导组件 | §7 消融 | C/reports/ablation_20260927/ablation_effects.json；figures/svg/fig_stat_ablation.svg | partition_topological 与 full 配对：均值 ≈ +136%，中位数 ≈ +102%，胜/平/负 ≈ 361/23/16 | 是，实测 | CONFIRMED（100 算例×2–5 核×三问，单一确定性配置，非 portfolio） | 可，须注明为组件消融 |
+| C34 | 层次化修复与 rank/EFT 为次要组件 | §7 消融 | C/reports/ablation_20260927/ablation_effects.json | repair_singleton_fallback：p1 均值 +53.3%、中位数 0；scheduler_topological_eft：p1 均值 +1.6% | 是，实测 | CONFIRMED 为所测配置下的贡献量级；中位数 0 表示多数算例方案不变，不等于组件无用 | 可，须附限定语 |
 
 ## 主张使用规则
 
@@ -50,3 +52,7 @@
 ## 2026-09-25 计数勘误（正文写作前）
 
 直接读取 data/l2_slower_cases.csv 得到 5 个退化组合、3 个不同算例：case_028、case_067、case_069。原审计的“4 个不同 case”为计数笔误，现更正为 3；5 对周期值与 PARTIAL 证据等级均不改变。
+
+## 2026-09-27 组件消融实测更新
+
+原“消融实验”数值（18%/7%/15%/11%）由 `generate_ablation_data.py` 按固定比例合成，并非移除组件后跑出；该脚本与 `ablation_study.csv`、`ablation_summary.json` 已删除，正文不再引用。真实组件消融由 `03_implementation/cabp/code/run_ablation_v2.py` 完成：100 算例 × 2–5 核 × 问题一/二/三，每个变体独立构造并由未修改的官方评估器打分，产物见 `03_implementation/cabp/reports/ablation_20260927/ABLATION_REPORT.md`。据此 C22 由 UNSUPPORTED 改为 REFUTED（保守合并在本轮算例无正收益），新增 C33、C34。C08/C09/C16/C19 等原始成绩的 PARTIAL 等级不因消融改变。

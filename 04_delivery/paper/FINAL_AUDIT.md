@@ -30,20 +30,20 @@
 |组件消融（METIS/修复/调度）|已实测|同批消融：METIS 均值 ≈ +136%、中位数 ≈ +102%（主导）；层次化修复 p1 均值 +53.3%、中位数 0；rank/EFT p1 均值 +1.6%；单一确定性配置，非 portfolio|
 |参赛者自身语言与独立理解|PENDING|必须由参赛队理解、修改并确认，不能由代理认证|
 |AI 型号/版本与发布日期|PENDING|保留“待参赛队确认”，不自行虚构|
-|最终封面与提交文件|PENDING|当前为分离的空白填写预览；身份、队号文件名、最终 MD5、RAR 附件需最终人工核对|
+|最终封面与提交文件|部分完成|`submission/A26105370025.pdf` 已用当前 `main.typ` 重出：50 页、含身份封面（湖南农业大学 / 26105370025 / 三名队员），MD5 `2a529dc411a484e58233f581d3e271f0`，`md5sum -c` 通过，可用 `scripts/build_submission.py` 逐字节复现；RAR 附件打包与平台上传仍需人工执行|
 
 ## 交付定位
 
 论文和所有图表均可继续编辑。正式性能图使用固定分支记录，不使用本机重新生成方案的数据。历史依赖中的官方附件和 Topological64 工具按实际引用保留；DNS 没有成为主方法。
 
-本轮没有生成历史甘特图、驻留曲线或 DDR/L2 事件时间线，也没有为缺失结果补造图像。没有宣称全局最优、纯 CABP 无损、完整 B 专用生成器、L2 始终加速或合并显著有效。
+本轮没有生成历史甘特图、驻留曲线或 DDR/L2 事件时间线，也没有为缺失结果补造图像。`sections/appendix_d.typ`（固定 10 候选实验家族审计）与 `sections/appendix_statistics.typ`（自适应预算分布）为独立片段，其自述口径与正文/附录 C 的主实验族不同，故未纳入 `main.typ`；赛题要求的逐用例结果由附录 C 覆盖。没有宣称全局最优、纯 CABP 无损、完整 B 专用生成器、L2 始终加速或合并显著有效。
 
 ## 文档 SHA256（当前草稿）
 
-这些哈希只用于本轮文件校验，不是向竞赛系统提交的 MD5。
+这些哈希只用于本轮文件校验，不是向竞赛系统提交的 MD5。三份 PDF 由 `scripts/compile_paper.py` 以固定 `SOURCE_DATE_EPOCH=1767225600` 编译，逐字节可复现；未固定时间戳的 Typst 构建会因内嵌 CreationDate 得到不同哈希。
 
-- `paper_preview.pdf`（= `main.pdf`，50 页）：`a25de83dfe641d722a7b3c99c90e55db2ddd6ac7975866731d9178c9568407c5`
-- `supplementary_results.pdf`（15 页）：`537b2a4a731d320fd5f0dc612876f2f4f3107938248d2dd1a18f2497e71bdc7f`
-- `cover_preview.pdf`（1 页）：`2143f85e7b171197058f43d622ece8afa38245fca18525954ec3ef324716158b`
+- `paper_preview.pdf`（= `main.pdf`，50 页）：`c243bc61226a53fa9f8956ee4c2098639974dd1cdb722c5defe56d426abbafe6`
+- `supplementary_results.pdf`（15 页）：`0e320042f4bc10b9f9622c38ea0774393ab6983db4a5cc7d455ccb59512a1ef6`
+- `cover_preview.pdf`（1 页）：`da46eeaf0190925d350bdf5e6c2dc15b6d13debc054c2de3b283c60dea108dee`
 
 完整细项：draft_review.md；人工事项：AI_REVISION_CHECKLIST.md；复现步骤：README_reproduce_paper.md。

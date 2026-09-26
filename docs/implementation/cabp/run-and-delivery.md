@@ -69,7 +69,8 @@ python code/full_suite.py --cases 1:100 --workers 4 --output code/outputs/reprod
 python code/run_ablation_v2.py --cases 1:100 --cores 2 3 4 5 --problems 1 2 3 \
   --design paired --merge-mode conservative --merge-fraction 0.1 --merge-load-factor 1.05 \
   --parts-factor 2 --seed 0 --workers 18 --output code/outputs/ablation_paired_20260927
-python code/build_ablation_report.py --inputs code/outputs/ablation_paired_20260927
+python code/build_ablation_report.py --inputs code/outputs/ablation_paired_20260927 \
+  --output reports/ablation_20260927
 python ../../04_delivery/paper/scripts/make_ablation_figure.py \
   --inputs code/outputs/ablation_paired_20260927 --preview-dir ../../04_delivery/paper/figures/preview
 ```
@@ -77,6 +78,8 @@ python ../../04_delivery/paper/scripts/make_ablation_figure.py \
 `paired` 为完整 CABP 加四个单组件对照（关 MÉTIS 分区、关层次化修复、关热点合并、关 rank/EFT 调度）；`factorial` 得到 2^4 全部组合用于交互分析，代价约为配对设计的 3 倍。`--resume` 依据 manifest 逐作业续跑，已完成的 `receipts/*.json` 直接复用。消融是单一确定性配置，不是 portfolio 成绩，报告与论文据此限定口径。
 
 新实验使用新目录。中断后使用相同命令追加 `--resume`，代码和配置哈希不一致时拒绝混用结果。原始官方 JSON 以 gzip 压缩保存；计划为普通 JSON，可直接传给官方 CLI。
+
+`build_ablation_report.py` 写出 `ABLATION_REPORT.md`（含配对总效应、逐核数效应与口径边界）、`ablation_effects.json` 与 `ablation_pairs.csv`；省略 `--output` 时写入运行目录，随仓库提交的副本由 `--output reports/ablation_20260927` 生成（本轮 100 算例 × 2–5 核 × 三问 = 6000 次官方评估、4800 个配对）；`make_ablation_figure.py` 据此更新 `04_delivery/paper/generated_ablation_table.typ` 与 `figures/svg/fig_stat_ablation.svg`，论文第 7 章直接引用这两份文件。运行目录 `code/outputs/` 被 `.gitignore` 排除，随仓库提交的是上述报告副本与由脚本生成的论文产物，重跑命令即可复现。
 
 运行时可在另一个终端执行 `python code/progress.py`，只读查看完整任务数、候选评分数和错误，不影响实验。
 

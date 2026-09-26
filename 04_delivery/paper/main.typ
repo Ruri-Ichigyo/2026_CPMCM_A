@@ -27,7 +27,7 @@
 )
 
 #set text(
-  font: songti,
+  font: ("Noto Serif CJK SC", "Songti SC", "STSong"),
   size: 12pt,
   lang: "zh",
 )
@@ -71,7 +71,7 @@
   below: 0.85em,
   width: 100%,
 )[
-  #align(center)[#text(font: heiti, size: 14pt, weight: "bold")[#it]]
+  #align(center)[#text(font: ("Noto Sans CJK SC", "Heiti SC", "PingFang SC"), size: 14pt, weight: "bold")[#it]]
 ]
 
 // 二级标题：如“4.1 模型建立”“4.2 优化目标与约束”——四号/小四号黑体
@@ -79,7 +79,7 @@
   above: 1.05em,
   below: 0.50em,
 )[
-  #text(font: heiti, size: 12pt, weight: "bold")[#it]
+  #text(font: ("Noto Sans CJK SC", "Heiti SC", "PingFang SC"), size: 12pt, weight: "bold")[#it]
 ]
 
 // 三级标题：若后面使用“4.1.1”之类的小标题
@@ -87,21 +87,21 @@
   above: 0.75em,
   below: 0.35em,
 )[
-  #text(font: heiti, size: 12pt, weight: "bold")[#it]
+  #text(font: ("Noto Sans CJK SC", "Heiti SC", "PingFang SC"), size: 12pt, weight: "bold")[#it]
 ]
 
 
 // 保持现有编号、公式、图表和分章结构。
 #set math.equation(numbering: "(1)")
 #set figure(numbering: "1")
-#show raw: set text(font: songti, size: 12pt)
+#show raw: set text(font: ("Noto Serif CJK SC", "Songti SC", "STSong"), size: 12pt)
 #show figure.caption: set par(first-line-indent: 0em, justify: false)
 #show table.cell: set par(first-line-indent: 0em)
 
 #let fill-line(value) = block(width: 100%)[
   #move(dy: 4pt)[
     #pad(left: 3cm)[
-      #text(font: songti, size: 16pt)[#value]
+      #text(font: ("Noto Serif CJK SC", "Songti SC", "STSong"), size: 16pt)[#value]
     ]
   ]
   #line(length: 100%, stroke: 0.8pt)
@@ -110,7 +110,7 @@
 #let fill-line-member(value) = block(width: 100%)[
   #move(dy: 7pt)[
     #pad(left: 2.1cm)[
-      #text(font: songti, size: 16pt)[#value]
+      #text(font: ("Noto Serif CJK SC", "Songti SC", "STSong"), size: 16pt)[#value]
     ]
   ]
   #line(length: 100%, stroke: 0.8pt)
@@ -140,15 +140,15 @@
 
   #v(1.35cm)
 
-  #text(font: kaiti, size: 18pt, weight: "bold")[
+  #text(font: ("LXGW WenKai", "Kaiti SC", "STKaiti"), size: 18pt, weight: "bold")[
     中国研究生创新实践系列大赛
   ]
   #v(0.25cm)
-  #text(font: kaiti, size: 21pt, weight: "bold")[
+  #text(font: ("LXGW WenKai", "Kaiti SC", "STKaiti"), size: 21pt, weight: "bold")[
     “华为杯” 第二十三届中国研究生
   ]
   #v(0.25cm)
-  #text(font: kaiti, size: 21pt, weight: "bold")[
+  #text(font: ("LXGW WenKai", "Kaiti SC", "STKaiti"), size: 21pt, weight: "bold")[
     数学建模竞赛
   ]
 ]
@@ -161,16 +161,16 @@
   row-gutter: 0.65cm,
   align: (left + bottom, left + bottom),
 
-  text(font: songti, size: 16pt)[学　　校],
+  text(font: ("Noto Serif CJK SC", "Songti SC", "STSong"), size: 16pt)[学　　校],
   fill-line(school-name),
 
-  text(font: songti, size: 16pt)[参赛队号],
+  text(font: ("Noto Serif CJK SC", "Songti SC", "STSong"), size: 16pt)[参赛队号],
   fill-line(team-number),
 )
 
 #v(0.1cm)
 
-#text(font: songti, size: 16pt)[
+#text(font: ("Noto Serif CJK SC", "Songti SC", "STSong"), size: 16pt)[
   #grid(
     columns: (3.1cm, 0.8cm, 1fr),
     gutter: 0.25cm,
@@ -198,9 +198,9 @@
 #counter(page).update(1)
 
 #align(center)[
-  #text(font: kaiti, size: 16pt, weight: "bold")[中国研究生创新实践系列大赛]
+  #text(font: ("LXGW WenKai", "Kaiti SC", "STKaiti"), size: 16pt, weight: "bold")[中国研究生创新实践系列大赛]
   #v(0.15cm)
-  #text(font: kaiti, size: 17pt, weight: "bold")[“华为杯” 第二十三届中国研究生数学建模竞赛]
+  #text(font: ("LXGW WenKai", "Kaiti SC", "STKaiti"), size: 17pt, weight: "bold")[“华为杯” 第二十三届中国研究生数学建模竞赛]
 ]
 #v(0.95cm)
 
@@ -209,7 +209,7 @@
   columns: (2.4cm, 1fr),
   gutter: 0.25cm,
   align: (left + bottom, left + bottom),
-  text(font: heiti, size: 16pt, weight: "bold")[题　目：],
+  text(font: ("Noto Sans CJK SC", "Heiti SC", "PingFang SC"), size: 16pt, weight: "bold")[题　目：],
   block(width: 100%)[
     #block(width: 100%)[
       #set align(center)
@@ -225,7 +225,7 @@
     if it.body == [摘要] {
       block(width: 100%)[
         #set align(center)
-        #text(font: heiti, size: 14pt, weight: "bold")[摘　要]
+        #text(font: ("Noto Sans CJK SC", "Heiti SC", "PingFang SC"), size: 14pt, weight: "bold")[摘　要]
       ]
       v(0.6em)
     } else {
@@ -235,7 +235,7 @@
   show v.where(amount: 1em): v(1.1cm)
   show strong: it => {
     if it.body == [关键词：] {
-      text(font: heiti, size: 12pt, weight: "bold", it.body)
+      text(font: ("Noto Sans CJK SC", "Heiti SC", "PingFang SC"), size: 12pt, weight: "bold", it.body)
     } else { it }
   }
   include "sections/abstract.typ"
@@ -249,7 +249,7 @@
 
 
 #align(center)[
-  #text(font: heiti, size: 16pt, weight: "bold")[目　录]
+  #text(font: ("Noto Sans CJK SC", "Heiti SC", "PingFang SC"), size: 16pt, weight: "bold")[目　录]
 ]
 
 #v(1em)

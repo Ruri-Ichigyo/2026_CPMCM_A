@@ -17,6 +17,9 @@ def build(src,out,extra=()):
  print(out)
 for src,out in [('main.typ','paper_preview.pdf'),('supplementary_results.typ','supplementary_results.pdf'),('cover.typ','cover_preview.pdf')]:
  build(src,out)
+# main.pdf 只是 paper_preview.pdf 的副本，便于直接打开当前编译结果（.gitignore 已排除）。
+(P/'main.pdf').write_bytes((P/'paper_preview.pdf').read_bytes())
+print('main.pdf')
 if args.working_toc:
  build('main.typ','working_with_toc.pdf',extra=('--input','toc=true'))
  print('working_with_toc.pdf（非正式匿名版）')

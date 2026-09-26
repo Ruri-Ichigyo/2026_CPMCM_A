@@ -33,7 +33,7 @@ cd 04_delivery/submission  # 从仓库根目录执行
 md5sum -c A26105370025.md5
 ```
 
-提交快照为 63 页，MD5 为 `02af007688c8ee53c215259150d6f426`。当前源码可能已经继续修改，编译输出不保证与该快照相同。
+提交快照为 50 页，MD5 为 `baf77f444f685c1b56fa37a8438ccf66`，即当前 `main.pdf` 的逐字节副本（固定 `SOURCE_DATE_EPOCH` 编译）。重出快照与重算 MD5 用 `python3 scripts/build_submission.py`；此后修改源码不会自动更新快照。
 
 ## 证据边界
 

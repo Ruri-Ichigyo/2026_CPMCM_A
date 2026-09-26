@@ -19,4 +19,4 @@
 
 保留原有功能目录名称，避免算法动态导入与来源记录失效。辅助脚本并不意味着全部已重新运行；本次检查范围见根目录 README 的可执行命令。
 
-论文工程仅保留两个核心 PDF：`paper/main.pdf`（当前编译）与 `submission/A26105370025.pdf`（固定提交）。Typst 保留 `main.typ` 及其递归引用的 17 个文件；插图使用 SVG，不保留 PDF 副本。
+论文工程仅保留两个核心 PDF：`paper/main.pdf`（当前编译）与 `submission/A26105370025.pdf`（固定提交）。Typst 保留 `main.typ` 及其递归引用的 18 个文件（合计 19 个 `.typ`）；插图使用 SVG，不保留 PDF 副本。

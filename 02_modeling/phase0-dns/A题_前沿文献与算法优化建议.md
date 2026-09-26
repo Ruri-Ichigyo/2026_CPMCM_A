@@ -4,46 +4,47 @@
 
 ---
 
-## 一、新发现的前沿文献（25篇）
+## 一、新发现的前沿文献（21篇，均已回查唯一标识）
 
 ### 1. NPU多核调度领域（5篇，高度相关）
 
-#### [A1] 已验证：NPU系统性研究 ✓
-**Chen et al.** (2024). *From Principles to Practice: A Systematic Study of LLM Serving on Multi-core NPUs*.  
+#### [A1] NPU系统性研究 ✓
+**Zhu, T., Feng, D., Feng, E., & Xia, Y.** (2025). *From Principles to Practice: A Systematic Study of LLM Serving on Multi-core NPUs*.  
 **arXiv**: 2510.05632  
-**关键发现**：
-- 多核NPU的dataflow计算范式对tensor分区和核心放置策略高度敏感
-- 量化了跨核通信开销与带宽争用的影响
+**关键内容**：
+- 面向 Google TPU / Huawei NPU / Graphcore IPU / Cerebras WSE 等众核加速器的 LLM 推理服务仿真框架
+- 量化了张量并行与核心放置策略对资源利用率的影响；给出每核 HBM 带宽 30–480 GB/s 等配置空间
 
 **本题应用**：问题1/2的切图策略需考虑dataflow特性
 
 ---
 
-#### [A2] 已验证：HyperParallel-MoE ✓
-**Li et al.** (2024). *HyperParallel-MoE: Multi-Core Interleaved Scheduling for Fast MoE Training on Ascend NPUs*.  
+#### [A2] HyperParallel-MoE ✓
+**Jin, Z., Ai, C., Zhang, G., et al.** (2026). *HyperParallel-MoE: Multi-Core Interleaved Scheduling for Fast MoE Training on Ascend NPUs*.  
 **arXiv**: 2605.23764  
 **关键发现**：
 - 异构多核NPU（AIC矩阵+AIV向量单元）的交错调度框架
-- tile-level taskflow的静态调度
+- tile-level taskflow的静态调度；EP4/EP8/EP16 下 MoE-FFN 延迟降低 1.49×–1.58×
 
 **本题应用**：问题1 Phase1切图时平衡PIPE_M和PIPE_V负载
 
 ---
 
-#### [A3] NPU虚拟化
-**Hardware-Assisted Virtualization of Neural Processing Units**.  
+#### [A3] NPU虚拟化（Neu10）
+**Xue, Y., Liu, Y., Nai, L., & Huang, J.** (2024). *Hardware-Assisted Virtualization of Neural Processing Units for Cloud Platforms*.  
 **arXiv**: 2408.04104  
-**关键发现**：
-- DNN dataflow graph的设备无关表示
-- 图划分到多核的自动化方法
+**关键内容**：
+- vNPU 抽象（细粒度切分物理 NPU 的异构计算单元）+ vNPU 资源分配器 + 支持多 vNPU 细粒度算子调度的 ISA 扩展
+- 基于生产级 NPU 模拟器评测：ML 推理吞吐最高 1.4×、尾延迟最高降至 1/4.6、NPU 利用率平均 1.2×
+- 说明：摘要未提出"设备无关 IR / 自动图划分到多核"的方法，相关表述已删除
 
-**本题应用**：问题2的图划分可参考其自动化划分策略
+**本题应用**：问题2的切图可参考其对 NPU 计算单元做细粒度切分与再分配的抽象思路
 
 ---
 
-#### [A4] DNN推理调度框架
-**A DNN Inference Scheduling Framework for Multi-core Accelerators**.  
-**DOI**: 10.1145/3670105.3670136  
+#### [A4] DNN推理调度框架（Aries）
+**Xiang, Y., Wu, Z., Yao, H., Xiong, X., & Yang, F.** (2024). *Aries: A DNN Inference Scheduling Framework for Multi-core Accelerators*.  
+**DOI**: 10.1145/3670105.3670136（ICNIT 2024: 186-191）  
 **关键发现**：
 - NPU部署需要segmentation、mapping、scheduling联合优化
 - 单独优化任一环节效果不佳
@@ -53,7 +54,7 @@
 ---
 
 #### [A5] GNN图划分
-**EmbedPart: Embedding-Driven Graph Partitioning for Scalable GNN Training**.  
+**EmbedPart: Embedding-Driven Graph Partitioning for Scalable Graph Neural Network Training**.  
 **arXiv**: 2604.01000  
 **关键发现**：
 - 基于embedding的图划分方法
@@ -66,8 +67,8 @@
 ### 2. DAG调度改进（2篇）
 
 #### [B1] HMDS算法
-**HMDS: A Makespan Minimizing DAG Scheduler for Heterogeneous Distributed Systems**.  
-**DOI**: 10.1145/3477037  
+**Senapati, D., Sarkar, A., & Karfa, C.** (2021). *HMDS: A Makespan Minimizing DAG Scheduler for Heterogeneous Distributed Systems*.  
+**DOI**: 10.1145/3477037（ACM TECS 20(5s): 1-26）  
 **关键发现**：
 - 改进HEFT的makespan最小化DAG调度算法
 - 在异构分布式系统上验证
@@ -77,11 +78,10 @@
 ---
 
 #### [B2] 实时DAG调度
-**QoS-aware Scheduling of Periodic Real-time Task Graphs on Heterogeneous Pre-occupied MECs**.  
+**Shankar, A., & Kumari, A.** (2025). *QoS-aware Scheduling of Periodic Real-time Task Graphs on Heterogeneous Pre-occupied MECs*.  
 **arXiv**: 2506.12415  
 **关键发现**：
-- 周期性实时任务图的QoS感知调度
-- 在被占用的异构MEC上调度
+- 周期性实时任务图的QoS感知调度；提出 HEFT 的修改版本以适应被占用的异构 MEC
 
 **本题应用**：虽然本题非实时场景，但其HEFT改进思想可借鉴
 
@@ -89,20 +89,19 @@
 
 ### 3. 内存感知调度（8篇，核心领域）
 
-#### [C1] MACE：GPU调度
-**MACE: GPU-local scheduling with cache-aware execution**.  
+#### [C1] MACE：推理与微调共置
+**Li, Y., Fu, Y., Dong, Y., & Liu, C.** (2025). *MACE: A Hybrid LLM Serving System with Colocated SLO-aware Continuous Retraining Alignment*.  
 **arXiv**: 2510.03283  
-**关键发现**：
-- GPU-local调度强调iteration-level batching
-- cache-aware执行减少资源干扰
-
-**本题应用**：问题2/3的cache-aware调度策略
+**关键内容**：
+- 面向边缘服务器的"推理（prefill/decode）与微调共置"系统，按迭代级粒度调度重训练以适配模型漂移
+- 在 NVIDIA AGX Orin 上降低推理延迟最高 63%，并维持 GPU 利用率 85% 以上
+- 说明：此前记录的标题 "MACE: GPU-local scheduling with cache-aware execution" 与该 arXiv 编号不符，已按实际论文改写
 
 ---
 
 #### [C2] MoteNN：细粒度调度
 **MoteNN: Memory Optimization via Fine-grained Scheduling for Deep Neural Networks on Tiny Devices**.  
-**DOI**: 10.1145/3649329.3655922 (DAC 2024)  
+**DOI**: 10.1145/3649329.3655922（DAC 2024: 1-6）  
 **关键发现**：
 - 细粒度调度优化内存占用
 - 针对资源受限设备
@@ -112,7 +111,7 @@
 ---
 
 #### [C3] MAPS：预测性调度
-**MAPS: Memory-Aware Predictive Scheduling Framework for Large Language Model Serving**.  
+**MAPS: Memory-Aware Predictive Scheduling Framework for Large Language Model Serving**.（Zhang, T., Chen, Y., Zhao, Y., et al., 2026）  
 **arXiv**: 2609.15359  
 **关键发现**：
 - 内存感知的预测性调度框架
@@ -123,7 +122,7 @@
 ---
 
 #### [C4] PiKV：KV缓存管理
-**PiKV: KV Cache Management System for MoE Architecture**.  
+**PiKV: KV Cache Management System for Mixture of Experts**.（Liu, D., Yu, Y., Lengerich, B., & Wu, Y. N., 2025）  
 **arXiv**: 2508.06526  
 **关键发现**：
 - KV压缩和stream-aware调度
@@ -134,44 +133,46 @@
 ---
 
 #### [C5] 共享内存争用感知
-**Shared Memory-contention-aware Concurrent DNN Execution**.  
-**arXiv**: 2308.05869  
+**Shared Memory-contention-aware Concurrent DNN Execution for Diversely Heterogeneous System-on-Chips**（HaX-CoNN；Dagli, I., & Belviranli, M. E., 2023）.  
+**arXiv**: 2308.05869（正式版 DOI: 10.1145/3627535.3638502）  
 **关键发现**：
-- per-layer执行特性分析
-- 共享内存争用的最优调度
+- 按层刻画 DNN 推理的执行特征，并把层映射到 SoC 内异构加速器
+- 显式考虑共享内存争用与加速器间切换，评测显示内存争用最多降低 45%、延迟/吞吐最多改善 32%/29%（Orin、Xavier、Snapdragon 865）
 
 **本题应用**：问题1/2的DDR带宽争用建模
 
 ---
 
 #### [C6] 带宽瓶颈突破
-**Breaking Host–GPU Bandwidth Bottlenecks in LLM Serving**.  
+**MultiPath Memory Access: Breaking Host-GPU Bandwidth Bottlenecks in LLM Services**.（Tang, L., et al., 2025）  
 **arXiv**: 2512.16056  
 **关键发现**：
-- NVIDIA GPUDirect Storage直接从NVMe到GPU
-- 避免CPU-memory阶段
+- 主机—GPU 拷贝目前受限于目标 GPU 自身的 PCIe 通路，而服务器内其它 GPU 的 PCIe 链路与 GPU 互连带宽被闲置
+- 提出多路径访存（MultiPath），把主机—GPU 数据搬运分散到多条可用链路上
+- 说明：此前记录的 "NVIDIA GPUDirect Storage 直接从 NVMe 到 GPU" 与该论文内容不符，已删除
 
 **本题应用**：问题3可探讨"若引入DMA直通"的扩展分析
 
 ---
 
 #### [C7] 内存带宽分配
-**Efficient Memory Bandwidth Allocation to Improve Performance on Multi-core**.  
-**DOI**: 10.1145/3337821.3337863  
+**EMBA: Efficient Memory Bandwidth Allocation to Improve Performance on Intel Commodity Processor**.（Xiang, Y., Ye, C., Wang, X., Luo, Y., & Wang, Z., 2019）  
+**DOI**: 10.1145/3337821.3337863（ICPP 2019: 1-12）  
 **关键发现**：
-- LLC和内存带宽争用导致性能严重下降
-- 动态带宽分配策略
+- 针对商用多核处理器上的共享 LLC 与内存带宽争用
+- 提出高效的内存带宽分配（EMBA）机制以缓解争用、提升整体性能
+- 说明：此前记录把题名写成 "…on Multi-core"，已按 Crossref 正式题名（含副标题）修正
 
 **本题应用**：问题1/2/3的DDR公平共享机制
 
 ---
 
 #### [C8] 线程调度缓解争用
-**Addressing shared resource contention in multicore processors via thread scheduling**.  
-**DOI**: 10.1145/1735971.1736036  
+**Addressing Shared Resource Contention in Multicore Processors via Scheduling**.（Zhuravlev, S., Blagodurov, S., & Fedorova, A., 2010）  
+**DOI**: 10.1145/1735971.1736036（ASPLOS 2010 / SIGPLAN Notices 45(3): 129-142）  
 **关键发现**：
-- 通过线程调度缓解共享资源争用
-- 调度是缓解争用的有效工具
+- 通过线程共调度（scheduling）缓解共享资源争用，无需硬件改动
+- 调度是缓解争用的有效工具，但也可能引入新的干扰，需按负载特征选择策略
 
 **本题应用**：问题2同核Task调度顺序优化
 
@@ -183,25 +184,25 @@
 **CODO: An Automated Compiler for Comprehensive Dataflow Optimization**.  
 **arXiv**: 2604.12618  
 **关键发现**：
-- 自动化编译器实现全面数据流优化
-- FPGA dataflow架构
+- 自动化编译器实现 FPGA dataflow 架构的全面数据流优化（面向不擅长 HLS 手写的场景）
+- 覆盖 stream/pipeline 式数据流结构的自动生成
 
 **本题应用**：问题1/2的dataflow graph优化思路
 
 ---
 
 #### [D2] GPU指令调度
-**Instruction Scheduling for the GPU on the GPU**.  
-**IEEE**: 10444869  
+**Instruction Scheduling for the GPU on the GPU**.（Shobaki, G., Muyan-Özçelik, P., & Hutton, L., 2024）  
+**DOI**: 10.1109/CGO57630.2024.10444869（CGO 2024；此前仅记录 IEEE 文档号 10444869）  
 **关键发现**：
-- GPU上的指令调度（自举）
+- GPU 上的指令调度（自举：用 GPU 完成指令调度）
 
 **本题应用**：多Pipe调度的指令级优化
 
 ---
 
 #### [D3] Revet：数据流线程
-**Revet: A Language and Compiler for Dataflow Threads**.  
+**Revet: A Language and Compiler for Dataflow Threads**.（Rucker, A., Sundram, S., Smith, C., et al., 2023）  
 **arXiv**: 2302.06124  
 **关键发现**：
 - 数据流线程的语言和编译器
@@ -214,8 +215,8 @@
 ### 5. 列表调度改进（新发现的算法改进）
 
 #### [E1] Q-Learning增强列表调度
-**Performance Evaluation of Q-Learning-Based List Scheduling Algorithms in Heterogeneous Systems**.  
-**IEEE**: 10941813 (2024)  
+**Performance Evaluation of Q-Learning-Based List Scheduling Algorithms in Heterogeneous Systems**.（Xue, Y., Djigal, H., & Cheraghy, B., 2024）  
+**DOI**: 10.1109/ICCC62609.2024.10941813（ICCC 2024；此前仅记录 IEEE 文档号 10941813）  
 **关键发现**：
 - 用强化学习扩展启发式列表调度算法
 - Q-Learning动态学习调度策略
@@ -224,25 +225,25 @@
 
 ---
 
-#### [E2] BPPTS算法
-**An enhanced list scheduling algorithm for heterogeneous computing**.  
-**DOI**: 10.1016/j.future.2025.107733  
+#### [E2] 预测代价矩阵列表调度
+**An Enhanced List Scheduling Algorithm for Heterogeneous Computing Using an Optimized Predictive Cost Matrix**.（Wang, M., Chen, J., Wang, H., et al., 2025）  
+**DOI**: 10.1016/j.future.2025.107733（FGCS 166: 107733）  
 **关键发现**：
-- Balanced Prediction Priority Task Scheduling (BPPTS)
-- 最小化任务流调度时间
+- 以"优化后的预测代价矩阵"改进列表调度，降低任务流调度时间
+- 说明：此前记录的 "Balanced Prediction Priority Task Scheduling (BPPTS)" 缩写在原文摘要中查无出处，已删除
 
-**本题应用**：问题1 Phase2的优先级函数可参考BPPTS
+**本题应用**：问题1 Phase2的优先级函数可参考其优化的预测代价矩阵
 
 ---
 
-#### [E3] AEFT算法
-**Heterogeneous system list scheduling algorithm based on improved AEFT**.  
-**DOI**: 10.1016/j.future.2024.107576  
+#### [E3] 改进乐观代价表列表调度
+**Heterogeneous System List Scheduling Algorithm Based on Improved Optimistic Cost Matrix**.（Wang, M., Wang, H., Qiao, S., et al., 2025）  
+**DOI**: 10.1016/j.future.2024.107576（FGCS 164: 107576）  
 **关键发现**：
-- 改进AEFT（Average Earliest Finish Time）
-- 在makespan、speedup、百分比上优于先前算法
+- 在 OCT（乐观代价表）基础上改进列表调度，报告在 makespan/speedup 指标上优于既有算法
+- 说明：原文题名为 "improved optimistic cost matrix"，此前记录的 "AEFT（Average Earliest Finish Time）" 在摘要中查无出处，已删除
 
-**本题应用**：问题1可对比AEFT和HEFT的差异
+**本题应用**：问题1可对比改进乐观代价表与HEFT的差异
 
 ---
 
@@ -254,8 +255,8 @@
 
 **优化方向**：
 1. **HMDS改进**（[B1]）：在EFT基础上增加"负载预测"——不仅考虑当前EFT，还预测该核后续任务的潜在延迟
-2. **BPPTS思想**（[E2]）：引入"平衡预测优先级"——同时考虑任务的rank_upward和核心的负载均衡度
-3. **动态优先级调整**（[E3] AEFT）：Phase2不是一次性分配完，而是每分配k个子图后重新计算各核的平均EFT，动态调整后续分配
+2. **预测代价矩阵**（[E2]）：用优化的预测代价矩阵替代纯 EFT 比较，同时纳入任务 rank 与核心负载
+3. **动态优先级调整**（[E3] 改进乐观代价表）：Phase2不是一次性分配完，而是每分配k个子图后重新计算各核的平均EFT，动态调整后续分配
 
 **伪代码修改**（Phase 2）：
 ```
@@ -367,59 +368,59 @@
 
 ---
 
-## 三、补充参考文献清单（25篇）
+## 三、补充参考文献清单（21篇）
 
 ### NPU多核调度（5篇）
 
-**[A1]** Chen, Z., et al. (2024). *From Principles to Practice: A Systematic Study of LLM Serving on Multi-core NPUs*. arXiv:2510.05632. ✓已验证
+**[A1]** Zhu, T., Feng, D., Feng, E., & Xia, Y. (2025). *From Principles to Practice: A Systematic Study of LLM Serving on Multi-core NPUs*. arXiv:2510.05632.
 
-**[A2]** Li, X., et al. (2024). *HyperParallel-MoE: Multi-Core Interleaved Scheduling for Fast MoE Training on Ascend NPUs*. arXiv:2605.23764. ✓已验证
+**[A2]** Jin, Z., Ai, C., Zhang, G., et al. (2026). *HyperParallel-MoE: Multi-Core Interleaved Scheduling for Fast MoE Training on Ascend NPUs*. arXiv:2605.23764.
 
-**[A3]** (2024). *Hardware-Assisted Virtualization of Neural Processing Units*. arXiv:2408.04104.
+**[A3]** Xue, Y., Liu, Y., Nai, L., & Huang, J. (2024). *Hardware-Assisted Virtualization of Neural Processing Units for Cloud Platforms*. arXiv:2408.04104.
 
-**[A4]** (2024). *A DNN Inference Scheduling Framework for Multi-core Accelerators*. DOI:10.1145/3670105.3670136.
+**[A4]** Xiang, Y., Wu, Z., Yao, H., Xiong, X., & Yang, F. (2024). *Aries: A DNN Inference Scheduling Framework for Multi-core Accelerators*. ICNIT 2024: 186-191, DOI:10.1145/3670105.3670136.
 
-**[A5]** (2024). *EmbedPart: Embedding-Driven Graph Partitioning for Scalable GNN Training*. arXiv:2604.01000.
+**[A5]** (2025). *EmbedPart: Embedding-Driven Graph Partitioning for Scalable Graph Neural Network Training*. arXiv:2604.01000.
 
 ### DAG调度改进（2篇）
 
-**[B1]** (2024). *HMDS: A Makespan Minimizing DAG Scheduler for Heterogeneous Distributed Systems*. DOI:10.1145/3477037.
+**[B1]** Senapati, D., Sarkar, A., & Karfa, C. (2021). *HMDS: A Makespan Minimizing DAG Scheduler for Heterogeneous Distributed Systems*. ACM TECS 20(5s): 1-26, DOI:10.1145/3477037.
 
-**[B2]** (2025). *QoS-aware Scheduling of Periodic Real-time Task Graphs on Heterogeneous Pre-occupied MECs*. arXiv:2506.12415.
+**[B2]** Shankar, A., & Kumari, A. (2025). *QoS-aware Scheduling of Periodic Real-time Task Graphs on Heterogeneous Pre-occupied MECs*. arXiv:2506.12415.
 
 ### 内存感知调度（8篇）
 
-**[C1]** (2024). *MACE: GPU-local scheduling with cache-aware execution*. arXiv:2510.03283.
+**[C1]** Li, Y., Fu, Y., Dong, Y., & Liu, C. (2025). *MACE: A Hybrid LLM Serving System with Colocated SLO-aware Continuous Retraining Alignment*. arXiv:2510.03283.
 
 **[C2]** (2024). *MoteNN: Memory Optimization via Fine-grained Scheduling for Deep Neural Networks on Tiny Devices*. DOI:10.1145/3649329.3655922. (DAC 2024)
 
-**[C3]** (2025). *MAPS: Memory-Aware Predictive Scheduling Framework for LLM Serving*. arXiv:2609.15359.
+**[C3]** (2026). *MAPS: Memory-Aware Predictive Scheduling Framework for Large Language Model Serving*. arXiv:2609.15359. (Zhang, T., et al.)
 
-**[C4]** (2024). *PiKV: KV Cache Management System for MoE Architecture*. arXiv:2508.06526.
+**[C4]** (2025). *PiKV: KV Cache Management System for Mixture of Experts*. arXiv:2508.06526. (Liu, D., et al.)
 
-**[C5]** (2024). *Shared Memory-contention-aware Concurrent DNN Execution*. arXiv:2308.05869.
+**[C5]** (2023). *Shared Memory-contention-aware Concurrent DNN Execution for Diversely Heterogeneous System-on-Chips*. arXiv:2308.05869. (Dagli, I., & Belviranli, M. E.)
 
-**[C6]** (2024). *Breaking Host–GPU Bandwidth Bottlenecks in LLM Serving*. arXiv:2512.16056.
+**[C6]** (2025). *MultiPath Memory Access: Breaking Host-GPU Bandwidth Bottlenecks in LLM Services*. arXiv:2512.16056. (Tang, L., et al.)
 
-**[C7]** (2024). *Efficient Memory Bandwidth Allocation to Improve Performance on Multi-core*. DOI:10.1145/3337821.3337863.
+**[C7]** (2019). *EMBA: Efficient Memory Bandwidth Allocation to Improve Performance on Intel Commodity Processor*. ICPP 2019: 1-12, DOI:10.1145/3337821.3337863. (Xiang, Y., et al.)
 
-**[C8]** (2024). *Addressing shared resource contention in multicore processors via thread scheduling*. DOI:10.1145/1735971.1736036.
+**[C8]** (2010). *Addressing Shared Resource Contention in Multicore Processors via Scheduling*. ASPLOS 2010 / SIGPLAN Notices 45(3): 129-142, DOI:10.1145/1735971.1736036. (Zhuravlev, S., Blagodurov, S., & Fedorova, A.)
 
 ### 编译器优化（3篇）
 
 **[D1]** (2024). *CODO: An Automated Compiler for Comprehensive Dataflow Optimization*. arXiv:2604.12618.
 
-**[D2]** (2024). *Instruction Scheduling for the GPU on the GPU*. IEEE:10444869.
+**[D2]** (2024). *Instruction Scheduling for the GPU on the GPU*. CGO 2024, DOI:10.1109/CGO57630.2024.10444869. (Shobaki, G., Muyan-Özçelik, P., & Hutton, L.)
 
-**[D3]** (2024). *Revet: A Language and Compiler for Dataflow Threads*. arXiv:2302.06124.
+**[D3]** (2023). *Revet: A Language and Compiler for Dataflow Threads*. arXiv:2302.06124. (Rucker, A., et al.)
 
 ### 列表调度改进（3篇）
 
-**[E1]** (2024). *Performance Evaluation of Q-Learning-Based List Scheduling Algorithms in Heterogeneous Systems*. IEEE:10941813.
+**[E1]** (2024). *Performance Evaluation of Q-Learning-Based List Scheduling Algorithms in Heterogeneous Systems*. ICCC 2024, DOI:10.1109/ICCC62609.2024.10941813. (Xue, Y., Djigal, H., & Cheraghy, B.)
 
-**[E2]** (2025). *An enhanced list scheduling algorithm for heterogeneous computing*. DOI:10.1016/j.future.2025.107733.
+**[E2]** (2025). *An Enhanced List Scheduling Algorithm for Heterogeneous Computing Using an Optimized Predictive Cost Matrix*. FGCS 166: 107733, DOI:10.1016/j.future.2025.107733. (Wang, M., et al.)
 
-**[E3]** (2024). *Heterogeneous system list scheduling algorithm based on improved AEFT*. DOI:10.1016/j.future.2024.107576.
+**[E3]** (2025). *Heterogeneous System List Scheduling Algorithm Based on Improved Optimistic Cost Matrix*. FGCS 164: 107576, DOI:10.1016/j.future.2024.107576. (Wang, M., et al.)
 
 ---
 
@@ -489,15 +490,15 @@
 
 ## 七、总结
 
-通过Tavily深度搜索，发现25篇2024-2026前沿文献，核心发现：
+经 Crossref/arXiv 回查确认，共 21 篇 2019-2026 年文献（其中 9 篇为 2025-2026 年新作），核心发现：
 
 1. **NPU多核调度**已有成熟工程实践（[A1][A2]已验证）
-2. **列表调度算法**持续改进（HMDS、BPPTS、AEFT、Q-Learning增强）
+2. **列表调度算法**持续改进（HMDS、优化的预测代价矩阵、Q-Learning增强）
 3. **内存感知调度**是热点方向（8篇文献，DAC/ACM发表）
 4. **Stream-aware和embedding-driven**是新趋势
 
 **建议**：采用方案C（折中策略），在当前设计基础上增加：
-- 优化1：动态负载均衡（基于HMDS/BPPTS思想）
+- 优化1：动态负载均衡（基于HMDS与预测代价矩阵思想）
 - 优化3：Stream-aware Cache管理（基于PiKV思想）
 
 **预期提升**：
@@ -505,4 +506,4 @@
 - 问题2额外搬运量：-10%
 - 问题3 Cache命中率：+10-15%
 
-**文献可靠性**：核心文献[A1][A2]已通过Semantic Scholar验证，其余需在论文写作前手工验证arXiv/DOI。
+**文献可靠性**：本目录 21 条外部文献已用 Crossref REST API 与 arXiv API 按唯一标识逐条回查（题名、作者、年份、卷期页），修正结果与已删除的无出处表述见 `A题_文献验证报告.md` 与 `A题_参考文献.md` 第十二之二节。

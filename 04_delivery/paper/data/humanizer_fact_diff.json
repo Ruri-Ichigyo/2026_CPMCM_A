@@ -39,18 +39,18 @@
   "manual_strength_review": "未增加因果、显著性、最优性或复现性结论",
   "postpass_annotation": "之后仅为校准分组及结论末段增加不可见 ptext 审计定位标记；未改文字。",
   "reviewed_section_sha256": {
-    "abstract.typ": "3f2d15bd9eb6cf344aed2468415ed758c617e2faff7661e9b39f230244b1d18d",
+    "abstract.typ": "c70fe4d2f1fa96bb57613b48f095350876c17dce2744e2ee6aa2e24f50bc875d",
     "conclusion.typ": "296c2eaa1f0777add8aef1f70eb566fbba6ec542ebaf88d7b47d57f728653ccb",
     "evaluation.typ": "251c34655b06a3f75082c0a596474e2f167624bf925a6664777d8049706b32f7",
     "appendix_code.typ": "eb44bfc146d1cf012413e0ce4dccd670a3b4f41914597f7093c1466adde02684",
     "ai_statement.typ": "18d7d4747399b4e79a83ac19bac35d0a66cfb5d2afc3f380d0900c57c76d5e68",
     "assumptions_symbols.typ": "d81a6b6fa4457d8fd15b7954068440bf1a746045d8b65d6208e346462058ade2",
-    "problem1.typ": "c87aa23fb2ba9564c1eea042d7a26f133dba6077ab0c40b0e3a23bd70bc7fb20",
+    "problem1.typ": "b1d3a6ed929f61412e21e6fecbc165f882bae931179c6532d51496dc20d17d8d",
     "appendix_results.typ": "c5c8a80285caa5cd51131233ecef32801873cfc8b76884d485481061a28f6c92",
     "problem_statement.typ": "4036676c518bae8d0288d1528517e9d60f7a7828fd24857371814e423f4a34ec",
-    "problem2.typ": "84458015308e3700c1e054d6cd802e7aefdff23c1704219e9f1d871b80f52b6e",
+    "problem2.typ": "a9ecf4c71d9b1bb171992459253a8dbcab895d3177765a66593f960f6d0e9812",
     "analysis.typ": "7ce2a2d6eec7f5b5be30efbcdde823e59807940d1ce189be1002212a535190db",
-    "problem3.typ": "7ee95fe155da69543acbca0b4b8ca67a229ab1462dd918abb639ea4989474381"
+    "problem3.typ": "31449f6d060ab035cfa08299620126b0ff9e96c14a9a43fa9f4d2e215ebc0ba1"
   },
   "later_typesetting_fix": {
     "scope": "均值符号渲染修复，非 humanizer 修改",

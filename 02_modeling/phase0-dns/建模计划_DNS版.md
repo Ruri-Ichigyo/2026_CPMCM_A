@@ -35,7 +35,7 @@
 3. ✅ **参考文献清单** (`A题_参考文献.md` + `A题_前沿文献与算法优化建议.md`)
    - 43篇文献（18篇基础理论 + 25篇前沿研究）
    - 14篇核心论文PDF原文
-   - TSO、DAN-Scheduler、DP-Spill等算法文献
+   - TSO、LATTICE 等算法文献
 
 4. ✅ **竞赛规范适配** (`A题_建模规范说明.md`)
    - 论文格式要求
@@ -450,7 +450,7 @@ def L2_cache_management(reuse_tensors, L2_size=1048576):
 3. 时间紧张，无法承受试错成本
 
 **回退方案**：
-改用已验证的DAN-Scheduler（论文验证makespan -16.3%）
+改用已验证的LATTICE（论文验证makespan -16.3%）
 - 实现时间：80小时（比DNS节省70小时）
 - 性能保障：论文已验证
 - 国二概率：70%+
@@ -646,5 +646,5 @@ def TFG_to_subgraph(pipeline, TFG):
 - 若Flow Velocity思想无效，150小时投入将浪费
 
 **保险建议**：
-- Phase 0验证期间，同时准备DAN-Scheduler代码框架
+- Phase 0验证期间，同时准备LATTICE代码框架
 - 若30小时后决定放弃DNS，可立即切换，损失最小化

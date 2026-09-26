@@ -67,6 +67,19 @@ Python 3.14.4；PyMetis 2025.2.2；Matplotlib 3.11.2；固定依赖见 requireme
 
 分区敏感性图：[partition_sensitivity.pdf](../../../../03_implementation/cabp/figures/partition_sensitivity.pdf)；种子稳定性图：[seed_stability.pdf](../../../../03_implementation/cabp/figures/seed_stability.pdf)。来源：[calibration_data.json](../../../../03_implementation/cabp/figures/calibration_data.json)。所有种子原始成绩位于 `03_implementation/cabp/code/outputs/`。
 
+### 组件消融（真实运行）
+
+`run_ablation_v2.py` 在 100 算例 × 2–5 核 × 问题一/二/三上逐个关闭四个组件：每次只改一个组件、其余保持完整 CABP（METIS 加权分区、层次化商图修复、保守热点合并、rank/EFT 列表调度，`parts_factor=2, seed=0`），每个变体独立构造方案并由未修改的官方评估器打分，不做候选选优。配对差值为 100 × (关闭组件 − 完整 CABP) / 完整 CABP，正值表示该组件降低了 Makespan。完整产物见 [ablation_20260927/ABLATION_REPORT.md](ablation_20260927/ABLATION_REPORT.md)、`ablation_effects.json`、`ablation_pairs.csv`。
+
+| 关闭的组件 | 问题一 均值（中位）% | 问题二 均值（中位）% | 问题三 均值（中位）% | 问题一 完整/平/对照 |
+|---|---:|---:|---:|---|
+| METIS 分区 | +137.10（+104.70） | +135.52（+101.53） | +138.67（+101.83） | 363/23/14 |
+| 层次化修复 | +53.31（0.00） | +3.46（0.00） | +1.19（0.00） | 143/249/8 |
+| 热点合并 | −0.58（0.00） | −0.73（0.00） | −0.77（0.00） | 7/351/42 |
+| rank/EFT 调度 | +1.64（+0.04） | +0.95（0.00） | +1.19（0.00） | 219/72/109 |
+
+结论：METIS 分区是唯一主导组件，且贡献随核数上升；层次化修复的收益集中在问题一的大算例（中位数 0，右尾来自单例回退使子图数激增）；rank/EFT 为小幅正贡献；保守热点合并在全量算例上平均略负（42 个算例关闭后更快、仅 7 个更慢），因此不能作为性能来源，与热点合并审计一致。消融是单一确定性配置，不等同 portfolio 成绩；问题二/三变体按场景 B 语义构造，问题一按场景 A 语义构造。中位数为 0 表示多数算例的最终可行方案未改变，不等于该组件无用。
+
 ## 约束与一致性校验
 
 最终结果 1500 条，全部来自成功通过官方完整执行的方案；附加检查容量峰值、时间线末时刻与 makespan 一致性及搬运量守恒。候选评分记录共 3100 条，其中被拒绝候选 0 条，详见 rejected_candidates.json；不可行候选不参加选优。

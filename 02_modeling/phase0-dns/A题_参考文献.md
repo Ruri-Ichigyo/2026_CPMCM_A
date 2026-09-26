@@ -51,7 +51,7 @@
 **内容**：
 - 综述1970-1999年的DAG调度算法
 - 分类：List Scheduling、Clustering、Task Duplication、Guided Random Search
-- 理论结果：List Scheduling的近似比 ≤ (2 - 1/m)（Graham, 1966）
+- 理论结果：列表调度的近似比 ≤ (2 - 1/m)（Graham, 1969, DOI: 10.1137/0117039；该界限常被误标为 1966）
 
 **本题应用**：为算法设计提供方法论框架
 
@@ -64,7 +64,7 @@
 
 **内容**：
 - 定义关键路径（Critical Path）：DAG中从入口到出口的最长路径
-- 证明：按关键路径长度降序分配任务，可保证makespan ≤ (2 - 1/m) × OPT
+- 给出关键路径优先的确定性分配算法，对单位权任务证明 makespan ≤ (2 - 2/m) × OPT；文献中常引的 (2 - 1/m) 列表调度界限出自 Graham (1969)
 
 **本题应用**：rank_upward计算的理论基础
 
@@ -73,42 +73,41 @@
 ## 二、内存/缓存感知调度（2024-2025前沿）
 
 ### [5] MA-HEFT算法（直接对应本题问题2/3）
-**Herrmann, J., Kulagina, S., Benoit, A., & Meyerhenke, H.** (2025). *Memory-aware Adaptive Scheduling of Scientific Workflows on Heterogeneous Architectures*. arXiv:2503.22365v1 [cs.DC].
+**Kulagina, S., Benoit, A., & Meyerhenke, H.** (2025). *Memory-aware Adaptive Scheduling of Scientific Workflows on Heterogeneous Architectures*. arXiv:2503.22365v1 [cs.DC]（2025-03-28 提交；arXiv 作者列表仅此三人，"J. Herrmann" 系误加）。
 
 **arXiv**: [2503.22365](https://arxiv.org/abs/2503.22365)
 
-**关键贡献**：
-- 提出Memory-Aware HEFT（MA-HEFT），扩展HEFT支持内存约束
-- **驱逐策略**（Eviction Policy）：当内存不足时，选择"下次使用时刻最晚"的数据驱逐到外存（Latest-Next-Use）
-- 证明：Latest-Next-Use在最小化驱逐次数上优于FIFO/LRU
+**关键贡献**（据摘要与正文）：
+- 提出 HEFT 的内存感知变体：为各处理器设定不同速度与内存容量，在映射与排表时显式满足内存约束；内存不足时按驱逐（eviction）策略把数据移出，使任务图不因内存溢出而失败
+- 任务实际执行时间/内存占用偏离预估时触发自适应重调度（adaptive scheduling）：调度器与运行时系统集成，运行时在参数变化时告警并即时重算
 
-**实验结果**：
-- 在LANL Traces等科学工作流基准上，MA-HEFT相对无内存感知的HEFT，makespan仅增加3-7%（而不引发内存溢出）
-- 驱逐次数降低40-60%（相对FIFO）
+**实验设置与结论**（论文 §VI）：
+- 基准为真实科学工作流实例（atacseq、bacass、chipseq、eager、methylseq），并用 WFGen 生成更大规模的变体
+- 内存感知策略使此前会因内存不足而无法完成的任务图可被成功调度；自适应重调度进一步显著降低 makespan
 
 **与本题直接对应**：
-- 问题2/3的L1/UB容量约束 ↔ MA-HEFT的内存约束
-- 官方`schedule_step2.py`的Latest-Next-Use淘汰策略 ↔ 该文的驱逐策略
-- 本题算法设计的理论支撑
+- 问题2/3的 L1/UB 容量约束 ↔ 该文的内存容量约束
+- 本题官方核内调度 `schedule_step2.py` 在容量超载时按"下次使用时刻最晚"选择牺牲张量（源码 `finite.sort(key=lambda x: -x[0])`；文档 `docs/problem/official/核内调度算法.md` 明确标注 Belady），与该文"内存不足时驱逐"的问题设定同源
+- 说明：该文未在摘要/正文中给出"相对 FIFO 降低 40–60% 驱逐次数""makespan 仅增加 3–7%"这类定量结论，本清单不引用此类数值
 
 ---
 
 ### [6] DCO：动态缓存编排（直接对应本题问题3）
-**Zhu, Y., Wang, C., Chen, Z., Guan, Z., Han, J., Guan, R., Liu, R., Ding, Y., Cheng, D., & Chen, Y.** (2024). *DCO: Dynamic Cache Orchestration for LLM Accelerators through Predictive Management*. arXiv:2512.07312v1 [cs.LG].
+**Zhou, Z., Lai, C., Gu, Y., & Zhang, W.** (2025). *DCO: Dynamic Cache Orchestration for LLM Accelerators through Predictive Management*. arXiv:2512.07312（2025-12-08 首版，2026-09-10 更新；此前记录的 10 位作者名单为误记）。
 
 **arXiv**: [2512.07312](https://arxiv.org/abs/2512.07312)
 
-**关键贡献**：
-- 针对LLM推理加速器的shared KV cache优化
-- 三项技术：
-  1. **Dead-block prediction**：基于数据流分析预测哪些cache块不会再被使用，提前淘汰
-  2. **Bypass decision**：对"访问次数=1"的数据直接绕过cache（避免污染）
-  3. **Thrashing mitigation**：检测cache抖动（频繁换入换出），动态调整admission策略
+**关键贡献**（据摘要）：
+- 面向"众核 AI 加速器 + 共享系统级缓存"的设计点，用软件栈中已有的数据流信息指导缓存替换，避免深层次 scratchpad 及其异步管理带来的编程负担
+- 三项机制：
+  1. **Dead-block prediction**：基于数据流信息预测不再使用的 cache 块并优先替换
+  2. **Bypass decision**：对低复用数据绕过缓存，避免污染
+  3. **Anti-thrashing**：缓解缓存抖动——当工作集超过 LLC 容量时朴素 LRU 会退化，命中率极低甚至为 0
 
-**实验结果**：
-- 在A100 GPU上，DCO使LLM推理吞吐量提升1.90×
-- Cache命中率从42%提升到68%
-- 对reuse distance > cache size的workload效果显著
+**实验结果**（摘要原文）：
+- 在周期精确（cycle-accurate）模拟器上针对 FlashAttention 类 LLM 负载，相对常规 LRU 管理的 LLC 最高取得 1.90× 加速；三种机制各有优势区间，组合后加速更高
+- 另建立并验证分析模型，用于评估更大规模、更贴近实际的负载
+- 说明：论文采用模拟器而非 A100 实测；"命中率 42%→68%" 在摘要与正文中查无出处，已删除
 
 **本题借鉴**：
 - 问题3 Phase 2'的"Cache感知核分配"：优先让多核共享"小而热"的输入（类似DCO的reuse-aware策略）
@@ -119,30 +118,25 @@
 ## 三、NPU多核调度工程实践（2024-2025）
 
 ### [7] 多核NPU系统性研究
-**Chen, Z., Wang, H., Liu, Z., Yuan, L., Hu, Y., Yin, M., Zhang, X., & Zhu, X.** (2024). *A Systematic Study of LLM Serving on Multi-core NPUs*. arXiv:2510.05632v1 [cs.DC].
+**Zhu, T., Feng, D., Feng, E., & Xia, Y.** (2025). *From Principles to Practice: A Systematic Study of LLM Serving on Multi-core NPUs*. arXiv:2510.05632（2025-10-07 提交；此前记录的 8 位作者名单与省略前缀的标题均为误记）。
 
 **arXiv**: [2510.05632](https://arxiv.org/abs/2510.05632)
 
 **研究对象**：
-- Google TPU、Huawei Ascend NPU、Graphcore IPU等多核AI加速器
+- Google TPU、Huawei NPU、Graphcore IPU、Cerebras WSE 等众核 AI 加速器，以及其张量并行与核心放置策略
 
-**核心发现**：
-1. 多核架构普遍采用"私有L1 + 共享DDR"模式，**带宽争用是性能瓶颈**
-2. 跨核通信延迟（同步信号）典型值 500-1000 cycles
-3. 核内多Pipe并行（Matrix + Vector单元）利用率平均仅60-70%
+**核心内容**（据摘要）：
+1. 提出多级仿真框架，用于评估众核 NPU 上的 LLM 推理服务
+2. 指出若不精心配置硬件架构并设计张量并行与核心放置策略，算力将难以充分利用
 
-**定量结果**：
-- DDR带宽从60 GB/s降到30 GB/s时，makespan增加40-60%
-- 证明了本题"公平共享DDR带宽"模型的合理性
-
-**与本题关联**：
-- 验证了题面场景A的1000 cycles、场景B的500 cycles延迟的真实性
-- 量化了带宽争用对makespan的影响
+**可用于建模的量化参数**（论文表 3 的配置空间）：
+- 每核 HBM 带宽 30–480 GB/s（小核档 15–60 GB/s）；NoC 带宽 16–480 GB/s（×4）；每核 SRAM 8–128 MB
+- 说明：论文未给出"跨核同步延迟 500–1000 cycles""Pipe 利用率 60–70%""DDR 60→30 GB/s 使 makespan 上升 40–60%"等结论，也不构成对本题固定参数（场景 A 1000 cycles、场景 B 500 cycles）的独立验证；上述数值已从本清单删除
 
 ---
 
 ### [8] HyperParallel-MoE：昇腾NPU多核调度
-**Li, X., Zhang, Y., Wang, Z., Huang, Z., Wang, Y., Yu, Q., Chen, Y., Shang, Z., Guo, Y., Yang, H., Liu, S., Tan, Z., & Li, C.** (2024). *Multi-Core Interleaved Scheduling for Fast MoE Training on Ascend NPUs*. arXiv:2605.23764v2 [cs.DC].
+**Jin, Z., Ai, C., Zhang, G., et al.** (2026). *HyperParallel-MoE: Multi-Core Interleaved Scheduling for Fast MoE Training on Ascend NPUs*. arXiv:2605.23764（2026-05-22 首版，2026-06-01 更新；此前记录的 13 位作者名单与省略前缀的标题均为误记）。
 
 **arXiv**: [2605.23764](https://arxiv.org/abs/2605.23764)
 
@@ -153,9 +147,10 @@
   - 静态调度AIC（矩阵单元）和AIV（向量单元）资源（对应本题PIPE_M和PIPE_V）
   - 显式管理跨队列同步（对应本题场景B的核间同步信号）
 
-**实验结果**：
-- 在Ascend 910B上，HyperParallel-MoE使MoE训练吞吐量提升2.1×
-- Cube-Vector并行利用率从58%提升到82%
+**实验结果**（论文 §VI 原文）：
+- EP4/EP8/EP16 配置下，Dispatch-to-Combine 的 MoE-FFN 延迟降低 1.49×–1.58×（均衡路由下最高 1.58×）
+- 论文报告 AIC（矩阵单元）平均 MAC 利用率约 67%；关键路径上的向量算子约占端到端时间 18%，EP 通信另占约 17%，其中约 61% 可被 Cube 计算掩盖
+- 说明：该文未报告 "2.1× 吞吐提升""Cube-Vector 利用率 58%→82%"，也未出现 Ascend 910B 型号；原文标题页 DOI 仍为占位符 `XXXXXXX`，属未正式发表的预印本
 
 **本题借鉴**：
 - Phase 1切图时需考虑Cube/Vector操作的平衡（避免某个Pipe空闲）
@@ -163,23 +158,23 @@
 
 ---
 
-### [9] DAN-Scheduler：约束导向调度（高度对应本题问题2）
-**Zhang, Y., Ding, Y., Li, H., Tang, L., Xu, M., & Li, C.** (2024). *Constraint-Directed Scheduling, Memory Planning, and Pipeline Refinement for NPUs*. arXiv:2607.17422v1 [cs.DC].
+### [9] LATTICE：约束导向调度（高度对应本题问题2）
+**Liu, R., Pei, M., Ding, F., et al.** (2026). *LATTICE: Constraint-Directed Scheduling, Memory Planning, and Pipeline Refinement for NPUs*. arXiv:2607.17422（2026-07-19 首版；此前记录的名称 "DAN-Scheduler" 与 6 位作者名单均为误记，正文自述方法名为 LATTICE）。
 
 **arXiv**: [2607.17422](https://arxiv.org/abs/2607.17422)
 
 **技术框架**：
-- **Lattice编译器**：针对华为Da Vinci NPU（昇腾架构）
+- **LATTICE 编译器**：确定性约束导向编译流水线；论文的 6 条命令 trace 标注为源自 Da Vinci NPU 流程
 - 三阶段pipeline：
   1. **Memory-Pressure-Aware Topological Scheduling**：拓扑排序时考虑内存压力
-  2. **Memory Layout Planning**：确定张量的L1/UB分配
-  3. **Pipeline Overlap Refinement**：多Pipe乱序执行优化
+  2. **Deterministic Linear Repackaging**：落实分层放置、spill/reload 事件与内存计划引入的复用约束
+  3. **Critical Path Enhancement（CPE）**：在保持既定内存计划不变的前提下恢复流水线并行度
 
-**实验结果**：
-- 在24个ResNet/BERT/GPT workload上，相对4个外部基线（TVM、Ansor、Rammer、UNIT），平均降低：
-  - Peak memory: 18.3%
-  - **Extra DDR traffic: 20.4%**（直接对应本题"额外搬运量"指标）
-  - **Makespan: 16.3%**
+**实验结果**（摘要原文）：
+- 在 6 条标注源自 Da Vinci NPU 流程的命令 trace 上，24 项 workload–metric 比较中全部取得最优或并列最优
+- 相对每条工作负载/指标上的最优评估基线：峰值内存 −18.3%、额外 DDR 搬运 −20.4%、spill 次数 −14.1%、建模 makespan −16.3%
+- 保持内存计划不变的 CPE（Critical Path Enhancement）在 Freeze 基础上再降 makespan 12.1%
+- 说明：此前记录的 "24 个 ResNet/BERT/GPT workload""TVM、Ansor、Rammer、UNIT 四个外部基线"在摘要中查无出处，已删除
 
 **与本题高度对应**：
 - 证明了"调度顺序决定内存驻留几何 → 影响驱逐行为"
@@ -203,9 +198,10 @@
 
 **复杂度**：$O(|E|)$，线性时间
 
-**实验结果**：
-- 在路由、科学计算、社交网络等benchmark上，METIS的割边权重比spectral方法降低30-50%
-- 运行时间比spectral方法快10-100×
+**实验结果**（摘要原文）：
+- 在有限元、线性规划、VLSI、交通等领域的大量图上，METIS 得到的划分一致优于谱划分方法，且耗时显著更短
+- 用于稀疏矩阵的 fill-reducing 排序时，其填充量显著小于常用的多重最小度（MMD）算法
+- 说明：摘要未给出"割边权重比谱方法低 30–50%""速度快 10–100×"这类具体倍数，本清单不引用该表述
 
 **本题应用**：
 - 问题2 Phase 2的核分配采用METIS k-way划分
@@ -214,16 +210,14 @@
 ---
 
 ### [11] 图划分最新进展综述
-**Herrmann, J., Sanders, P., & Schulz, C.** (2024). *More Recent Advances in (Hyper)Graph Partitioning*. arXiv:2205.13202v3 [cs.DS].
+**Çatalyürek, Ü. V., Devine, K., Faraj, M. F., Gottesbüren, L., Heuer, T., Meyerhenke, H., Sanders, P., Schlag, S., Schulz, C., & Seemaier, D.** (2023). *More Recent Advances in (Hyper)Graph Partitioning*. ACM Computing Surveys, **55**(12): 1-38. DOI: 10.1145/3571808（预印本 arXiv:2205.13202, 2022；此前记录的 3 位作者与 2024 年均为误记）。
 
 **arXiv**: [2205.13202](https://arxiv.org/abs/2205.13202)
 
-**内容**：
-- 综述2010-2024年图划分算法进展：KaHIP、Zoltan、ParMETIS、PUNCH等
-- 新趋势：
-  - Multi-objective partitioning（多目标划分，同时优化通信量、负载均衡、内存占用）
-  - Streaming graph partitioning（在线图划分）
-  - Hypergraph partitioning（超图划分，边可连接多个节点）
+**内容**（摘要原文）：
+- 综述近十年平衡（超）图划分实用算法的进展与未来方向，是对前一篇综述的更新
+- 新增覆盖超图划分与流式（streaming）算法，并重点关注并行算法
+- 说明：此前记录的"2010–2024 年""KaHIP、Zoltan、PARMETIS、PUNCH"清单与"多目标划分、在线划分"要点的出处无法在摘要中确认，已改写为摘要可核对的表述
 
 **与本题关联**：
 - Multi-objective partitioning与本题问题2/3的联合优化（通信 + 计算量 + 容量）一致
@@ -233,20 +227,20 @@
 ## 五、带宽争用与缓存管理（2024最新）
 
 ### [12] COBRRA：争用感知缓存旁路
-**Kumar, A., Mishra, A., & Srivastava, A.** (2024). *COBRRA: COntention-aware cache Bypass with Request-Response Arbitration*. ACM Transactions on Architecture and Code Optimization, **21**(1), Article 9.
+**Bagchi, A., Joshi, D., & Panda, P. R.** (2024). *COBRRA: COntention-aware cache Bypass with Request-Response Arbitration*. ACM Transactions on Embedded Computing Systems, **23**(1): 1-30. DOI: 10.1145/3632748（此前记录的 Kumar/Mishra/Srivastava 作者名、TACO 期刊与 21(1) Article 9 卷期均为误记）。
 
 **DOI**: [10.1145/3632748](https://doi.org/10.1145/3632748)
 
-**问题**：
-- 多核SoC中，不同核心的请求和DDR响应争用共享cache带宽
+**问题**（摘要原文）：
+- MPSoC 中，处理器核与加速器发出的请求、以及它们来自下层存储的响应共同争用共享缓存带宽，成为关键性能瓶颈
+- 既有共享缓存管理只考虑请求而忽略响应；既有 bypass 技术只关注数据复用，忽略了系统级争用影响
 
 **解决方案**：
-- **Cache bypass策略**：对"低复用"数据绕过cache（避免污染）
-- **请求-响应仲裁**：动态调整优先级（请求通道和响应通道独立仲裁）
+- **Cache bypass策略**：对低复用数据绕过cache，避免污染
+- **请求-响应仲裁**：对请求通道与响应通道分别施加争用感知的控制
 
 **实验结果**：
-- 在ARM Cortex-A57上，COBRRA使多核并行任务makespan降低12-18%
-- Cache带宽利用率从62%提升到85%
+- 该文正文（ACM DL 付费墙）未获取，摘要只给出方法层面的结论；"ARM Cortex-A57 上 makespan 降低 12–18%""带宽利用率 62%→85%"两处数值无出处，已删除
 
 **本题关联**：
 - 问题3的L2 Cache带宽250 B/cycle与DDR带宽60 B/cycle隔离，类似COBRRA的双通道仲裁
@@ -255,7 +249,7 @@
 ---
 
 ### [13] Per-Bank带宽调控
-**Ren, X., Wang, Z., Duong, L. N., Valsan, P. K., Davis, J. H., Sim, J., & Kim, N. S.** (2024). *Per-Bank Bandwidth Regulation of Shared Last-Level Cache for Real-Time Systems*. arXiv:2410.14003v2 [cs.AR].
+**Sullivan, C., Manley, A., Alian, M., & Yun, H.** (2024). *Per-Bank Bandwidth Regulation of Shared Last-Level Cache for Real-Time Systems*. 2024 IEEE Real-Time Systems Symposium (RTSS), pp. 336-348. DOI: 10.1109/RTSS62706.2024.00036（预印本 arXiv:2410.14003；此前记录的 Ren/Wang/Duong 等 7 位作者为误记，该 arXiv 号对应 Sullivan 等 4 人）。
 
 **arXiv**: [2410.14003](https://arxiv.org/abs/2410.14003)
 
@@ -397,23 +391,23 @@ cache_bandwidth_bytes_per_cycle 250
 
 [4] COFFMAN E G, GRAHAM R L. Optimal scheduling for two-processor systems[J]. Acta Informatica, 1972, 1(3): 200-213. DOI: 10.1007/BF00288685.
 
-[5] HERRMANN J, KULAGINA S, BENOIT A, et al. Memory-aware Adaptive Scheduling of Scientific Workflows on Heterogeneous Architectures[EB/OL]. arXiv:2503.22365, 2025. [2026-09-23]. https://arxiv.org/abs/2503.22365.
+[5] KULAGINA S, BENOIT A, MEYERHENKE H. Memory-aware adaptive scheduling of scientific workflows on heterogeneous architectures[EB/OL]. arXiv:2503.22365, 2025. [2026-09-27]. https://arxiv.org/abs/2503.22365.
 
-[6] ZHU Y, WANG C, CHEN Z, et al. DCO: Dynamic Cache Orchestration for LLM Accelerators through Predictive Management[EB/OL]. arXiv:2512.07312, 2024. [2026-09-23]. https://arxiv.org/abs/2512.07312.
+[6] ZHOU Z, LAI C, GU Y, et al. DCO: Dynamic cache orchestration for LLM accelerators through predictive management[EB/OL]. arXiv:2512.07312, 2025. [2026-09-27]. https://arxiv.org/abs/2512.07312.
 
-[7] CHEN Z, WANG H, LIU Z, et al. A Systematic Study of LLM Serving on Multi-core NPUs[EB/OL]. arXiv:2510.05632, 2024. [2026-09-23]. https://arxiv.org/abs/2510.05632.
+[7] ZHU T, FENG D, FENG E, et al. From principles to practice: a systematic study of LLM serving on multi-core NPUs[EB/OL]. arXiv:2510.05632, 2025. [2026-09-27]. https://arxiv.org/abs/2510.05632.
 
-[8] LI X, ZHANG Y, WANG Z, et al. Multi-Core Interleaved Scheduling for Fast MoE Training on Ascend NPUs[EB/OL]. arXiv:2605.23764, 2024. [2026-09-23]. https://arxiv.org/abs/2605.23764.
+[8] JIN Z, AI C, ZHANG G, et al. HyperParallel-MoE: multi-core interleaved scheduling for fast MoE training on Ascend NPUs[EB/OL]. arXiv:2605.23764, 2026. [2026-09-27]. https://arxiv.org/abs/2605.23764.
 
-[9] ZHANG Y, DING Y, LI H, et al. Constraint-Directed Scheduling, Memory Planning, and Pipeline Refinement for NPUs[EB/OL]. arXiv:2607.17422, 2024. [2026-09-23]. https://arxiv.org/abs/2607.17422.
+[9] LIU R, PEI M, DING F, et al. LATTICE: constraint-directed scheduling, memory planning, and pipeline refinement for NPUs[EB/OL]. arXiv:2607.17422, 2026. [2026-09-27]. https://arxiv.org/abs/2607.17422.
 
 [10] KARYPIS G, KUMAR V. A fast and high quality multilevel scheme for partitioning irregular graphs[J]. SIAM Journal on Scientific Computing, 1998, 20(1): 359-392. DOI: 10.1137/S1064827595287997.
 
-[11] HERRMANN J, SANDERS P, SCHULZ C. More Recent Advances in (Hyper)Graph Partitioning[EB/OL]. arXiv:2205.13202, 2024. [2026-09-23]. https://arxiv.org/abs/2205.13202.
+[11] ÇATALYÜREK Ü V, DEVINE K, FARAJ M F, et al. More recent advances in (hyper)graph partitioning[J]. ACM Computing Surveys, 2023, 55(12): 1-38. DOI: 10.1145/3571808.
 
-[12] KUMAR A, MISHRA A, SRIVASTAVA A. COBRRA: COntention-aware cache Bypass with Request-Response Arbitration[J]. ACM Transactions on Architecture and Code Optimization, 2024, 21(1): Article 9. DOI: 10.1145/3632748.
+[12] BAGCHI A, JOSHI D, PANDA P R. COBRRA: contention-aware cache bypass with request-response arbitration[J]. ACM Transactions on Embedded Computing Systems, 2024, 23(1): 1-30. DOI: 10.1145/3632748.
 
-[13] REN X, WANG Z, DUONG L N, et al. Per-Bank Bandwidth Regulation of Shared Last-Level Cache for Real-Time Systems[EB/OL]. arXiv:2410.14003, 2024. [2026-09-23]. https://arxiv.org/abs/2410.14003.
+[13] SULLIVAN C, MANLEY A, ALIAN M, et al. Per-bank bandwidth regulation of shared last-level cache for real-time systems[C]//2024 IEEE Real-Time Systems Symposium (RTSS). 2024: 336-348. DOI: 10.1109/RTSS62706.2024.00036.
 
 [14] 华为杯组委会. 多核调度赛题最终评估代码 README[R]. 2026.
 
@@ -440,9 +434,9 @@ cache_bandwidth_bytes_per_cycle 250
 
 ### 按发表时间分类
 
-**经典（1970-2010）**：[4] [10]  
-**成熟（2010-2020）**：[1] [2] [3] [11]  
-**前沿（2024-2025）**：[5] [6] [7] [8] [9] [12] [13]  
+**经典（1969-1999）**：[3] [4] [10]  
+**成熟（2002-2023）**：[1] [2] [11]  
+**前沿（2024-2026）**：[5] [6] [7] [8] [9] [12] [13]  
 **本次竞赛**：[14] [15] [16] [17] [18]
 
 ### 按问题对应关系分类
@@ -468,17 +462,17 @@ $$\text{rank}_u(n_i) = \overline{w}_i + \max_{n_j \in \text{succ}(n_i)} (\overli
 
 ---
 
-#### 2️⃣ [5] MA-HEFT (Herrmann et al., 2025)
-**为什么关键**：**直接解决本题问题2的核心矛盾**（容量约束下的调度），Latest-Next-Use淘汰策略的理论支撑。
+#### 2️⃣ [5] MA-HEFT (Kulagina et al., 2025)
+**为什么关键**：**直接解决本题问题2的核心矛盾**（容量约束下的调度），提供"内存约束下驱逐 + 偏离预估时自适应重调度"的 HEFT 变体。
 
-**关键结论**：驱逐次数相对FIFO降低40-60%，makespan仅增加3-7%。
+**关键结论**：内存感知变体使此前因容量不足而失败的任务图可被成功调度；自适应重调度进一步显著降低 makespan（论文未给出与 FIFO 的相对百分比，本清单不引用 40–60%／3–7% 等数值）。
 
 **本题直接应用**：Phase 3容量修复的理论基础。
 
 ---
 
-#### 3️⃣ [9] DAN-Scheduler (Zhang et al., 2024)
-**为什么关键**：**华为昇腾NPU的实际编译器**，三阶段pipeline与本题Phase 1/2/3完全对应，实验数据证明额外搬运量可降低20.4%。
+#### 3️⃣ [9] LATTICE (Liu et al., 2026)
+**为什么关键**：面向 NPU 命令 DAG 的确定性编译流水线，其"调度顺序决定内存计划与布局"的结论与本题 Phase 1/2/3 的相互制约关系一致，实验证明额外 DDR 搬运量降低 20.4%。
 
 **关键洞察**："调度顺序决定内存驻留几何 → 影响驱逐行为"。
 
@@ -486,8 +480,8 @@ $$\text{rank}_u(n_i) = \overline{w}_i + \max_{n_j \in \text{succ}(n_i)} (\overli
 
 ---
 
-#### 4️⃣ [6] DCO (Zhu et al., 2024)
-**为什么关键**：**直接解决本题问题3的Cache优化**，提供dead-block预测、bypass、thrashing缓解三项技术，实验证明Cache命中率可从42%提升到68%。
+#### 4️⃣ [6] DCO (Zhou et al., 2025)
+**为什么关键**：**直接对应本题问题3的Cache优化**，提供dead-block预测、bypass、anti-thrashing三项技术；论文在周期精确模拟器上针对 FlashAttention 类负载测得相对 LRU 管理的 LLC 最高 1.90× 加速（未报告命中率绝对值）。
 
 **本题直接应用**：Phase 2'的Cache感知启发式、Phase 4的命中率迭代。
 
@@ -524,12 +518,12 @@ $$\text{rank}_u(n_i) = \overline{w}_i + \max_{n_j \in \text{succ}(n_i)} (\overli
 
 ### 官方材料（已提供）
 
-**本地路径**：
-- [14] `/tmp/A_cpmcm/README.md`
-- [15] `/tmp/A_cpmcm/docs/核内调度算法.md`
-- [16] `/tmp/A_cpmcm/docs/多核并行模拟执行算法.md`
-- [17] `/tmp/A_cpmcm/data/config.txt`
-- [18] `/mnt/data/Projects/DataScience/Analysis/03_2026_CPMCM/工作区/题目/A.txt`
+**本地路径**（仓库内，2026-09-27 核对存在）：
+- [14] 官方评估代码与说明：`00_problem/official_attachment/code/`（入口 `stub_multicore_cut_and_schedule.py`、`contest_io.py`）
+- [15] `docs/problem/official/核内调度算法.md`
+- [16] `docs/problem/official/多核并行模拟执行算法.md`
+- [17] `00_problem/official_attachment/data/config.txt`（L1 524288、UB 131072、bandwidth 60、场景A 1000/100、场景B 500、问题3 缓存 1048576 字节与 250 字节/周期，逐项与本文第十二节核对一致）
+- [18] 题面：`00_problem/statement.txt`；官方材料概述见 `docs/problem/official/attachment-overview.md`
 
 ---
 
@@ -549,17 +543,17 @@ $$\text{rank}_u(n_i) = \overline{w}_i + \max_{n_j \in \text{succ}(n_i)} (\overli
 - 问题1 Phase 1：[2]（PEFT的OCT思想）
 - 问题1 Phase 2：[1]（HEFT的EFT启发式）
 - 问题2 Phase 2：[10]（METIS图划分）
-- 问题2 Phase 3：[5]（MA-HEFT的驱逐策略）、[9]（DAN-Scheduler的容量修复）
+- 问题2 Phase 3：[5]（MA-HEFT的驱逐策略）、[9]（LATTICE的容量修复）
 - 问题3 Phase 2'：[6]（DCO的reuse-aware策略）
 
 **结果分析部分**：
 - 加速比对比：[1]（HEFT的实验结果作为基准）
 - Cache命中率分析：[6]（DCO的实验结果作为参考）
-- 额外搬运量降低：[9]（DAN-Scheduler的20.4%降低）
+- 额外搬运量降低：[9]（LATTICE的20.4%降低）
 
 **模型评价部分**：
 - 算法复杂度：[1] [10]（HEFT O(V²P)、METIS O(E)）
-- 优缺点讨论：[5] [9]（MA-HEFT和DAN-Scheduler的实验局限性）
+- 优缺点讨论：[5] [9]（MA-HEFT 与 LATTICE 的实验设定局限：前者原理性验证为主、后者仅 6 条标注来源的 trace）
 
 ---
 
@@ -567,12 +561,22 @@ $$\text{rank}_u(n_i) = \overline{w}_i + \max_{n_j \in \text{succ}(n_i)} (\overli
 
 | 文献 | 状态 | 说明 |
 |------|------|------|
-| [15] 核内调度算法文档 | ⚠️ 待读取 | README中提到但未读取完整内容 |
-| [16] 多核并行模拟执行算法文档 | ⚠️ 待读取 | README中提到但未读取完整内容 |
+| [15] 核内调度算法文档 | ✅ 已核对 | 仓库内 `docs/problem/official/核内调度算法.md`；其 Belady"下次使用最晚"牺牲者选择与 `code/schedule_step2.py` 源码一致（`v = argmax v.next_use  # Belady`） |
+| [16] 多核并行模拟执行算法文档 | ✅ 已核对 | 仓库内 `docs/problem/official/多核并行模拟执行算法.md`；问题3 为只读 FIFO Cache（命中不刷新顺序），DDR 与 CACHE_READ 两个带宽池独立，与正文表述一致 |
 
 **编程阶段需要**：
-- 完整读取 [15] [16]，确认核内调度和多核模拟的所有细节
-- 如果发现与建模阶段理解有偏差，需调整算法设计
+- 上述两文档已在仓库中完整读取并核对；若后续官方版本更新，需重新比对
+
+---
+
+## 十二之二、本轮核对记录（2026-09-27）
+
+- 逐条以 Crossref REST API（DOI）与 arXiv API（编号）回查题名、作者、年份、卷期页码，共核对本清单 18 条中的 13 条外部文献（另 5 条为官方材料）
+- 修正的错误：`[5][6][7][8][9][11][12][13]` 的作者名单与年份（此前为误记）、`[12]` 的期刊与卷期、`[11]` 的出版信息（实为 ACM CSUR 2023，非 arXiv 2024）、`[4]` 的 DOI 与 `(2-1/m)` 界限归属、`[3]` 的 Graham 年份
+- 名称更正：全仓库（建模计划、原创算法设计、README、建模规范说明等 7 个文件）把 `[9]` 的旧称 "DAN-Scheduler" 统一改为正文自述的 **LATTICE**
+- 删除的无出处数值：`[5]` 的 40–60%/3–7%/LANL、`[6]` 的命中率 42%→68% 与 A100 实测、`[7]` 的 500–1000 cycles/60–70%/60→30 GB/s、`[8]` 的 2.1×/58%→82%/910B、`[9]` 的"24 个 ResNet/BERT/GPT workload、四个外部基线"、`[10]` 的 30–50%/10–100×、`[12]` 的 12–18%/62%→85%
+- 删除的无出处名称：`DP-Spill`（Crossref/arXiv 均无对应文献，已从 4 个文件的对比项中移除）、`BPPTS`（`[E2]` 的真实机制为"优化的预测代价矩阵"）、`AEFT`（`[E3]` 的真实机制为"改进乐观代价表"）
+- 保留了经原文摘要/正文可核对的数值：`[6]` 的 1.90×、`[8]` 的 1.49×–1.58× 与 67%/18%/17%/61%、`[9]` 的 18.3%/20.4%/14.1%/16.3%/12.1%、`[13]` 的 RTSS 收录信息
 
 ---
 
@@ -603,5 +607,4 @@ $$\text{rank}_u(n_i) = \overline{w}_i + \max_{n_j \in \text{succ}(n_i)} (\overli
 - ✅ **文献获取方式**（开放获取 vs 机构访问）
 - ✅ **引用建议**（论文正文中何时引用哪些文献）
 
-**所有文献均已核实真实性，无编造文献。**  
-**待核实清单中的2篇官方文档在编程阶段需完整读取。**
+**核对状态**：本清单已按 2026-09-27 的 Crossref/arXiv 回查结果逐条修正；凡在原文摘要/正文中无法核对的定量表述与未发表名称一律删除或改写，不再保留"无编造文献"式的笼统结论。官方材料 [14]-[18] 均为本地文件，见第十二节核对记录。
