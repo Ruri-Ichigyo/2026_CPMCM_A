@@ -17,7 +17,7 @@ if Path(FONT).exists():font_manager.fontManager.addfont(FONT)
 plt.rcParams.update({'font.family':'Songti SC','axes.unicode_minus':False,'font.size':11,
  'pdf.fonttype':42,'ps.fonttype':42,'svg.fonttype':'path','axes.spines.top':False,'axes.spines.right':False})
 D=P/'data';F=P/'figures'
-for d in ['source','svg']:(F/d).mkdir(exist_ok=True)
+for d in ['source','pdf','svg','png']:(F/d).mkdir(exist_ok=True)
 colors={'cabp_N':'#2275AA','cabp_2N':'#D58B29','topological64':'#777777','portfolio':'#23735D'}
 agg=json.loads((D/'recomputed_aggregate.json').read_text())
 rows=list(csv.DictReader((D/'per_case_verified.csv').open(encoding='utf-8-sig')))
@@ -25,15 +25,15 @@ cs=list(csv.DictReader((D/'candidate_tables.csv').open(encoding='utf-8-sig')))
 ledger=[]
 def stat(p,n,group='all'):return next(x for x in agg if x['group']==group and x['problem']==p and x['cores']==n)
 def save(fig,name,sources,formula,kind='data'):
+ fig.savefig(F/'pdf'/f'{name}.pdf',bbox_inches='tight',pad_inches=.04)
  fig.savefig(F/'svg'/f'{name}.svg',bbox_inches='tight',pad_inches=.04)
+ fig.savefig(F/'png'/f'{name}.png',dpi=180,bbox_inches='tight',pad_inches=.04)
  plt.close(fig)
  ledger.append(dict(figure=name,kind=kind,sources=sources,formula=formula,commit='9d457c6e7cf0ec68e82918bfe41f96c1cd673309',source_hashes={s:hashlib.sha256((P/s).read_bytes()).hexdigest() for s in sources if (P/s).is_file()}))
 def clean(ax):ax.grid(axis='y',alpha=.2);ax.set_axisbelow(True)
 
 # Geometry-first editable diagrams. Coordinates are the same for draw.io and renderer.
 def diagram(name,width,height,boxes,edges,sources):
- if name in {"fig03_granularity", "fig04_algorithm"}:
-  return  # Superseded by reviewed fig_ga.svg and fig_flowchart.svg; preserve those files.
  mx=ET.Element('mxfile',host='app.diagrams.net',agent='OpenAI Codex',version='24.7.17')
  d=ET.SubElement(mx,'diagram',id=name,name=name)
  model=ET.SubElement(d,'mxGraphModel',grid='0',page='1',pageWidth=str(width),pageHeight=str(height))
