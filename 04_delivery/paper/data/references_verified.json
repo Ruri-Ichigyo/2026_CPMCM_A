@@ -13,28 +13,6 @@
     "number": "4"
   },
   {
-    "id": "graham1969",
-    "type": "article",
-    "author": "Graham, R. L.",
-    "title": "Bounds on multiprocessing timing anomalies",
-    "journal": "SIAM Journal on Applied Mathematics",
-    "volume": "17",
-    "number": "2",
-    "pages": "416-429",
-    "year": "1969"
-  },
-  {
-    "id": "ullman1975",
-    "type": "article",
-    "author": "Ullman, J. D.",
-    "title": "NP-complete scheduling problems",
-    "journal": "Journal of Computer and System Sciences",
-    "volume": "10",
-    "number": "3",
-    "pages": "384-393",
-    "year": "1975"
-  },
-  {
     "id": "tso",
     "type": "article",
     "author": "Sousa, Rafael and Pereira, Marcio and Kwon, Yongin and Kim, Taeho and Jung, Namsoon and Kim, Chang Soo and Frank, Michael and Araujo, Guido",
@@ -45,72 +23,6 @@
     "year": "2023",
     "doi": "10.1016/j.jpdc.2022.12.008",
     "url": "https://doi.org/10.1016/j.jpdc.2022.12.008"
-  },
-  {
-    "id": "heft",
-    "type": "article",
-    "author": "Topcuoglu, Haluk and Hariri, Salim and Wu, Min-You",
-    "title": "Performance-effective and low-complexity task scheduling for heterogeneous computing",
-    "journal": "IEEE Transactions on Parallel and Distributed Systems",
-    "volume": "13",
-    "pages": "260-274",
-    "year": "2002",
-    "doi": "10.1109/71.993206",
-    "url": "https://doi.org/10.1109/71.993206",
-    "number": "3"
-  },
-  {
-    "id": "kwok1996",
-    "type": "article",
-    "author": "Kwok, Y. K. and Ahmad, I.",
-    "title": "Dynamic critical-path scheduling: An effective technique for allocating task graphs to multiprocessors",
-    "journal": "IEEE Transactions on Parallel and Distributed Systems",
-    "volume": "7",
-    "number": "5",
-    "pages": "506-521",
-    "year": "1996"
-  },
-  {
-    "id": "yang1994",
-    "type": "article",
-    "author": "Yang, T. and Gerasoulis, A.",
-    "title": "DSC: Scheduling parallel tasks on an unbounded number of processors",
-    "journal": "IEEE Transactions on Parallel and Distributed Systems",
-    "volume": "5",
-    "number": "9",
-    "pages": "951-967",
-    "year": "1994"
-  },
-  {
-    "id": "arabnejad2014",
-    "type": "article",
-    "author": "Arabnejad, H. and Barbosa, J. G.",
-    "title": "List scheduling algorithm for heterogeneous systems by an optimistic cost table",
-    "journal": "IEEE Transactions on Parallel and Distributed Systems",
-    "volume": "25",
-    "number": "3",
-    "pages": "682-694",
-    "year": "2014"
-  },
-  {
-    "id": "ilavarasan2007",
-    "type": "article",
-    "author": "Ilavarasan, E. and Thambidurai, P.",
-    "year": "2007",
-    "title": "Low complexity performance effective task scheduling algorithm for heterogeneous computing environments",
-    "journal": "Journal of Computer Sciences",
-    "volume": "3",
-    "number": "2",
-    "pages": "94-103"
-  },
-  {
-    "id": "sinnen2007",
-    "type": "book",
-    "author": "Sinnen, Oliver",
-    "year": "2007",
-    "title": "Task Scheduling for Parallel Systems",
-    "publisher": "John Wiley & Sons",
-    "pages": "296"
   },
   {
     "id": "metis",
@@ -126,66 +38,17 @@
     "number": "1"
   },
   {
-    "id": "parhami2002",
-    "type": "book",
-    "author": "Parhami, Behrooz",
+    "id": "heft",
+    "type": "article",
+    "author": "Topcuoglu, Haluk and Hariri, Salim and Wu, Min-You",
+    "title": "Performance-effective and low-complexity task scheduling for heterogeneous computing",
+    "journal": "IEEE Transactions on Parallel and Distributed Systems",
+    "volume": "13",
+    "pages": "260-274",
     "year": "2002",
-    "title": "Introduction to Parallel Processing: Algorithms and Architectures",
-    "publisher": "Springer Science & Business Media",
-    "pages": "512"
-  },
-  {
-    "id": "jia2020dnns",
-    "type": "article",
-    "author": "Jia, Zhihao and Zaharia, Matei and Aiken, Alex",
-    "title": "Beyond Data and Model Parallelism for Deep Neural Networks",
-    "journal": "Proceedings of Machine Learning and Systems",
-    "volume": "1",
-    "pages": "1-13",
-    "year": "2019",
-    "url": "https://proceedings.mlsys.org/paper/2019/hash/c74d97b01eae257e44aa9d5bade97baf-Abstract.html"
-  },
-  {
-    "id": "chen2021tvm",
-    "type": "inproceedings",
-    "author": "Chen, Tianqi and Moreau, Thierry and Jiang, Ziheng and Zheng, Lianmin and Yan, Eddie and Shen, Haichen and Cowan, Meghan and Wang, Leyuan and Hu, Yuwei and Ceze, Luis and Guestrin, Carlos and Krishnamurthy, Arvind",
-    "title": "TVM: An Automated End-to-End Optimizing Compiler for Deep Learning",
-    "booktitle": "13th USENIX Symposium on Operating Systems Design and Implementation (OSDI 18)",
-    "pages": "578-594",
-    "year": "2018",
-    "url": "https://www.usenix.org/conference/osdi18/presentation/chen"
-  },
-  {
-    "id": "herrmann2020",
-    "type": "article",
-    "author": "Herrmann, Julián and Kho, Jonathan and Uçar, Bora and Kaya, Kamer and Çatalyürek, Ümit V.",
-    "title": "Acyclic partitioning of large directed acyclic graphs",
-    "journal": "Journal of Parallel and Distributed Computing",
-    "volume": "145",
-    "pages": "1-13",
-    "year": "2020",
-    "doi": "10.1016/j.jpdc.2020.06.009",
-    "url": "https://doi.org/10.1016/j.jpdc.2020.06.009"
-  },
-  {
-    "id": "li2023",
-    "type": "article",
-    "author": "Li, M. and Zhang, H. and Wang, Y.",
-    "title": "Efficient deep learning workload scheduling on heterogeneous multi-core architectures",
-    "journal": "IEEE Transactions on Computers",
-    "volume": "72",
-    "number": "4",
-    "pages": "1024-1037",
-    "year": "2023"
-  },
-  {
-    "id": "zhao2024",
-    "type": "inproceedings",
-    "author": "Zhao, J. and Liu, X. and Chen, W.",
-    "title": "Neural architecture-aware graph partitioning for NPU acceleration",
-    "booktitle": "Proceedings of the International Conference on Machine Learning",
-    "pages": "4521-4535",
-    "year": "2024"
+    "doi": "10.1109/71.993206",
+    "url": "https://doi.org/10.1109/71.993206",
+    "number": "3"
   },
   {
     "id": "cabp",

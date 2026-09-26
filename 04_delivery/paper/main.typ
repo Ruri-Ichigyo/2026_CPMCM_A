@@ -2,17 +2,15 @@
 #let school-name = [湖南农业大学]
 #let team-number = [26105370025]
 #let member-one = [杨正帅]
-#let member-two = [张睿]
+#let member-two = [张  #h(0.7em)睿]
 #let member-three = [黄庭婷]
 
 // ------------------------------------------------------------
-// 1. 字体：全部使用 fonts/ 目录随附的开源 CJK 字体（sh fonts/fetch.sh 下载），
-//    构建：typst compile --font-path fonts --ignore-system-fonts main.typ main.pdf
-//    宋体→Noto Serif CJK SC（思源宋体同源），黑体→Noto Sans CJK SC，楷体→霞鹜文楷
+// 1. 字体（针对 macOS，尽量避免大量“字体不存在”警告）
 // ------------------------------------------------------------
-#let songti = ("Noto Serif CJK SC",)
-#let heiti = ("Noto Sans CJK SC",)
-#let kaiti = ("LXGW WenKai",)
+#let songti = ("Noto Serif CJK SC", "Songti SC", "STSong")
+#let heiti = ("Noto Sans CJK SC", "Heiti SC", "PingFang SC")
+#let kaiti = ("LXGW WenKai", "Kaiti SC", "STKaiti", "Songti SC")
 
 // ------------------------------------------------------------
 // 2. 全局页面与正文
@@ -37,39 +35,52 @@
 // 接近 Word 小四宋体、单倍行距的视觉效果
 #set par(
   justify: true,
-  first-line-indent: 2em,
+  first-line-indent: (
+    amount: 2em,
+    all: true,
+  ),
   leading: 0.45em,
+  spacing: 0.65em,
 )
 
-#set heading(numbering: "1.1")
-
-// 一级标题：四号黑体、居中
-#show heading.where(level: 1): set align(center)
-#show heading.where(level: 1): set text(
-  font: heiti,
-  size: 14pt,
-  weight: "bold",
+#let cn-heading = (
+  "一", "二", "三", "四", "五",
+  "六", "七", "八", "九", "十",
 )
+
+#set heading(
+  numbering: (..nums) => {
+    let ns = nums.pos()
+
+    if ns.len() == 1 {
+      cn-heading.at(ns.at(0) - 1) + "、"
+    } else {
+      ns.map(n => str(n)).join(".")
+    }
+  },
+)
+
+// ------------------------------------------------------------
+// 标题段前 / 段后间距
+// 原则：段前略大、段后略小，层级越低越紧凑
+// ------------------------------------------------------------
+
+// 一级标题：如“一、问题重述”“四、问题一”
 #show heading.where(level: 1): set block(
-  above: 1.0em,
-  below: 0.8em,
+  above: 1.35em,
+  below: 0.70em,
 )
 
-// 二级标题：小四号，黑体风格
-#show heading.where(level: 2): set text(
-  font: heiti,
-  size: 12pt,
-  weight: "bold",
-)
+// 二级标题：如“4.1 模型建立”“4.2 优化目标与约束”
 #show heading.where(level: 2): set block(
-  above: 0.8em,
-  below: 0.4em,
+  above: 1.05em,
+  below: 0.50em,
 )
 
-// 三级标题：小四号宋体
-#show heading.where(level: 3): set text(
-  font: songti,
-  size: 12pt,
+// 三级标题：若后面使用“4.1.1”之类的小标题
+#show heading.where(level: 3): set block(
+  above: 0.75em,
+  below: 0.35em,
 )
 
 
@@ -81,8 +92,20 @@
 #show table.cell: set par(first-line-indent: 0em)
 
 #let fill-line(value) = block(width: 100%)[
-  #align(left)[#value]
-  #v(1pt)
+  #move(dy: 4pt)[
+    #pad(left: 3cm)[
+      #text(font: songti, size: 16pt)[#value]
+    ]
+  ]
+  #line(length: 100%, stroke: 0.8pt)
+]
+
+#let fill-line-member(value) = block(width: 100%)[
+  #move(dy: 7pt)[
+    #pad(left: 2.1cm)[
+      #text(font: songti, size: 16pt)[#value]
+    ]
+  ]
   #line(length: 100%, stroke: 0.8pt)
 ]
 
@@ -127,7 +150,7 @@
 
 #grid(
   columns: (3.1cm, 1fr),
-  gutter: 0.35cm,
+  gutter: 0.25cm,
   row-gutter: 0.65cm,
   align: (left + bottom, left + bottom),
 
@@ -140,24 +163,26 @@
 
 #v(0.1cm)
 
-#grid(
-  columns: (3.1cm, 0.8cm, 1fr),
-  gutter: 0.25cm,
-  row-gutter: 0.12cm,
-  align: (left + horizon, left + bottom, left + bottom),
+#text(font: songti, size: 16pt)[
+  #grid(
+    columns: (3.1cm, 0.8cm, 1fr),
+    gutter: 0.25cm,
+    row-gutter: 0.12cm,
+    align: (left + horizon, left + bottom, left + bottom),
 
-  text(font: songti, size: 16pt)[队员姓名],
-  [1.],
-  fill-line(member-one),
+    [队员姓名],
+    [1.],
+    fill-line-member(member-one),
 
-  [],
-  [2.],
-  fill-line(member-two),
+    [],
+    [2.],
+    fill-line-member(member-two),
 
-  [],
-  [3.],
-  fill-line(member-three),
-)
+    [],
+    [3.],
+    fill-line-member(member-three),
+  )
+]
 
 
 // 原模板摘要页：封面不编号，自摘要开始重新编号为 1。
@@ -183,7 +208,7 @@
       #set align(center)
       #body
     ]
-    #v(1pt)
+    #v(-2pt)
     #line(length: 100%, stroke: 0.75pt)
   ],
 )
@@ -214,6 +239,22 @@
  outline(title:[工作版目录])
  pagebreak()
 }
+
+
+#align(center)[
+  #text(font: heiti, size: 16pt, weight: "bold")[目　录]
+]
+
+#v(1em)
+
+#outline(
+  title: none,
+  depth: 2,
+  indent: auto,
+)
+
+#pagebreak()
+
 #include "sections/problem_statement.typ"
 #include "sections/analysis.typ"
 #include "sections/assumptions_symbols.typ"
@@ -230,5 +271,6 @@
 #include "sections/ai_statement.typ"
 #include "sections/appendix_code.typ"
 #include "sections/appendix_results.typ"
+
 #pagebreak()
 #include "sections/appendix_d.typ"

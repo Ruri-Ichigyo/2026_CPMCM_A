@@ -1,0 +1,13 @@
+{
+  "case_id": 82,
+  "cores": 3,
+  "p2_plan": "case_082_3core_problem2.json",
+  "with_l2_makespan": 543612,
+  "cache_hit_rate": 0.2567147925987096,
+  "copy_in_hits": 41,
+  "copy_in_misses": 262,
+  "hit_bytes": 282892,
+  "miss_bytes": 819078,
+  "added_copy_bytes": 788236,
+  "scheduled_copy_bytes": 1380242
+}

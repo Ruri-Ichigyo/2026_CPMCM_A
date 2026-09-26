@@ -55,7 +55,7 @@ put('helpers.typ',r'''
 #let ptext(body) = body
 #let fig(file, caption, width: 100%) = figure(image("figures/svg/" + file + ".svg", width: width), caption: caption, gap: 0.65em)
 #let result-table(body, caption) = figure(body, kind: table, caption: caption)
-#let refs = (kwok: 1, graham1969: 2, ullman1975: 3, tso: 4, heft: 5, kwok1996: 6, yang1994: 7, arabnejad2014: 8, ilavarasan2007: 9, sinnen2007: 10, metis: 11, parhami2002: 12, jia2020dnns: 13, chen2021tvm: 14, herrmann2020: 15, li2023: 16, zhao2024: 17, cabp: 18, memory: 19, belady: 20)
+#let refs = (kwok: 1, tso: 2, metis: 3, heft: 4, cabp: 5, memory: 6, belady: 7)
 #let refcite(key) = box("[" + str(refs.at(key)) + "]")
 #let ai-note = [本节统计整理与绘图使用人工智能工具辅助：OpenAI Codex；型号/版本与发布日期均为“待参赛队确认”；开发机构为 OpenAI。数据来源为固定分支记录，工具未用于生成实验观测值。]
 ''')
@@ -323,7 +323,7 @@ sec('ai_statement',r'''
 
 人工智能输出未作为新的实验观测值。实验数值来自指定分支保存的记录；正文未将缺失原始执行计划的记录写成已完成全部独立重放。参考文献按实际来源核验，机制示意与真实数据图分开制作。
 
-本文件仍是供参赛者理解、检查与改写的技术草稿。参赛者需依据官方人工智能工具及输出使用规定，以自己的理解和语言完成最终表达，核对所有代码与计算结果，并补全工具信息和实际使用记录。本文不自行声明这一人工审查已经完成。重点位置和待确认字段列于项目文档 `docs/delivery/paper/AI_REVISION_CHECKLIST.md`。
+本文件仍是供参赛者理解、检查与改写的技术草稿。参赛者需依据官方人工智能工具及输出使用规定，以自己的理解和语言完成最终表达，核对所有代码与计算结果，并补全工具信息和实际使用记录。本文不自行声明这一人工审查已经完成。重点位置和待确认字段列于电子附件 `AI_REVISION_CHECKLIST.md`。
 ''')
 sec('appendix_code',r'''
 #heading(numbering: none)[附录 B 核心程序与伪代码]

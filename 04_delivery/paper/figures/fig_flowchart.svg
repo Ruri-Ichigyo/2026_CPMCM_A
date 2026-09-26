@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1344" height="820" viewBox="0 0 1344 820">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b86a2e"/>
+    </marker>
+    <style>
+      .cn { font-family: "Noto Sans CJK SC","Microsoft YaHei","PingFang SC","SimHei",sans-serif; fill:#111; }
+      .title { font-size:25px; font-weight:700; }
+      .main { font-size:21px; font-weight:700; }
+      .sub { font-size:16px; font-weight:600; }
+      .small { font-size:14px; }
+      .boxBlue { fill:#f7fbff; stroke:#3b6a9a; stroke-width:2.3; }
+      .boxBlue2 { fill:#dce8f6; stroke:#3b6a9a; stroke-width:2; }
+      .boxOrange { fill:#f6d7c2; stroke:#c46f2c; stroke-width:2; }
+      .boxGreen { fill:#dcefc4; stroke:#5d8b35; stroke-width:2; }
+      .boxGreen2 { fill:#e8f3d8; stroke:#6c9b48; stroke-width:2; }
+      .flow { stroke:#555; stroke-width:2.4; fill:none; marker-end:url(#arrow); }
+      .flowThin { stroke:#555; stroke-width:1.7; fill:none; marker-end:url(#arrow); }
+      .dash { stroke-dasharray:7 6; }
+      .node { fill:white; stroke:#111; stroke-width:1.4; }
+      .edge { stroke:#444; stroke-width:1.4; fill:none; marker-end:url(#arrow); }
+      .dedge { stroke:#444; stroke-width:1.4; fill:none; stroke-dasharray:5 4; marker-end:url(#arrow); }
+    </style>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1344" height="820" fill="#ffffff"/>
+
+  <!-- 输入框 -->
+  <rect x="451" y="3" width="500" height="105" rx="20" class="boxBlue"/>
+  <text x="701" y="31" text-anchor="middle" class="cn title">输入：官方计算图G</text>
+
+  <!-- 输入框中的简化计算图 -->
+  <g transform="translate(591,38)">
+    <circle cx="8"  cy="32" r="10" class="node"/>
+    <circle cx="46" cy="9"  r="10" class="node"/>
+    <circle cx="46" cy="56" r="10" class="node"/>
+    <circle cx="85" cy="9"  r="10" class="node"/>
+    <circle cx="85" cy="56" r="10" class="node"/>
+    <circle cx="124" cy="9" r="10" class="node"/>
+    <circle cx="124" cy="56" r="10" class="node"/>
+    <circle cx="163" cy="32" r="10" class="node"/>
+    <circle cx="202" cy="32" r="10" class="node"/>
+    <path d="M18,28 L35,15" class="edge"/>
+    <path d="M18,36 L35,50" class="edge"/>
+    <path d="M56,9 L74,9" class="edge"/>
+    <path d="M56,56 L74,56" class="edge"/>
+    <path d="M95,9 L113,9" class="edge"/>
+    <path d="M95,56 L113,56" class="edge"/>
+    <path d="M134,11 L153,27" class="edge"/>
+    <path d="M134,54 L153,37" class="edge"/>
+    <path d="M173,32 L191,32" class="edge"/>
+    <!-- copy小方块 -->
+    <rect x="-3" y="4" width="11" height="11" fill="white" stroke="#333"/>
+    <rect x="-1" y="1" width="11" height="11" fill="white" stroke="#333"/>
+    <rect x="83" y="18" width="11" height="11" fill="white" stroke="#333"/>
+    <rect x="87" y="20" width="11" height="11" fill="white" stroke="#333"/>
+    <rect x="124" y="44" width="11" height="11" fill="white" stroke="#333"/>
+    <rect x="128" y="46" width="11" height="11" fill="white" stroke="#333"/>
+    <rect x="35" y="57" width="11" height="11" fill="white" stroke="#333"/>
+    <rect x="39" y="59" width="11" height="11" fill="white" stroke="#333"/>
+  </g>
+  <text x="829" y="99" class="cn small">节点=操作，箭头=依赖</text>
+
+  <!-- 预处理 -->
+  <path d="M701,108 L701,127" class="flow"/>
+  <rect x="451" y="127" width="500" height="34" class="boxBlue2"/>
+  <text x="701" y="151" text-anchor="middle" class="cn main">预处理：排除COPY类操作，收缩COPY依赖</text>
+
+  <!-- 加权构造 -->
+  <path d="M701,161 L701,180" class="flow"/>
+  <rect x="451" y="180" width="500" height="71" class="boxBlue2"/>
+  <text x="701" y="205" text-anchor="middle" class="cn main">加权构造</text>
+  <text x="701" y="229" text-anchor="middle" class="cn sub">点权=max(1,操作周期)</text>
+  <text x="701" y="248" text-anchor="middle" class="cn sub">边权=max(1,张量字节和)　转为无向邻接格式</text>
+
+  <!-- METIS -->
+  <path d="M701,251 L701,270" class="flow"/>
+  <rect x="489" y="270" width="398" height="58" class="boxOrange"/>
+  <text x="688" y="296" text-anchor="middle" class="cn main">METIS初始划分</text>
+  <text x="688" y="320" text-anchor="middle" class="cn sub">初始分区数K0，固定随机种子</text>
+
+  <!-- 右侧小图 -->
+  <g transform="translate(899,259)">
+    <circle cx="5" cy="37" r="8" class="node"/>
+    <circle cx="37" cy="18" r="8" class="node"/>
+    <circle cx="37" cy="56" r="8" class="node"/>
+    <circle cx="69" cy="18" r="8" class="node"/>
+    <circle cx="69" cy="56" r="8" class="node"/>
+    <circle cx="101" cy="18" r="8" class="node"/>
+    <circle cx="101" cy="56" r="8" class="node"/>
+    <circle cx="134" cy="37" r="8" class="node"/>
+    <path d="M13,33 L29,22" class="edge"/>
+    <path d="M13,41 L29,52" class="edge"/>
+    <path d="M45,18 L61,18" class="edge"/>
+    <path d="M45,56 L61,56" class="edge"/>
+    <path d="M77,18 L93,18" class="dedge"/>
+    <path d="M77,56 L93,56" class="dedge"/>
+    <path d="M109,20 L126,33" class="dedge"/>
+    <path d="M109,54 L126,41" class="dedge"/>
+    <path d="M5,37 L134,37" class="dedge"/>
+    <line x1="118" y1="0" x2="118" y2="73" stroke="#333" stroke-width="1.4" stroke-dasharray="5 4"/>
+  </g>
+
+  <!-- 商图有环 -->
+  <path d="M688,328 L688,352" class="flow"/>
+  <polygon points="688,351 806,376 688,401 570,376" fill="#ffe695" stroke="#c49a00" stroke-width="2"/>
+  <text x="688" y="384" text-anchor="middle" class="cn main">商图有环?</text>
+
+  <!-- 是 -> 层号重编号 -->
+  <path d="M806,376 L869,376" class="flow"/>
+  <text x="832" y="368" class="cn sub">是</text>
+  <rect x="869" y="347" width="334" height="59" class="boxOrange"/>
+  <text x="1036" y="374" text-anchor="middle" class="cn main">层号重编号：按拓扑序赋层号，</text>
+  <text x="1036" y="398" text-anchor="middle" class="cn main">同层归组，跨分区边层号递增</text>
+
+  <!-- 回流 -->
+  <path d="M1203,406 L1203,421 L887,421" class="flowThin"/>
+  <path d="M887,421 C924,421 930,422 930,442" class="flowThin"/>
+
+  <!-- 否 -> 通信热节点合并 -->
+  <path d="M688,401 L688,431" class="flow"/>
+  <text x="698" y="421" class="cn sub">否</text>
+  <rect x="489" y="431" width="398" height="71" class="boxOrange"/>
+  <text x="688" y="458" text-anchor="middle" class="cn main">通信热点安全合并</text>
+  <text x="688" y="485" text-anchor="middle" class="cn sub">按子图对通信量降序，逐对尝试合并</text>
+
+  <!-- 合并条件便签 -->
+  <g transform="translate(936,458) rotate(-2)">
+    <rect x="0" y="0" width="135" height="92" rx="5" fill="#f7f7f7" stroke="#999" stroke-width="1.2"/>
+    <path d="M9,17 l4,4 l8,-9" fill="none" stroke="#111" stroke-width="1.7"/>
+    <path d="M9,37 l4,4 l8,-9" fill="none" stroke="#111" stroke-width="1.7"/>
+    <path d="M9,57 l4,4 l8,-9" fill="none" stroke="#111" stroke-width="1.7"/>
+    <path d="M9,77 l4,4 l8,-9" fill="none" stroke="#111" stroke-width="1.7"/>
+    <text x="26" y="21" class="cn small">子图数≥N</text>
+    <text x="26" y="41" class="cn small">L1/UB容量不超</text>
+    <text x="26" y="61" class="cn small">负载不超上界</text>
+    <text x="26" y="81" class="cn small">合并后无环</text>
+  </g>
+  <path d="M887,466 C905,466 914,456 922,447" stroke="#555" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <rect x="895" y="414" width="162" height="29" rx="7" fill="#ffffff"/>
+  <text x="976" y="435" text-anchor="middle" class="cn sub">未通过则跳过该对</text>
+
+  <!-- HEFT -->
+  <path d="M688,502 L688,510" class="flow"/>
+  <rect x="489" y="510" width="398" height="61" class="boxGreen"/>
+  <text x="688" y="536" text-anchor="middle" class="cn main">HEFT分核排序</text>
+  <text x="688" y="561" text-anchor="middle" class="cn sub">逆拓扑递推upward rank（关键路径长度）</text>
+
+  <!-- 就绪循环 -->
+  <path d="M688,571 L688,589" class="flow"/>
+  <rect x="346" y="587" width="714" height="37" rx="4" fill="#f5f5f5" stroke="#777" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="703" y="613" text-anchor="middle" class="cn main">
+    取rank最大子图→逐核计算最早完成时间EFT→追加到EFT最小的核心
+  </text>
+  <path d="M346,620 A29,29 0 0 1 346,562" stroke="#777" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="170" y="609" class="cn main">直至就绪集为空</text>
+
+  <!-- 输出 -->
+  <path d="M703,624 L703,643" class="flow"/>
+  <rect x="506" y="643" width="365" height="38" rx="13" class="boxGreen2"/>
+  <text x="688" y="670" text-anchor="middle" class="cn main">输出：子图归属+各核调度列表</text>
+
+  <!-- 底部甘特图简化 -->
+  <g transform="translate(487,688)">
+    <text x="-33" y="12" class="cn sub">核1</text>
+    <text x="-33" y="30" class="cn sub">核2</text>
+    <text x="-33" y="48" class="cn sub">核3</text>
+    <text x="-33" y="66" class="cn sub">核4</text>
+    <text x="-33" y="84" class="cn sub">核5</text>
+
+    <!-- 核1 -->
+    <rect x="0" y="0" width="68" height="12" fill="#b8d991" stroke="#333"/>
+    <rect x="68" y="0" width="103" height="12" fill="#6ea2d4" stroke="#333"/>
+    <!-- 核2 -->
+    <rect x="0" y="18" width="68" height="12" fill="#b8d991" stroke="#333"/>
+    <rect x="68" y="18" width="57" height="12" fill="#eeb65d" stroke="#333"/>
+    <rect x="125" y="18" width="36" height="12" fill="#f2d45f" stroke="#333"/>
+    <rect x="161" y="18" width="98" height="12" fill="#cfd0d2" stroke="#333"/>
+    <!-- 核3 -->
+    <rect x="0" y="36" width="101" height="12" fill="#b8d991" stroke="#333"/>
+    <rect x="101" y="36" width="101" height="12" fill="#6ea2d4" stroke="#333"/>
+    <rect x="202" y="36" width="76" height="12" fill="#cfd0d2" stroke="#333"/>
+    <!-- 核4 -->
+    <rect x="0" y="54" width="68" height="12" fill="#b8d991" stroke="#333"/>
+    <rect x="68" y="54" width="58" height="12" fill="#6ea2d4" stroke="#333"/>
+    <rect x="126" y="54" width="88" height="12" fill="#e8ad3f" stroke="#333"/>
+    <!-- 核5 -->
+    <rect x="0" y="72" width="101" height="12" fill="#b8d991" stroke="#333"/>
+    <rect x="101" y="72" width="102" height="12" fill="#6ea2d4" stroke="#333"/>
+    <rect x="203" y="72" width="68" height="12" fill="#f0a779" stroke="#333"/>
+    <line x1="-2" y1="88" x2="535" y2="88" stroke="#555" stroke-width="1.4"/>
+
+    <!-- 右侧额外块 -->
+    <rect x="362" y="2" width="54" height="14" fill="#ffd15f" stroke="#333"/>
+    <rect x="416" y="2" width="54" height="14" fill="#b7c3d7" stroke="#333"/>
+    <rect x="480" y="70" width="52" height="14" fill="#d7d8da" stroke="#333"/>
+
+    <!-- 红色虚线COPY路线 -->
+    <path d="M214,60 C260,40 318,26 362,8" stroke="#c92828" stroke-width="1.8" fill="none" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+    <path d="M258,24 C302,35 322,55 360,64" stroke="#c92828" stroke-width="1.8" fill="none" stroke-dasharray="6 4"/>
+    <path d="M270,78 C315,75 362,76 480,77" stroke="#c92828" stroke-width="1.8" fill="none" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+    <text x="339" y="58" class="cn sub">跨核COPY经DDR</text>
+
+    <!-- Makespan -->
+    <line x1="533" y1="-4" x2="533" y2="92" stroke="#777" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="482" y="-6" class="cn sub">Makespan</text>
+  </g>
+</svg>
