@@ -4,7 +4,7 @@
 #heading(numbering: none)[附录 C 补充实验结果]
 #ai-note
 
-本附录沿用正文的固定分支统计口径。表格完整列出校准/验证分组及两种 CABP 单候选的全量比较。电子数据 `per_case_verified.csv` 含 1500 条最终记录，另附逐例结果 PDF，按 100 个算例、5 个核数汇列三问 Makespan 与新增搬运，便于逐项核对。
+本附录沿用正文的固定分支统计口径。表格完整列出校准/验证分组及两种 CABP 单候选的全量比较。电子数据 `per_case_verified.csv` 含 100 个算例、5 个核数和三问组合的 1500 条最终记录，列出 Makespan 与新增搬运，便于逐项核对。
 
 #result-table(splitresults, [校准集 10 例与验证集 90 例分开汇总。])
 #result-table(candidates1, [问题一纯 CABP 单候选的全 100 例比较。])

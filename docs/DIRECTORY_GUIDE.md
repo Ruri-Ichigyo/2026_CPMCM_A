@@ -7,7 +7,6 @@
 | 排版编译 | `sections/`、`helpers.typ`、`generated_tables.typ`、`bibliography.typ`、`assets/`、`figures/`、`data/`、`fonts/` |
 | 图表生成 | `scripts/make_figures.py`、论文 CSV/JSON、CABP 的 `figures/calibration_data.json` 和 `reports/merge_audit.json` |
 | 表格与参考文献维护 | `scripts/build_paper.py`、`scripts/build_references.py` 及对应核验数据 |
-| 独立补充结果 | `supplementary_results.typ`、PDF 和 `scripts/build_supplement.py`；正文附录仍提及此附件 |
 | 算法与实验复现 | `03_implementation/cabp/`、`00_problem/official_attachment/` |
 | 拓扑基准 | `03_implementation/dns/code/official_dns.py`、`evaluator_wrapper.py` 和 `results/phase0_official/` 中的拓扑、单核结果 |
 | 来源与格式依据 | `00_problem/statement.docx`、`01_references/`、`docs/problem/` |
@@ -19,3 +18,5 @@
 已移出项目：CABP++ 实现及其环境、DNS 非基准算法与结果、历史归档、旧封皮和依赖旧工程路径的验收/打包脚本。移出文件保存在项目同级的带时间戳恢复目录，未删除；该目录不是论文依赖。
 
 保留原有功能目录名称，避免算法动态导入与来源记录失效。辅助脚本并不意味着全部已重新运行；本次检查范围见根目录 README 的可执行命令。
+
+论文工程仅保留两个核心 PDF：`paper/main.pdf`（当前编译）与 `submission/A26105370025.pdf`（固定提交）。Typst 保留 `main.typ` 及其递归引用的 17 个文件；插图使用 SVG，不保留 PDF 副本。

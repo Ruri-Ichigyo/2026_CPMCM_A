@@ -3,7 +3,7 @@
 默认只更新自动表格；--regenerate-text 会重建正文，使用前应备份人工修改。
 """
 from pathlib import Path
-import json,csv,shutil
+import json,csv
 import sys
 P=Path(__file__).resolve().parents[1]; S=P/'sections';S.mkdir(exist_ok=True)
 def put(name,text):
@@ -343,7 +343,7 @@ sec('appendix_results',r'''
 #heading(numbering: none)[附录 C 补充实验结果]
 #ai-note
 
-本附录沿用正文的固定分支统计口径。表格完整列出校准/验证分组及两种 CABP 单候选的全量比较。电子数据 `per_case_verified.csv` 含 1500 条最终记录，另附逐例结果 PDF，按 100 个算例、5 个核数汇列三问 Makespan 与新增搬运，便于逐项核对。
+本附录沿用正文的固定分支统计口径。表格完整列出校准/验证分组及两种 CABP 单候选的全量比较。电子数据 `per_case_verified.csv` 含 100 个算例、5 个核数和三问组合的 1500 条最终记录，列出 Makespan 与新增搬运，便于逐项核对。
 
 #result-table(splitresults, [校准集 10 例与验证集 90 例分开汇总。])
 #result-table(candidates1, [问题一纯 CABP 单候选的全 100 例比较。])
@@ -410,36 +410,5 @@ put('main.typ',r'''
 #include "sections/ai_statement.typ"
 #include "sections/appendix_code.typ"
 #include "sections/appendix_results.typ"
-''')
-# Preserve the original template verbatim as provenance of layout.
-if (P.parent/'main.typ').is_file():
- shutil.copy2(P.parent/'main.typ',P/'original_template.typ')
-put('cover.typ',r'''
-#set page(paper:"a4",margin:2.5cm)
-#set text(font:("Songti SC","STSong"),size:12pt,lang:"zh")
-#set par(leading:0.25em)
-#align(center)[
-#v(2cm)
-#text(font:("Heiti SC","PingFang SC"),size:16pt)[“华为杯”第二十三届中国研究生数学建模竞赛]
-#v(1cm)
-参赛论文封面信息页（单独填写）
-#v(1.5cm)
-题目：通用神经网络处理器下的多核调度问题
-#v(0.8cm)
-选择题号：A
-#v(1cm)
-学校名称：#line(length:7cm)
-#v(0.8cm)
-参赛队号：#line(length:7cm)
-#v(0.8cm)
-队员姓名：#line(length:7cm)
-#v(0.8cm)
-队员姓名：#line(length:7cm)
-#v(0.8cm)
-队员姓名：#line(length:7cm)
-#v(1.5cm)
-本页为填写预览，请对照官方封面核对。\
-身份信息不得出现在匿名正文中。
-]
 ''')
 print('Wrote technical draft and generated tables')

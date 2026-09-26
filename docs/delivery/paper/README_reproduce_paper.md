@@ -10,7 +10,7 @@ sh fonts/fetch.sh
 python3 scripts/compile_paper.py
 ```
 
-生成 `main.pdf`；加 `--working-toc` 可生成带目录的 `working_with_toc.pdf`。脚本不修改固定提交文件。正文位于 `sections/`，正式封皮由 `main.typ` 生成。
+仅生成 `main.pdf`，不再生成封皮、目录版和其他预览副本。脚本不修改固定提交文件。正文位于 `sections/`，正式封皮由 `main.typ` 生成。
 
 ## 图表和数据维护
 
@@ -21,7 +21,7 @@ python3 scripts/make_figures.py
 
 在论文目录执行。图表使用 `data/` 内已保存的统计以及 `03_implementation/cabp/` 的校准、合并审计数据，不会重跑全量实验。重绘会覆盖生成的图表，请在编译后检查版式。
 
-`build_references.py` 按正文初引顺序生成参考文献；`build_paper.py` 默认更新自动表格，不应使用 `--regenerate-text` 覆盖人工修改的正文。独立补充结果入口为 `supplementary_results.typ`。
+`build_references.py` 按正文初引顺序生成参考文献；`build_paper.py` 默认更新自动表格，不应使用 `--regenerate-text` 覆盖人工修改的正文。逐例结果保留在 `data/per_case_verified.csv`，不再维护独立补充 PDF。
 
 ## 固定提交快照
 

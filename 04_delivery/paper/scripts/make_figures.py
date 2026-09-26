@@ -17,7 +17,7 @@ if Path(FONT).exists():font_manager.fontManager.addfont(FONT)
 plt.rcParams.update({'font.family':'Songti SC','axes.unicode_minus':False,'font.size':11,
  'pdf.fonttype':42,'ps.fonttype':42,'svg.fonttype':'path','axes.spines.top':False,'axes.spines.right':False})
 D=P/'data';F=P/'figures'
-for d in ['source','pdf','svg','png']:(F/d).mkdir(exist_ok=True)
+for d in ['source','svg','png']:(F/d).mkdir(exist_ok=True)
 colors={'cabp_N':'#2275AA','cabp_2N':'#D58B29','topological64':'#777777','portfolio':'#23735D'}
 agg=json.loads((D/'recomputed_aggregate.json').read_text())
 rows=list(csv.DictReader((D/'per_case_verified.csv').open(encoding='utf-8-sig')))
@@ -25,7 +25,6 @@ cs=list(csv.DictReader((D/'candidate_tables.csv').open(encoding='utf-8-sig')))
 ledger=[]
 def stat(p,n,group='all'):return next(x for x in agg if x['group']==group and x['problem']==p and x['cores']==n)
 def save(fig,name,sources,formula,kind='data'):
- fig.savefig(F/'pdf'/f'{name}.pdf',bbox_inches='tight',pad_inches=.04)
  fig.savefig(F/'svg'/f'{name}.svg',bbox_inches='tight',pad_inches=.04)
  fig.savefig(F/'png'/f'{name}.png',dpi=180,bbox_inches='tight',pad_inches=.04)
  plt.close(fig)
