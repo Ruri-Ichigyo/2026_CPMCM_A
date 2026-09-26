@@ -27,35 +27,6 @@
     }
   },
   {
-    "figure": "fig03_granularity",
-    "kind": "schematic",
-    "sources": [
-      "../official/docs/多核并行模拟执行算法.md",
-      "figures/source/fig03_granularity.drawio"
-    ],
-    "formula": "机制示意；不代表测量数据",
-    "commit": "9d457c6e7cf0ec68e82918bfe41f96c1cd673309",
-    "source_hashes": {
-      "figures/source/fig03_granularity.drawio": "b6b039ab617f625c5462f545f43f723b66b1a7e4dd76c647c020887bdda3bfe5"
-    }
-  },
-  {
-    "figure": "fig04_algorithm",
-    "kind": "schematic",
-    "sources": [
-      "../../03_implementation/cabp/code/cabp.py",
-      "../../03_implementation/cabp/code/full_suite.py",
-      "figures/source/fig04_algorithm.drawio"
-    ],
-    "formula": "机制示意；不代表测量数据",
-    "commit": "9d457c6e7cf0ec68e82918bfe41f96c1cd673309",
-    "source_hashes": {
-      "../../03_implementation/cabp/code/cabp.py": "15518c659c2e0489b9407552cb0f84aa82191a3d6ac081d2048e8ddca205cddf",
-      "../../03_implementation/cabp/code/full_suite.py": "b13f95ef91a6b690aa6840e4f11f2289c0c2cd25b1191ca789b5adba754785a7",
-      "figures/source/fig04_algorithm.drawio": "9563c7fa5543f9c4fea5d53eba3fd612d91b5b95119d1be292514b1636e9e932"
-    }
-  },
-  {
     "figure": "fig05_p1_speedup",
     "kind": "data",
     "sources": [

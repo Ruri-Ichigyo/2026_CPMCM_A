@@ -1383,7 +1383,7 @@
 
 #figure(
   image(
-    "../figures/fig_p3_status_stacked.svg",
+    "../figures/svg/fig_p3_status_stacked.svg",
     width: 82%,
   ),
   caption: [不同核心数下共享 L2 对执行性能的影响分布],
@@ -1395,7 +1395,7 @@
 
 #figure(
   image(
-    "../figures/fig_p3_l2_comparison.svg",
+    "../figures/svg/fig_p3_l2_comparison.svg",
     width: 82%,
   ),
   caption: [无 L2 与共享只读 L2 条件下 1～5 核平均单核加速比对比],
@@ -1420,7 +1420,7 @@
 
 #figure(
   image(
-    "../figures/fig_p3_hit_speedup_scatter.svg",
+    "../figures/svg/fig_p3_hit_speedup_scatter.svg",
     width: 82%,
   ),
   caption: [500 组配对实验中 Cache 命中字节率与 L2 增量加速比的关系],
@@ -1462,7 +1462,7 @@
 各候选方案的选中次数分布如下图所示。
 
 #figure(
-  image("../figures/fig_candidate_selection_counts.svg", width: 88%),
+  image("../figures/svg/fig_candidate_selection_counts.svg", width: 88%),
   caption: [问题一与问题二各候选方案被选中次数分布（2 至 5 核，每问 400 次）。],
 ) <fig-d5-selection>
 
