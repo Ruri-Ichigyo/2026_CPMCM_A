@@ -1,7 +1,7 @@
 #import "../helpers.typ": *
 
 
-#align(center, text(font: ("Noto Sans CJK SC", "PingFang SC"), size:16pt, weight:"bold")[基于通信感知平衡划分的多核 NPU 计算图调度])
+#align(center, text(font: ("Liberation Sans", "Microsoft YaHei"), size:16pt, weight:"bold")[基于通信感知平衡划分的多核 NPU 计算图调度])
 #v(1em)
 
 #align(center)[摘要]

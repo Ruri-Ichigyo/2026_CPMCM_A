@@ -1,5 +1,5 @@
 """本程序及代码是在人工智能工具辅助下完成的。
-工具：OpenAI Codex；型号/版本：[待参赛队确认]；开发机构：OpenAI；发布日期：[待参赛队确认]。
+工具：OpenAI Codex；型号/版本：GPT-6 Astra；开发机构：OpenAI；发布日期：2026年9月。
 
 用当前 main.typ 重出正式提交快照 `04_delivery/submission/A<队号>.pdf` 并重算 MD5。
 

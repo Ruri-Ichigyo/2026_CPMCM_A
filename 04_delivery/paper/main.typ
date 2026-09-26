@@ -6,11 +6,11 @@
 #let member-three = [黄庭婷]
 
 // ------------------------------------------------------------
-// 1. 字体（针对 macOS，尽量避免大量“字体不存在”警告）
+// 1. 字体（采用项目提供的规范字体）
 // ------------------------------------------------------------
-#let songti = "Noto Serif CJK SC"
-#let heiti = ("Noto Sans CJK SC", "PingFang SC")
-#let kaiti = "LXGW WenKai"
+#let songti = ("Liberation Serif", "Adobe Song Std")
+#let heiti = ("Liberation Sans", "Microsoft YaHei")
+#let kaiti = ("Liberation Serif", "KaiTi")
 
 // ------------------------------------------------------------
 // 2. 全局页面与正文
@@ -32,15 +32,15 @@
   lang: "zh",
 )
 
-// 接近 Word 小四宋体、单倍行距的视觉效果
+// 接近 Word 小四宋体、单倍行距的视觉效果（约 1.35~1.4 倍行高，无重叠、不拥挤）
 #set par(
   justify: true,
   first-line-indent: (
     amount: 2em,
     all: true,
   ),
-  leading: 0.45em,
-  spacing: 0.65em,
+  leading: 0.62em,
+  spacing: 0.85em,
 )
 
 #let cn-heading = (
@@ -68,7 +68,7 @@
 // 一级标题：如“一、问题重述”“四、问题一”——按华为杯规范：四号黑体，居中
 #show heading.where(level: 1): it => block(
   above: 1.35em,
-  below: 0.85em,
+  below: 1.05em,
   width: 100%,
 )[
   #align(center)[#text(font: heiti, size: 14pt, weight: "bold")[#it]]
@@ -77,7 +77,7 @@
 // 二级标题：如“4.1 模型建立”“4.2 优化目标与约束”——四号/小四号黑体
 #show heading.where(level: 2): it => block(
   above: 1.05em,
-  below: 0.50em,
+  below: 0.85em,
 )[
   #text(font: heiti, size: 12pt, weight: "bold")[#it]
 ]
@@ -85,7 +85,7 @@
 // 三级标题：若后面使用“4.1.1”之类的小标题
 #show heading.where(level: 3): it => block(
   above: 0.75em,
-  below: 0.35em,
+  below: 0.60em,
 )[
   #text(font: heiti, size: 12pt, weight: "bold")[#it]
 ]
@@ -199,10 +199,10 @@
 
 #align(center)[
   #text(font: kaiti, size: 16pt, weight: "bold")[中国研究生创新实践系列大赛]
-  #v(0.15cm)
-  #text(font: kaiti, size: 17pt, weight: "bold")[“华为杯” 第二十三届中国研究生数学建模竞赛]
+  #v(0.12cm)
+  #text(font: kaiti, size: 16pt, weight: "bold")[“华为杯”第二十三届中国研究生数学建模竞赛]
 ]
-#v(0.95cm)
+#v(0.65cm)
 
 // 摘要源文件逐字节保留：仅在 include 的局部作用域替换现有标题元素的外观。
 #let abstract-title(body) = grid(
@@ -220,19 +220,19 @@
   ],
 )
 #{
+  set par(leading: 0.50em, spacing: 0.55em)
   // 当前 abstract.typ 仅有题目与“摘要”两处 align；不改其中任何文字和表达式。
   show align: it => {
     if it.body == [摘要] {
       block(width: 100%)[
-        #set align(center)
-        #text(font: heiti, size: 14pt, weight: "bold")[摘　要]
+        #set align(left)
+        #text(font: heiti, size: 12pt, weight: "bold")[摘　要：]
       ]
-      v(0.6em)
     } else {
       abstract-title(it.body)
     }
   }
-  show v.where(amount: 1em): v(1.1cm)
+  show v.where(amount: 1em): v(0.65cm)
   show strong: it => {
     if it.body == [关键词：] {
       text(font: heiti, size: 12pt, weight: "bold", it.body)

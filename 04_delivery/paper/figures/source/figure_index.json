@@ -1,6 +1,6 @@
 {
   "figures/svg/fig_candidate_selection_counts.svg": {
-    "sha256": "85c9801b561d97b08f5c6a7b1aad5e6db2060a8adf4c2eb6c6b0424ccafdd6a6",
+    "sha256": "742c4df00a118cc702c562c1c5e2c77d96dc33e459e4410825ec789a7c721ca5",
     "used_by": [
       "sections/appendix_results.typ"
     ]

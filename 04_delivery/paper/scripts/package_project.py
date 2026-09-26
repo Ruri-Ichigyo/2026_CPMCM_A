@@ -1,5 +1,5 @@
 """本程序及代码是在人工智能工具辅助下完成的。
-工具：OpenAI Codex；型号/版本：[待参赛队确认]；开发机构：OpenAI；发布日期：[待参赛队确认]。
+工具：OpenAI Codex；型号/版本：GPT-6 Astra；开发机构：OpenAI；发布日期：2026年9月。
 打包可编辑论文和必要复算依赖，不声称恢复缺失的历史原始计划。
 """
 from pathlib import Path

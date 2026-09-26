@@ -19,4 +19,4 @@
 
 保留原有功能目录名称，避免算法动态导入与来源记录失效。辅助脚本并不意味着全部已重新运行；本次检查范围见根目录 README 的可执行命令。
 
-论文工程保留两份核心论文 PDF：`paper/main.pdf`（当前编译，不入 Git）与 `submission/A26105370025.pdf`（固定提交）。`paper/` 下另有 `paper_preview.pdf`（与 main.pdf 同内容）、`supplementary_results.pdf`（逐例附件）与 `cover_preview.pdf`（封面预览）三份交付 PDF；`paper_preview_final_new.pdf` 为旧版预览，任何脚本都不再生成它。Typst 保留 `main.typ` 及其递归引用的 17 个文件（合计 18 个 `.typ`）；正文插图使用 `figures/svg/` 下的 9 个 SVG，`figures/pdf/`、`figures/png/` 中 12 组副本与未被正文引用的 15 个 SVG 属遗留文件，不参与编译。
+论文工程保留两份核心论文 PDF：`paper/main.pdf`（当前编译，不入 Git）与 `submission/A26105370025.pdf`（固定提交）。`paper/` 下另有 `paper_preview.pdf`（与 main.pdf 同内容）、`supplementary_results.pdf`（逐例附件）与 `cover_preview.pdf`（封面预览）三份交付 PDF。Typst 保留 `main.typ` 及其递归引用的 18 个文件（连同 `main.typ` 共 19 个 `.typ`）；正文插图只用 `figures/svg/` 下的 9 个 SVG（索引 `figures/source/figure_index.json`）；旧版插图与未纳入 `main.typ` 的分章片段已移出工程，保存在项目同级的带时间戳恢复目录。

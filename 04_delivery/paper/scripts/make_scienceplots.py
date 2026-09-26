@@ -37,7 +37,7 @@ def write_tables(rows, lookup, values, summary):
     """Generate all manuscript numerical tables from the same audited records."""
     def table(headers, records, caption):
         head = ', '.join('['+x+']' for x in headers)
-        body = '\n'.join('  '+', '.join('['+str(x)+']' for x in row)+',' for row in records)
+        body = ',\n'.join('  '+', '.join('['+str(x)+']' for x in row) for row in records)
         return '#figure(table(columns: '+str(len(headers))+', align: center, inset: 4pt, stroke: none, table.hline(stroke: 1.2pt), table.header(repeat: true, '+head+'), table.hline(stroke: 0.7pt),\n'+body+'\n, table.hline(stroke: 1.2pt)), caption: ['+caption+'])\n'
     out = []
     for p in [1,2]:

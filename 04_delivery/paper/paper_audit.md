@@ -78,6 +78,8 @@ A 中跨子图通信不等于跨核通信，同核相邻 Task 仍须 DDR 中转�
 
 `official.py` 引用 `02_Phase0_DNS失败/official/attachment`，`full_suite.py` 从历史 `official_dns.py` 复用 Topological64 的 `tensor_flow/make_plan(...,'topological',...)`。前者是与 ZIP 一致的官方输入，后者是对照候选；没有调用 `dns_velocity` 作为最终 CABP。目录名含 DNS 不等于使用 DNS 主算法，不能机械删除这些依赖。历史缓存中只可能复用相同计划的拓扑官方基准成绩。
 
+> 数据族变更说明（2026-09-27）：论文已统一按主实验族（自适应候选预算，`latest_20260926`）报告：p1 五核 3.6148 / 46.787%，p2 五核 3.6705 / 43.729%。本节以下表格保留原固定交付族（提交 9d457c6e）的审计数值，作为历史证据，不再作为正文口径。
+
 ## 6. 指标定义与统计核验
 
 逐 case、逐核定义：

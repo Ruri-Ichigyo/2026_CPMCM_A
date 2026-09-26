@@ -1,5 +1,5 @@
 """本程序及代码是在人工智能工具辅助下完成的。
-工具：OpenAI Codex；型号/版本：[待参赛队确认]；开发机构：OpenAI；发布日期：[待参赛队确认]。
+工具：OpenAI Codex；型号/版本：GPT-6 Astra；开发机构：OpenAI；发布日期：2026年9月。
 
 调用 Typst CLI（0.15.1）编译三份交付 PDF。固定 SOURCE_DATE_EPOCH，使同一源码
 每次编译得到逐字节相同的 PDF，FINAL_AUDIT.md 记录的 SHA256 才可复核。

@@ -53,6 +53,7 @@ Thumbs.db
 # 论文构建字体：二进制不入库，克隆后执行 sh fonts/fetch.sh
 04_delivery/paper/fonts/*.otf
 04_delivery/paper/fonts/*.ttf
+04_delivery/fonts/
 
 # Local plotting cache and environment secrets
 .mpl-cache/

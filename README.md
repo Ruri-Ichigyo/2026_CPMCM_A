@@ -2,16 +2,16 @@
 
 赛题：通用神经网络处理器（NPU）下的多核调度问题。论文采用通信感知平衡划分与调度方法 CABP。
 
-本仓库以论文为中心，保留正文与图表、提交文件、建模过程、引用资料、实验数据及算法复现依赖。CABP++ 实验代码、旧论文报告、压缩包和预览已移出项目；建模与方案探索文档集中保留在 `02_modeling/`。
+本仓库以论文为中心，保留正文与图表、提交文件、建模过程、引用资料、实验数据及算法复现依赖。CABP++ 实验代码、DNS 非基准结果与历史归档已移出项目（保存在项目同级的带时间戳恢复目录，未删除）；建模与方案探索文档集中保留在 `02_modeling/`。旧版插图、未纳入正文的分章片段、旧预览 PDF 与历史压缩包同样移出，保存在项目同级的带时间戳恢复目录，未删除。
 
 ## 论文入口
 
 | 文件 | 用途 |
 | --- | --- |
 | [main.typ](04_delivery/paper/main.typ) | 论文入口：封皮、摘要、目录、9 章正文、参考文献与 3 个附录（50 页） |
-| [sections/](04_delivery/paper/sections/) | 分章正文、AI 声明和附录；`main.typ` 引用其中 13 个，另有 2 个（`appendix_d`、`appendix_statistics`）未纳入编译 |
+| [sections/](04_delivery/paper/sections/) | 分章正文、AI 声明和附录，共 13 个，全部被 `main.typ` 引用 |
 | [main.pdf](04_delivery/paper/main.pdf) | 当前源码的本地编译结果（不入 Git，与 `paper_preview.pdf` 同内容） |
-| [supplementary_results.pdf](04_delivery/paper/supplementary_results.pdf) | 逐例结果附件：500 行汇列 1500 条三问记录（15 页） |
+| [supplementary_results.pdf](04_delivery/paper/supplementary_results.pdf) | 逐例结果附件：500 行汇列 1500 条三问记录（16 页） |
 | [cover_preview.pdf](04_delivery/paper/cover_preview.pdf) | 单独填写的封面预览（1 页，身份信息为空） |
 | [A26105370025.pdf](04_delivery/submission/A26105370025.pdf) | 固定提交快照（50 页，含身份封面，= 当前 `main.pdf`） |
 | [A26105370025.md5](04_delivery/submission/A26105370025.md5) | 提交快照校验文件 |
@@ -19,7 +19,7 @@
 试题编号 **A**，队伍编号 **26105370025**。固定提交文件的 MD5：
 
 ```text
-6fd8ac5a5e48fce80f334bb373bfae15
+5d60180b3842e2f853ee2004403bd14e
 ```
 
 三份交付 PDF 的 SHA256 记录在[最终交付审查](04_delivery/paper/FINAL_AUDIT.md)，逐条检查明细见[草稿审查](04_delivery/paper/draft_review.md)。
@@ -72,7 +72,7 @@ python3 scripts/check_paper.py
 
 当前被 `main.typ` 包含的分章引用的图共 9 张：`fig_npu_architecture`、`fig_flowchart`、`fig_ga`、`fig_stat_scaling`、`fig_stat_case_heatmap`、`fig_stat_l2_paired`、`fig_stat_budget`、`fig_stat_ablation`、`fig_candidate_selection_counts`，引用分章与文件 SHA256 见 `figures/source/figure_index.json`（由 `scripts/index_figures.py` 生成）。
 
-`figures/svg/` 下另有 12 张图（`fig01_hardware`…`figS2_merge`）以及 `fig_p3_*` 三张，来自未纳入 `main.typ` 的 `sections/appendix_d.typ`、`sections/appendix_statistics.typ` 与旧版清单；`figures/pdf/`、`figures/png/` 保留的是这 12 张的历史副本。它们不参与当前论文编译，属于待人工决定去留的遗留文件。选用口径与来源见[图表方案](04_delivery/paper/figure_plan.md)。
+`figures/svg/` 只保留这 9 张；旧版机制图（drawio 源、pdf/png 导出、`fig01_*`–`figS2_*` 与 `fig_p3_*`）已移出工程。选用口径与来源见[图表方案](04_delivery/paper/figure_plan.md)。
 
 ```bash
 cd 04_delivery/paper

@@ -1,5 +1,5 @@
 """本程序及代码是在人工智能工具辅助下完成的。
-工具：OpenAI Codex；型号/版本：[待参赛队确认]；开发机构：OpenAI；发布日期：[待参赛队确认]。
+工具：OpenAI Codex；型号/版本：GPT-6 Astra；开发机构：OpenAI；发布日期：2026年9月。
 
 只从 `data/` 下的核验 CSV/JSON 重建 `generated_tables.typ`（由 `helpers.typ` 引入的自动表格）。
 正文 `sections/*.typ`、`main.typ`、`helpers.typ`、`cover.typ` 均手工维护，本脚本不改写文字。
