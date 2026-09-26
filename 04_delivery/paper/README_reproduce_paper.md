@@ -4,7 +4,7 @@
 
 ## 直接编辑与编译
 
-优先修改 sections/*.typ。数据表在 generated_tables.typ，由核验数据生成；不要手工改实验数值。bibliography.bib 与 bibliography.typ 同源维护。figures/svg 是正文插图，机制图原文件为 figures/source/*.drawio。
+优先修改 sections/*.typ。数据表在 generated_tables.typ，由核验数据生成；不要手工改实验数值。bibliography.bib 与 bibliography.typ 同源维护。figures/svg 是正文插图（共 9 张）；正文引用关系与 SHA256 见 figures/source/figure_index.json，由 scripts/index_figures.py 重新生成。
 
 要求 Typst CLI 0.15.1；宋体 Songti SC/STSong、黑体 Heiti SC/PingFang SC。其他系统请安装合法可用的对应字体并修改入口字体名，再重新渲染检查；图 SVG 已含路径，不依赖字体文件。
 
@@ -34,23 +34,24 @@ python3 scripts/build_paper.py
 python3 scripts/build_references.py
 python3 scripts/build_supplement.py
 python3 scripts/make_ablation_figure.py --inputs ../../03_implementation/cabp/code/outputs/ablation_paired_20260927
+python3 scripts/index_figures.py
 python3 scripts/compile_paper.py
 python3 scripts/check_paper.py
 python3 scripts/check_pdf.py
 ```
 
-`build_paper.py` 默认只刷新自动表格，已存在的正文和入口保持不变；只有显式加 `--regenerate-text` 才会从初稿重建文字，使用前备份人工修改。`check_pdf.py` 需要 pdfplumber。`make_figures.py` 需要 matplotlib/numpy 及宋体，并读取父目录少量源统计；图内观测值来自核验 CSV/JSON，不来自截图或提示词。
+`build_paper.py` 只从 `data/` 核验数据重建 `generated_tables.typ`；正文、入口、`helpers.typ`、`cover.typ` 均手工维护，脚本不改写文字。`check_pdf.py` 需要 pdfplumber。`make_scienceplots.py` 与 `make_ablation_figure.py` 需要 matplotlib/numpy，分别由 `reports/latest_20260926/` 与消融运行目录重绘统计图；图内观测值来自核验 CSV/JSON，不来自截图或提示词。
 
 统计复算不执行完整官方模拟。正式图中的结果固定于 GitHub 分支 codex/cabp-results-delivery 的提交 9d457c6e7cf0ec68e82918bfe41f96c1cd673309。本机重新生成的样本结果仅用于复现审计，不得替换正式表。必要旧目录依赖只是官方附件与 Topological64 工具，不是 DNS 主算法。
 
-4 张机制图由 XML 几何生成 PDF/SVG/PNG；本机无 draw.io 原生 CLI，受限渲染器读取 XML 中使用的矩形、文字和折线。源文件可在 diagrams.net 继续编辑，复杂样式修改后请用原生导出。没有生成依赖缺失历史轨迹的甘特图或缓存时间线。
+没有生成依赖缺失历史轨迹的甘特图或缓存时间线；旧版机制图的 draw.io 源与 12 张未被正文引用的图已移出工程。
 
 ## 本轮交付
 
 - paper_preview.pdf：匿名技术草稿，摘要、9 章、7 条参考文献及 3 个附录。
 - supplementary_results.pdf：15 页逐例结果，500 行汇列 1500 条三问记录。
 - cover_preview.pdf：1 页单独填写预览，身份信息为空；官方原 Word 封面仍为最终核对依据。
-- 核心图 10 张、附录图 2 张；前 4 张含 .drawio，全部有 PDF/SVG/PNG。
+- 插图 9 张（正文 9、附录 C 1 为图 1–10 编号），全部为矢量 SVG，无 PDF/PNG 副本。
 - draft_review.md：PARTIAL 段落、全部图表数字来源和内容风险检查。
 - AI_REVISION_CHECKLIST.md：仍需参赛者理解、改写和确认的具体事项。
 - FINAL_AUDIT.md：分项检查及未完成事项，不作全局提交就绪认证。

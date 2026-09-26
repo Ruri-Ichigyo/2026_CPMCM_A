@@ -1,0 +1,56 @@
+{
+  "figures/svg/fig_candidate_selection_counts.svg": {
+    "sha256": "85c9801b561d97b08f5c6a7b1aad5e6db2060a8adf4c2eb6c6b0424ccafdd6a6",
+    "used_by": [
+      "sections/appendix_results.typ"
+    ]
+  },
+  "figures/svg/fig_flowchart.svg": {
+    "sha256": "b6328ca671eb04493522f2df0d0628abb4980fcd93f9384f6b3a3ba9b8b1856d",
+    "used_by": [
+      "sections/analysis.typ"
+    ]
+  },
+  "figures/svg/fig_ga.svg": {
+    "sha256": "d53a7fd43d90ce877dc2fadf0bea8d5f53c859a9bc84b30ba5138041a8d5cf51",
+    "used_by": [
+      "sections/problem1.typ"
+    ]
+  },
+  "figures/svg/fig_npu_architecture.svg": {
+    "sha256": "0b47c62edabb5a3f10eb3ecdf54beb51dd951b3db1f6d81ee5f6ec3a39d477bc",
+    "used_by": [
+      "sections/problem_statement.typ"
+    ]
+  },
+  "figures/svg/fig_stat_ablation.svg": {
+    "sha256": "9e499f3e17ec334d4d43b704160a43609690d50563af5b8530aff66e8dcc265a",
+    "used_by": [
+      "sections/ablation_study.typ"
+    ]
+  },
+  "figures/svg/fig_stat_budget.svg": {
+    "sha256": "4d5dd0d87a5c42c91e21070571342d17329991a939a4da0e74569ba79d54b41c",
+    "used_by": [
+      "sections/ablation_study.typ"
+    ]
+  },
+  "figures/svg/fig_stat_case_heatmap.svg": {
+    "sha256": "001ffde61cb8f758e886cc7824792d28e13157d688ccbae8b29ead195afc9b5d",
+    "used_by": [
+      "sections/problem2.typ"
+    ]
+  },
+  "figures/svg/fig_stat_l2_paired.svg": {
+    "sha256": "aeeee4d853c550b7c77ac98ea5ca18160551042c7fa98fce874c04cb9cc1bafc",
+    "used_by": [
+      "sections/problem3.typ"
+    ]
+  },
+  "figures/svg/fig_stat_scaling.svg": {
+    "sha256": "be2d9a921f8ace7a118bbab2ebcb08f1ca2305cbf60eaf336ef769b41178220b",
+    "used_by": [
+      "sections/problem1.typ"
+    ]
+  }
+}

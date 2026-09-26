@@ -1384,7 +1384,7 @@
 
 #figure(
   image(
-    "../figures/fig_candidate_selection_counts.svg",
+    "../figures/svg/fig_candidate_selection_counts.svg",
     width: 86%,
   ),
   caption: [固定 10 候选方案在问题一、问题二 2～5 核配置中的被选中次数],

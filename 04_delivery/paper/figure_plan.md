@@ -1,26 +1,28 @@
-# 图表方案与交付清单（2026-09-25 更新）
+# 图表方案与交付清单（2026-09-27 更新）
 
-替代 Phase 1 的拟议清单：正文 10 张核心图，附录 2 张图。旧清单已保存在工作目录的 phase1-preserved 中。
+论文只使用 `figures/svg/` 下的 9 个 SVG；`figures/source/figure_index.json` 由
+`scripts/index_figures.py` 从分章正文的 `image(...)` 引用生成，是插图与正文对应关系的唯一清单。
+正文以 SVG 矢量嵌入，因此不保留 PDF/PNG 副本，也没有未被引用的图。
 
-|编号|文件基名|类型及证据等级|实际来源|口径|
+| 正文图号 | 文件 | 类型及证据等级 | 分章 | 来源与口径 |
 |---|---|---|---|---|
-|1|fig01_hardware|机制示意，CONFIRMED|../official/data/config.txt；figures/source/fig01_hardware.drawio|机制示意；不代表测量数据|
-|2|fig02_roadmap|机制示意，CONFIRMED|../evidence/cabp-results-delivery/03_CABP新方案/code/full_suite.py；figures/source/fig02_roadmap.drawio|机制示意；不代表测量数据|
-|3|fig03_granularity|机制示意，CONFIRMED|../official/docs/多核并行模拟执行算法.md；figures/source/fig03_granularity.drawio|机制示意；不代表测量数据|
-|4|fig04_algorithm|机制示意，CONFIRMED|../evidence/cabp-results-delivery/03_CABP新方案/code/cabp.py；../evidence/cabp-results-delivery/03_CABP新方案/code/full_suite.py；figures/source/fig04_algorithm.drawio|机制示意；不代表测量数据|
-|5|fig05_p1_speedup|已报记录复算，PARTIAL|data/per_case_verified.csv|mean(T_single / T_problem1)，n=100|
-|6|fig06_p1_candidates|已报记录复算，PARTIAL|data/candidate_tables.csv；data/paper_tables.csv|mean[100(1-T_candidate/T_topological64)]，problem=1，n=100|
-|7|fig07_p1_cases|已报记录复算，PARTIAL|data/per_case_verified.csv|每 case 100(1-T_portfolio/T_topological64)，problem=1, cores=4|
-|8|fig08_p2|已报记录复算，PARTIAL|data/per_case_verified.csv；data/selection_shares.csv|problem=2：mean(T_single/T2)；每核100例选择份额（含同分规则）|
-|9|fig09_l2|已报记录复算，PARTIAL|data/per_case_verified.csv；data/l2_tables.csv|mean(T_single/T2), mean(T_single/T3), mean(T2/T3), mean(case byte-hit-rate)，100例|
-|10|fig10_l2_slower|已报记录复算，PARTIAL|data/l2_slower_cases.csv|T3/T2，列出全部5个已报退化组合（3个case）|
-|11|figS1_sensitivity|已报记录复算，PARTIAL|../evidence/cabp-results-delivery/03_CABP新方案/figures/calibration_data.json|前10图：N/2N seed0；N分区seed0-4，非全量消融|
-|12|figS2_merge|已报记录复算，PARTIAL|../evidence/cabp-results-delivery/03_CABP新方案/reports/merge_audit.json|按 reason 统计1421个事件；并非性能收益消融|
+| 图 1 | `figures/svg/fig_npu_architecture.svg` | 机制示意，CONFIRMED | problem_statement | 官方硬件结构（`00_problem/official_attachment` 附录 A）；示意，不代表测量数据 |
+| 图 2 | `figures/svg/fig_flowchart.svg` | 机制示意，CONFIRMED | analysis | 评估流程与算法定位；示意，不代表测量数据 |
+| 图 3 | `figures/svg/fig_ga.svg` | 机制示意，CONFIRMED | problem1 | 划分粒度—通信代价权衡；示意，不代表测量数据 |
+| 图 4 | 正文文字框，无文件 | 公式与判定条件说明 | problem1 | 直接排版的文字块，不是数据图 |
+| 图 5 | `figures/svg/fig_stat_scaling.svg` | 已报记录复算，PARTIAL | problem1 | `data/per_case_verified.csv`；`mean(T_single/T_problem)`，每组 100 例 |
+| 图 6 | `figures/svg/fig_stat_case_heatmap.svg` | 已报记录复算，PARTIAL | problem2 | `data/per_case_verified.csv`；`100*(1-T/T_topological64)`，100 例 × 4 核 × 2 场景 |
+| 图 7 | `figures/svg/fig_stat_l2_paired.svg` | 已报记录复算，PARTIAL | problem3 | `data/l2_tables.csv`、`data/l2_slower_cases.csv`；500 个同方案配对，保留并列与负例 |
+| 图 8 | `figures/svg/fig_stat_budget.svg` | 已报记录复算，PARTIAL | ablation_study §7.2 | `03_implementation/cabp/reports/latest_20260926/` 与 `data/` 同源核验表；候选预算策略对比，非组件消融 |
+| 图 9 | `figures/svg/fig_stat_ablation.svg` | 全量实测，CONFIRMED（单一确定性配置） | ablation_study §7.4 | `03_implementation/cabp/code/outputs/ablation_paired_20260927/`；6000 次官方评估、4800 个配对 |
+| 图 10 | `figures/svg/fig_candidate_selection_counts.svg` | 已报记录复算，PARTIAL | appendix_results | `data/selection_shares.csv`；候选被选中次数，含名称平局规则 |
 
-另有由 `scripts/make_scienceplots.py` 与 `scripts/make_ablation_figure.py` 生成的统计图，均以 `figures/svg/` 下的 SVG 交付（正文以 SVG 嵌入，故无对应 PDF/PNG）：`fig_stat_scaling`、`fig_stat_case_heatmap`、`fig_stat_l2_paired`、`fig_stat_budget`（来源 `03_implementation/cabp/reports/latest_20260926/` 及 `data/` 下同源核验表）与 `fig_stat_ablation`（组件消融实测，来源 `03_implementation/cabp/code/outputs/ablation_paired_20260927/`，报告 `ABLATION_REPORT.md` 由 `03_implementation/cabp/code/build_ablation_report.py` 生成）。
+生成方式：`fig_stat_scaling`、`fig_stat_case_heatmap`、`fig_stat_l2_paired`、`fig_stat_budget` 由
+`scripts/make_scienceplots.py` 生成（来源哈希见 `figures/source/scienceplots_manifest.json`）；
+`fig_stat_ablation` 由 `scripts/make_ablation_figure.py` 生成，依据
+`03_implementation/cabp/reports/ablation_20260927/{ablation_effects.json,ABLATION_REPORT.md}`；
+机制示意前三张为直接维护的矢量 SVG，没有生成脚本。数据图由 Matplotlib 直接读取核验数据，
+未平滑、未剔除负例、未补造观测值。
 
-第 1-12 图均有 PDF、SVG、PNG；前 4 图另有可编辑 draw.io XML。数据图由 Matplotlib 直接读取核验数据，未平滑、裁去负例或补造观测值。
-
-draw.io 原生 CLI 在本机不可用，故使用只支持本图所用矩形、文字、折线的受限渲染器：先写 XML，再读取 XML 几何生成矢量与位图。4 个源文件的技能 check_layout 检查均为 FAIL 0 / WARN 0；做过两轮视觉复核。复杂样式若后续在 diagrams.net 中添加，应使用原生导出重新检验。
-
-暂缓图：历史真实甘特图、原计划驻留曲线、DDR/L2 原始时间线、case_006/069 历史计划结构归因。原因是历史计划与轨迹缺失，不能从汇总数值构造。
+未生成的图：历史甘特图、原计划驻留曲线、DDR/L2 原始时间线、case_006/069 历史计划结构归因。
+历史计划与轨迹缺失，不能从汇总数值构造。
