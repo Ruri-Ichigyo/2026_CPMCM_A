@@ -1,0 +1,85 @@
+{
+  "source": "03_implementation/cabp/reports/latest_20260926",
+  "source_hashes": {
+    "all_cases.csv": "4366f275123d7caaf95385eda195bc76d3c2b48223249367fc1ad8d8b67ee430",
+    "aggregate.csv": "05c62e6ed31a5857fcaef06731f8187fb399f10859f8ce12f5446d01b20f3b42",
+    "audit.json": "ace276a0a718e404aeeb763687005bfb3553ccdf6946b743038f192ee040dbde",
+    "run_manifest.json": "1eb9a4d73b2ab97352e596e1e4bbd5c5fc06067344a2fa03fe12e388a0456041"
+  },
+  "packages": {
+    "SciencePlots": "2.2.2",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3"
+  },
+  "style": [
+    "science",
+    "no-latex"
+  ],
+  "case_count": 100,
+  "record_count": 1500,
+  "budget": "adaptive; authoritative manuscript experiment",
+  "l2_summary": [
+    {
+      "cores": 1,
+      "faster": 25,
+      "equal": 75,
+      "slower": 0,
+      "mean_time_reduction_pct": 0.6922373827401593,
+      "mean_incremental_speedup": 1.0086217156663206
+    },
+    {
+      "cores": 2,
+      "faster": 38,
+      "equal": 61,
+      "slower": 1,
+      "mean_time_reduction_pct": 0.8912396405112437,
+      "mean_incremental_speedup": 1.0112177027079026
+    },
+    {
+      "cores": 3,
+      "faster": 41,
+      "equal": 57,
+      "slower": 2,
+      "mean_time_reduction_pct": 1.1111138569372663,
+      "mean_incremental_speedup": 1.0142362773599982
+    },
+    {
+      "cores": 4,
+      "faster": 47,
+      "equal": 52,
+      "slower": 1,
+      "mean_time_reduction_pct": 1.4092858511561328,
+      "mean_incremental_speedup": 1.0178178517530163
+    },
+    {
+      "cores": 5,
+      "faster": 55,
+      "equal": 44,
+      "slower": 1,
+      "mean_time_reduction_pct": 1.9525004440806628,
+      "mean_incremental_speedup": 1.0232726171063964
+    }
+  ],
+  "figures": [
+    {
+      "file": "figures/svg/fig_stat_scaling.svg",
+      "sha256": "f416d1480c53168f885d71366959e22d3d51be22e29e5044e83d39ba9611818f",
+      "description": "Each group: all 100 cases; box Q1/median/Q3, whiskers 1.5 IQR; all observations shown with deterministic horizontal jitter; diamonds arithmetic means. Spread across cases, not confidence intervals."
+    },
+    {
+      "file": "figures/svg/fig_stat_case_heatmap.svg",
+      "sha256": "332d1e64d4ba9387cc0c790203b3d126dfd38c63463e1ae1c1ff370cbb1c32ff",
+      "description": "100*(1-T/T_topological64), 800 cells, 100 cases x 4 core counts x 2 scenes; common color scale, original case order, no exclusions; dashed line separates cases 001–010."
+    },
+    {
+      "file": "figures/svg/fig_stat_l2_paired.svg",
+      "sha256": "caaa0204bfc23558d54470f4bb66afb7faa482abff49730ae9647931136c6afd",
+      "description": "500 same-plan pairs; 100*(1-T_L2/T_noL2). Empirical CDF retains ties and negative gains; scatter shows every pair, overlapping points retained. No fitted causal relation or pooled independence assumption."
+    },
+    {
+      "file": "figures/svg/fig_stat_budget.svg",
+      "sha256": "a73a8cbda7450ce1874c976328a53501c9a8717d18c9bd2f89185c426913f7db",
+      "description": "100*(1-T_current/T_previous_3candidate); all 800 scene/case/core observations, including unchanged budgets. This is a portfolio policy comparison, not component ablation."
+    }
+  ]
+}

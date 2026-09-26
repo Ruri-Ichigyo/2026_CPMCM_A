@@ -273,6 +273,6 @@
 #include "sections/appendix_results.typ"
 
 #pagebreak()
-#include "sections/appendix_d.typ"
 
-#include "sections/appendix_statistics.typ"
+
+

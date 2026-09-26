@@ -1,0 +1,26 @@
+"""本程序及代码是在人工智能工具辅助下完成的。
+工具：OpenAI Codex；型号/版本：[待参赛队确认]；开发机构：OpenAI；发布日期：[待参赛队确认]。
+"""
+from pathlib import Path
+import csv
+P=Path(__file__).resolve().parents[1]
+rows=list(csv.DictReader((P/'data/per_case_verified.csv').open(encoding='utf-8-sig')))
+index={(r['case'],r['cores'],r['problem']):r for r in rows}
+source=r'''// 自动读取核验 CSV 汇列；原始计划重放仍为 PARTIAL。
+#set page(paper:"a4",flipped:true,margin:1.6cm,header:none,footer:context align(center,counter(page).display("1")))
+#set text(font:("Songti SC","STSong"),size:12pt,lang:"zh")
+#set par(leading:0.25em)
+#align(center,text(font:("Heiti SC","PingFang SC"),size:16pt)[三问逐算例结果附件])
+数据来源：固定提交 9d457c6e7cf0ec68e82918bfe41f96c1cd673309 的记录，经一致性复算。共 500 行，每行汇列一个算例及核数的三问结果（1500 条原记录）。时间单位为 cycles，新增搬运单位为 bytes。第 3 问的新增搬运为缓存模拟前的逻辑 COPY 口径；命中率为逐例字节命中率。
+
+AI 辅助整理：OpenAI Codex；型号/版本及发布日期：[待参赛队确认]；开发机构：OpenAI。历史原始计划缺失，以下不是全量独立重放证明。
+
+#table(columns:(auto,auto,1fr,1fr,1fr,1fr,1fr,1fr,1fr),align:right,inset:3pt,stroke:(bottom:0.3pt+luma(80%)),
+ table.header([算例],[核数],[问题一时间],[问题二时间],[问题三时间],[一新增搬运],[二新增搬运],[三新增搬运],[L2 命中率]),
+'''
+for case in sorted({r['case'] for r in rows}):
+ for n in range(1,6):
+  a,b,c=[index[(case,str(n),str(p))] for p in [1,2,3]]
+  vals=[case[5:],n,a['makespan_cycles'],b['makespan_cycles'],c['makespan_cycles'],a['extra_traffic_bytes'],b['extra_traffic_bytes'],c['extra_traffic_bytes'],f"{100*float(c['cache_hit_rate']):.4f}%"]
+  source+=', '.join('['+str(v)+']' for v in vals)+',\n'
+source+=')\n';(P/'supplementary_results.typ').write_text(source)

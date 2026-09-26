@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+    <path d="M0,0 L0,6 L9,3 z" fill="#111"/>
+  </marker>
+  <marker id="arrowStart" markerWidth="10" markerHeight="10" refX="1" refY="3" orient="auto" markerUnits="strokeWidth">
+    <path d="M9,0 L9,6 L0,3 z" fill="#111"/>
+  </marker>
+  <style>
+    .t{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Arial,sans-serif;fill:#111}
+    .h1{font-size:38px;font-weight:700}
+    .h2{font-size:24px;font-weight:700}
+    .label{font-size:18px}
+    .small{font-size:15px}
+    .nodeB{fill:#8fc2eb;stroke:#111;stroke-width:3}
+    .nodeO{fill:#f6b26b;stroke:#111;stroke-width:3}
+    .edge{stroke:#111;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    .dash{stroke:#111;stroke-width:2.5;fill:none;stroke-dasharray:8 6;marker-end:url(#arrow)}
+  </style>
+</defs>
+
+<rect width="1600" height="900" fill="white"/>
+<text class="t h1" x="800" y="55" text-anchor="middle">机械概图</text>
+
+<!-- top left -->
+<rect x="20" y="80" width="700" height="420" rx="22" fill="#e8f5ff" stroke="#2a78bd" stroke-width="3"/>
+<rect x="55" y="98" width="630" height="52" rx="18" fill="#cfe8fb"/>
+<text class="t h2" x="370" y="132" text-anchor="middle">粗粒度划分（子图数少）</text>
+
+<rect x="55" y="168" width="285" height="220" rx="22" fill="#d8efff" stroke="#64a9df" stroke-width="2.5"/>
+<circle class="nodeB" cx="185" cy="215" r="25"/>
+<circle class="nodeB" cx="100" cy="285" r="25"/>
+<circle class="nodeB" cx="270" cy="285" r="25"/>
+<circle class="nodeB" cx="185" cy="350" r="25"/>
+<line class="edge" x1="167" y1="232" x2="117" y2="267"/>
+<line class="edge" x1="203" y1="232" x2="253" y2="267"/>
+<line class="edge" x1="116" y1="302" x2="168" y2="333"/>
+<line class="edge" x1="254" y1="302" x2="202" y2="333"/>
+<line class="edge" x1="185" y1="240" x2="185" y2="323"/>
+
+<rect x="410" y="168" width="255" height="150" rx="22" fill="#d8efff" stroke="#64a9df" stroke-width="2.5"/>
+<circle class="nodeB" cx="540" cy="215" r="25"/>
+<circle class="nodeB" cx="470" cy="282" r="25"/>
+<circle class="nodeB" cx="610" cy="282" r="25"/>
+<line class="edge" x1="524" y1="234" x2="486" y2="263"/>
+<line class="edge" x1="556" y1="234" x2="594" y2="263"/>
+<line class="dash" x1="295" y1="285" x2="410" y2="285"/>
+
+<text class="t label" x="360" y="340">依赖保留在子图内，</text>
+<text class="t label" x="390" y="370">切边少、搬运少</text>
+
+<rect x="55" y="410" width="285" height="34" fill="#4aa3df" stroke="#111" stroke-width="2"/>
+<line x1="55" y1="465" x2="500" y2="465" stroke="#111" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="325" y="430" width="140" height="35" fill="#f6a35a" stroke="#111" stroke-width="2"/>
+<text class="t label" x="540" y="425">可调度单元少，</text>
+<text class="t label" x="565" y="458">并行受限</text>
+
+<!-- top right -->
+<rect x="880" y="80" width="700" height="420" rx="22" fill="#fff0e2" stroke="#e26a00" stroke-width="3"/>
+<rect x="915" y="98" width="630" height="52" rx="18" fill="#ffe0c2"/>
+<text class="t h2" x="1230" y="132" text-anchor="middle">细粒度划分（子图数多）</text>
+
+<rect x="915" y="168" width="275" height="220" rx="22" fill="#ffe8d2" stroke="#e98732" stroke-width="2.5"/>
+<circle class="nodeO" cx="1045" cy="215" r="25"/>
+<circle class="nodeO" cx="960" cy="285" r="25"/>
+<circle class="nodeO" cx="1130" cy="285" r="25"/>
+<circle class="nodeO" cx="1045" cy="350" r="25"/>
+<line class="edge" x1="1027" y1="232" x2="977" y2="267"/>
+<line class="edge" x1="1063" y1="232" x2="1113" y2="267"/>
+<line class="edge" x1="976" y1="302" x2="1028" y2="333"/>
+<line class="edge" x1="1114" y1="302" x2="1062" y2="333"/>
+<line class="edge" x1="1045" y1="240" x2="1045" y2="323"/>
+
+<!-- fine-grained subgraphs -->
+<g fill="#fff2e7" stroke="#e98732" stroke-width="2">
+  <rect x="1210" y="175" width="75" height="65" rx="14"/>
+  <rect x="1320" y="175" width="75" height="65" rx="14"/>
+  <rect x="1430" y="175" width="75" height="65" rx="14"/>
+  <rect x="1430" y="260" width="75" height="65" rx="14"/>
+  <rect x="1320" y="320" width="120" height="70" rx="14"/>
+</g>
+<circle class="nodeO" cx="1247" cy="207" r="20"/>
+<circle class="nodeO" cx="1357" cy="207" r="20"/>
+<circle class="nodeO" cx="1467" cy="207" r="20"/>
+<circle class="nodeO" cx="1467" cy="292" r="20"/>
+<circle class="nodeO" cx="1380" cy="355" r="20"/>
+<line class="dash" x1="1267" y1="207" x2="1337" y2="207"/>
+<line class="dash" x1="1377" y1="207" x2="1447" y2="207"/>
+<line class="dash" x1="1467" y1="227" x2="1467" y2="272"/>
+<line class="dash" x1="1210" y1="285" x2="1360" y2="345"/>
+<line class="dash" x1="1190" y1="290" x2="1447" y2="292"/>
+<line class="dash" x1="1190" y1="300" x2="1447" y2="207"/>
+<line class="dash" x1="1247" y1="227" x2="1365" y2="338"/>
+<line class="dash" x1="1357" y1="227" x2="1380" y2="335"/>
+
+<text class="t label" x="1215" y="405">切边多，DDR中转与等待增加</text>
+<!-- scheduling bars -->
+<rect x="915" y="425" width="70" height="32" fill="#4aa3df" stroke="#111" stroke-width="2"/>
+<rect x="985" y="425" width="70" height="32" fill="#f6a35a" stroke="#111" stroke-width="2"/>
+<rect x="1140" y="425" width="70" height="32" fill="#4aa3df" stroke="#111" stroke-width="2"/>
+<rect x="1210" y="425" width="70" height="32" fill="#f6a35a" stroke="#111" stroke-width="2"/>
+<line x1="915" y1="470" x2="1390" y2="470" stroke="#111" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="915" y="455" width="140" height="30" fill="#4aa3df" stroke="#111" stroke-width="2"/>
+<rect x="1055" y="455" width="70" height="30" fill="#f6a35a" stroke="#111" stroke-width="2"/>
+<rect x="1140" y="455" width="70" height="30" fill="#4aa3df" stroke="#111" stroke-width="2"/>
+<rect x="1210" y="455" width="70" height="30" fill="#f6a35a" stroke="#111" stroke-width="2"/>
+<rect x="1280" y="455" width="70" height="30" fill="#f6a35a" stroke="#111" stroke-width="2"/>
+<text class="t label" x="1405" y="435">可调度单元多，</text>
+<text class="t label" x="1430" y="468">并行度高</text>
+
+<!-- middle arrow -->
+<text class="t h2" x="800" y="230" text-anchor="middle">同一计算图</text>
+<line x1="735" y1="275" x2="865" y2="275" stroke="#111" stroke-width="3" marker-start="url(#arrowStart)" marker-end="url(#arrow)"/>
+<text class="t h2" x="800" y="320" text-anchor="middle">两种切法</text>
+
+<!-- bottom tradeoff chart -->
+<rect x="20" y="520" width="1560" height="355" rx="24" fill="#f3f3f3" stroke="#aaa" stroke-width="2"/>
+<line x1="95" y1="820" x2="95" y2="565" stroke="#111" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="95" y1="820" x2="1515" y2="820" stroke="#111" stroke-width="4" marker-end="url(#arrow)"/>
+
+<!-- highlight region -->
+<rect x="720" y="545" width="155" height="275" fill="#fff2a8" opacity="0.55"/>
+<text class="t h2" x="798" y="580" text-anchor="middle">折中区间</text>
+
+<!-- curves -->
+<path d="M135 770 C260 660, 420 615, 640 590 C840 570, 1060 565, 1320 565" fill="none" stroke="#4d9f35" stroke-width="5"/>
+<path d="M135 795 C360 795, 610 790, 820 770 C1020 750, 1180 690, 1320 600" fill="none" stroke="#ee6a00" stroke-width="5"/>
+<path d="M280 575 C420 690, 620 760, 820 770 C1030 780, 1180 720, 1325 630" fill="none" stroke="#777" stroke-width="5" stroke-dasharray="13 9"/>
+
+<text class="t h2" x="1335" y="580" fill="#4d9f35">并行度收益</text>
+<text class="t h2" x="1335" y="640" fill="#ee6a00">通信代价</text>
+<text class="t h2" x="1180" y="742">综合Makespan（定性）</text>
+
+<!-- candidate markers -->
+<circle cx="500" cy="705" r="8" fill="#777" stroke="#111" stroke-width="3"/>
+<text class="t h2" x="255" y="742">粗粒度候选CABP-N</text>
+<circle cx="860" cy="765" r="8" fill="#777" stroke="#111" stroke-width="3"/>
+<text class="t h2" x="880" y="790">细粒度候选CABP-2N</text>
+
+<!-- selection arrow -->
+<path d="M520 705 L725 705 L725 680 L910 735 L725 790 L725 765 L520 765 Z" fill="white" stroke="#111" stroke-width="2.5"/>
+<text class="t h2" x="705" y="745" text-anchor="middle">官方评价择优</text>
+
+<text class="t h2" x="805" y="858" text-anchor="middle">划分粒度：粗→细（子图数K增大）</text>
+<text class="t small" x="1260" y="852">曲线为定性示意，不含实测数据</text>
+</svg>
