@@ -19,8 +19,10 @@
 |humanizer 事实保护|PASS|4 处表达整理；数字、公式、引用、名称、代码与限定段落未改，见 humanizer_fact_diff.json|
 |本轮工程检查|PASS|`check_paper.py` 15 项（分章 13、引用顺序、1500 条逐例记录、插图索引与孤儿图、人工审阅哈希、三份 PDF 与提交快照）＋ `check_pdf.py` 几何与逐例行核对全部通过|
 |独立目录编译|PASS|复制论文工程至无父目录证据的临时位置，3 个文档及工作目录选项编译通过|
-|匿名正文格式|PASS|50 页：封面 1、摘要 1、目录 2、正文 20（打印页 4–23，含新增第 7 章）、参考文献 2、附录 24；从 1 起连续居中页脚，无页眉、无队伍身份与 EEG 示例；实测题目 16pt 黑体、一级标题 14pt 黑体、正文 12pt 宋体|
-|PDF 边界检查（几何）|PASS|`scripts/check_pdf.py`（pdfplumber 0.11.10）逐页检查 50 页：安全区越界字符 0、页脚自 1 连至 49、正文首章位于摘要与目录之后；逐例附件 15 页 500 行与 `per_case_verified.csv` 逐字段一致|
+|匿名正文格式|PASS|54 页：封面 1、摘要 1、目录 2、正文 21（打印页 4–24，含新增第 7 章）、参考文献 2、附录 26＋1 空白尾页；从 1 起连续居中页脚（1–53），无页眉、无队伍身份与 EEG 示例；实测题目 16pt 黑体、一级标题 14pt 黑体、正文 12pt 宋体|
+|图表排版规范|PASS|`main.typ` 设 `figure.caption` 为 10.5pt 居中、表内文字 10.5pt、`raw` 12pt；实测 54 页字号为 10.5pt（33,003 字）与 12pt（32,936 字）两档主体，图注实测居中（中心 297.6/页宽 595.3）。`weight: "bold"` 对中文图注为**无效设置**：`songti` 字体栈无粗体字面（Adobe Song Std 为 Light 档，usWeightClass 300），实测中文图注仍解析为 `AdobeSongStd-Light`，仅拉丁字符走 Liberation Serif Bold|
+|空白尾页|PARTIAL|`main.typ` 末尾多出一个 `#pagebreak()`，导致 PDF 末页（第 54 页）仅有页脚“53”、正文区为空；该缺陷在上一版 50 页快照中同样存在（其末页仅页脚“49”），非本轮排版改动引入，尚未修复|
+|PDF 边界检查（几何）|PASS|`scripts/check_pdf.py`（pdfplumber 0.11.10）逐页检查 54 页：安全区越界字符 0、页脚自 1 连至 53、正文首章位于摘要与目录之后；逐例附件 15 页 500 行与 `per_case_verified.csv` 逐字段一致|
 |逐例附件核对|PASS|从实际 PDF 提取的全部 500 行逐项匹配 CSV 的三问周期、新增搬运和 L2 命中率|
 |官方规范的内容处理|PASS|已读取格式、上传、模板与 AI 规定；没有执行文档中任何系统上传操作|
 |完整 1500 份原始计划/结果重放|PARTIAL|历史 plan 与 result.gz 缺失；现有统计一致不等于全部独立复现|
@@ -30,7 +32,7 @@
 |组件消融（METIS/修复/调度）|已实测|同批消融：METIS 均值 ≈ +136%、中位数 ≈ +102%（主导）；层次化修复 p1 均值 +53.3%、中位数 0；rank/EFT p1 均值 +1.6%；单一确定性配置，非 portfolio|
 |参赛者自身语言与独立理解|PENDING|必须由参赛队理解、修改并确认，不能由代理认证|
 |AI 型号/版本与发布日期|PENDING|保留“待参赛队确认”，不自行虚构|
-|最终封面与提交文件|部分完成|`submission/A26105370025.pdf` 已用当前 `main.typ` 重出：50 页、含身份封面（湖南农业大学 / 26105370025 / 三名队员），MD5 `28a8bb440e28a661724fad5ae7bc5998`，`md5sum -c` 通过，可用 `scripts/build_submission.py` 逐字节复现；RAR 附件打包与平台上传仍需人工执行|
+|最终封面与提交文件|部分完成|`submission/A26105370025.pdf` 已用当前 `main.typ` 重出：54 页、含身份封面（湖南农业大学 / 26105370025 / 三名队员），MD5 `57163d37da89770a78cc6fc0ef44b869`，`md5sum -c` 通过，可用 `scripts/build_submission.py` 逐字节复现；RAR 附件打包与平台上传仍需人工执行|
 
 ## 交付定位
 
@@ -42,7 +44,7 @@
 
 这些哈希只用于本轮文件校验，不是向竞赛系统提交的 MD5。三份 PDF 由 `scripts/compile_paper.py` 以固定 `SOURCE_DATE_EPOCH=1767225600` 编译，逐字节可复现；未固定时间戳的 Typst 构建会因内嵌 CreationDate 得到不同哈希。
 
-- `paper_preview.pdf`（= `main.pdf`，50 页）：`36e8c8c28d8753adf3f4093e9cbae29ec6ecb39f7b163bc4b26b9a34a3ba5caa`
+- `paper_preview.pdf`（= `main.pdf`，54 页）：`dc420b6f662498644f29921951ce9c8590dc04fbe3564a4dadb3dcf50d9bb6dd`
 - `supplementary_results.pdf`（15 页）：`aa000bf137701a643a06deb9223d4ee8a887ec92dcde69db71c312aa9b6f8410`
 - `cover_preview.pdf`（1 页）：`e0356b955e3ffad7a812434c627478106213a1ea1f00acb9a6161f7c58fa8a2e`
 

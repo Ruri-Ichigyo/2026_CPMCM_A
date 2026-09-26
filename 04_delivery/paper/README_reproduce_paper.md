@@ -57,7 +57,7 @@ python3 scripts/check_paper.py
 - draft_review.md：PARTIAL 段落、全部图表数字来源和内容风险检查。
 - AI_REVISION_CHECKLIST.md：仍需参赛者理解、改写和确认的具体事项。
 - FINAL_AUDIT.md：分项检查及未完成事项，不作全局提交就绪认证。
-- 正式提交快照：`../submission/A26105370025.pdf`（50 页，含身份封面），MD5 `28a8bb440e28a661724fad5ae7bc5998`；由 `scripts/build_submission.py` 按固定 `SOURCE_DATE_EPOCH` 重出并重算同名校验文件。
+- 正式提交快照：`../submission/A26105370025.pdf`（54 页，含身份封面），MD5 `57163d37da89770a78cc6fc0ef44b869`；由 `scripts/build_submission.py` 按固定 `SOURCE_DATE_EPOCH` 重出并重算同名校验文件。
 
 ## 正式提交前
 
