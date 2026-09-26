@@ -137,6 +137,14 @@ def _load_completed(csv_path):
 
 
 def _write_summary(out_dir, rows):
+    # Accept both in-process dicts and csv.DictReader rows (string values).
+    norm = [{'problem': int(r['problem']),
+             'best_candidate': r['best_candidate'],
+             'best_makespan': float(r['best_makespan']),
+             'dma_overlap_ratio': float(r['dma_overlap_ratio']),
+             'merge_accept_rate': float(r['merge_accept_rate']),
+             'total_seconds': float(r['total_seconds'])} for r in rows]
+    rows = norm
     by_problem = {}
     for p in (1, 2, 3):
         sub = [r for r in rows if r['problem'] == p]
@@ -262,8 +270,12 @@ def main():
 
     if rows:
         _write_manifest(out_dir)
-        _write_summary(out_dir, rows)
-        print(f"CAMPAIGN DONE ok={len(rows)} errors={n_err} "
+        # Summary must cover every experiment on record, including rows
+        # appended by earlier (probe/resumed) invocations.
+        with open(results_csv, newline='') as f:
+            all_rows = list(csv.DictReader(f))
+        _write_summary(out_dir, all_rows)
+        print(f"CAMPAIGN DONE ok={len(all_rows)} new={len(rows)} errors={n_err} "
               f"elapsed={(time.time() - t0) / 60:.1f}min", flush=True)
 
 
