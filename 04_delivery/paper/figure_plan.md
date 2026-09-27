@@ -4,7 +4,7 @@
 `scripts/index_figures.py` 从 `main.typ` 实际包含的分章正文 `image(...)` 引用生成，是正文插图对应关系的唯一清单。
 正文以 SVG 矢量嵌入，不引用 PDF/PNG 副本。
 
-旧版机制图（`fig01_hardware`…`figS2_merge` 12 个、`fig_p3_*` 3 个）及其 pdf/png 导出与 drawio 源已随未纳入 `main.typ` 的 `sections/appendix_d.typ`、`appendix_statistics.typ` 一并移出工程，保存在项目同级的带时间戳恢复目录。
+旧版机制图（`fig01_hardware`…`figS2_merge` 12 个、`fig_p3_*` 3 个）及其 pdf/png 导出与 drawio 源已随未纳入 `main.typ` 的 `sections/appendix_d.typ`、`appendix_statistics.typ` 一并移出工程，保存在项目同级归档 `../03-2026-CPMCM_superseded_archive_20260927.7z`。
 
 | 正文图号 | 文件 | 类型及证据等级 | 分章 | 来源与口径 |
 |---|---|---|---|---|

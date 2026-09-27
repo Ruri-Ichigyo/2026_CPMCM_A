@@ -46,7 +46,7 @@ python3 scripts/check_paper.py
 
 统计复算不执行完整官方模拟。正式图中的结果固定于 GitHub 分支 codex/cabp-results-delivery 的提交 9d457c6e7cf0ec68e82918bfe41f96c1cd673309。本机重新生成的样本结果仅用于复现审计，不得替换正式表。必要旧目录依赖只是官方附件与 Topological64 工具，不是 DNS 主算法。
 
-没有生成依赖缺失历史轨迹的甘特图或缓存时间线。插图现状（2026-09-27 实测）：正文只引用 `figures/svg/` 下的 9 个 SVG，索引见 `figures/source/figure_index.json`（`scripts/index_figures.py` 生成，含引用分章与 SHA256）；`figures/source/scienceplots_manifest.json` 记录统计图来源与包版本。旧版机制图（drawio 源、12 张导出图 pdf/png、12 张 `fig01_*`–`figS2_*` SVG、`fig_p3_*` 3 张）与未纳入 `main.typ` 的分章片段（`appendix_d`、`appendix_statistics`）已移出工程，保存在项目同级的带时间戳恢复目录，未删除。
+没有生成依赖缺失历史轨迹的甘特图或缓存时间线。插图现状（2026-09-27 实测）：正文只引用 `figures/svg/` 下的 9 个 SVG，索引见 `figures/source/figure_index.json`（`scripts/index_figures.py` 生成，含引用分章与 SHA256）；`figures/source/scienceplots_manifest.json` 记录统计图来源与包版本。旧版机制图（drawio 源、12 张导出图 pdf/png、12 张 `fig01_*`–`figS2_*` SVG、`fig_p3_*` 3 张）与未纳入 `main.typ` 的分章片段（`appendix_d`、`appendix_statistics`）已移出工程，保存在项目同级归档 `../03-2026-CPMCM_superseded_archive_20260927.7z`，未删除。
 
 ## 本轮交付
 

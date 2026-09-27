@@ -31,7 +31,7 @@ Thumbs.db
 
 # ============================================================
 # 大文件本地保留，不入库（2026-09-25 重建历史，剔除 >1MiB blob）
-# 完整备份：../03-2026-CPMCM_rebuild_backup/
+# 完整备份：../03-2026-CPMCM_superseded_archive_20260927.7z
 # ============================================================
 *.zip
 *.7z
@@ -54,7 +54,7 @@ Thumbs.db
 # 论文构建字体：二进制不入库，克隆后执行 sh fonts/fetch.sh
 04_delivery/paper/fonts/*.otf
 04_delivery/paper/fonts/*.ttf
-04_delivery/fonts/
+04_delivery/paper/fonts/*.woff2
 
 # Local plotting cache and environment secrets
 .mpl-cache/

@@ -25,3 +25,21 @@ typst compile --font-path fonts --ignore-system-fonts main.typ main.pdf
 （Songti SC、STSong、Heiti SC、PingFang SC、Kaiti SC、STKaiti）为
 Apple/华文授权字体，不在 GitHub 合法分发，故以上述开源替代承担同等
 版式语义；字体在导出 PDF 时全部嵌入，阅读与打印不受本机字体影响。
+
+## 当前目录实测（2026-09-27，逐个移除后重编译比对）
+
+`main.typ` 的字体常量实际解析为 `Liberation Serif`/`Liberation Sans`、
+`Adobe Song Std`、`Microsoft YaHei`、`KaiTi`（系统字体优先）；`cover.typ`
+另用 `Noto Serif CJK SC`、`Noto Sans CJK SC`、`PingFang SC`。逐文件移除
+后重新编译三份交付 PDF，输出 SHA256 与 `FINAL_AUDIT.md` 记录一致的文件如下：
+
+| 类别 | 文件 |
+|---|---|
+| 构建实际加载 | `Adobe_Song_Std.otf`、`Kaiti.ttf`、`Microsoft_Yahei.ttf`、`Microsoft_Yahei_Bold.ttf`、`PingFang-SC-Regular.ttf`、`NotoSansCJKsc-VF.otf` |
+| 当前未加载（`fetch.sh` 管理的 OFL 回退字体，保留） | `NotoSerifCJKsc-{Regular,Bold}.otf`、`NotoSansCJKsc-{Regular,Bold}.otf`、`LXGWWenKai-{Regular,Medium}.ttf` |
+
+先前的非 `fetch.sh` 字体（`Adobe_Kaiti_Std.otf`、`Adobe_Fangsong_Std.otf`、
+`Heiti SC Medium V1.ttf`、`NotoSerifCJKtc-*.woff2`、`784d22e0*.woff2`）经
+实测未被任何交付 PDF 加载且不受 `fetch.sh` 管理，已删除。
+`main.typ` 与 `cover.typ` 的检索列表依赖这些本地字体；仅执行 `fetch.sh`
+不足以在裸机复现同一版式，需另行提供上表“构建实际加载”的字体文件。

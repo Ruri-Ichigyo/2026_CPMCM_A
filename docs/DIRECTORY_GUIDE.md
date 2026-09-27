@@ -15,8 +15,8 @@
 
 `.venv/` 为本地 Python 依赖环境，不入库。字体二进制和实验原始大文件按 `.gitignore` 本地保留。
 
-已移出项目：CABP++ 实现及其环境、DNS 非基准算法与结果、历史归档、旧封皮和依赖旧工程路径的验收/打包脚本。移出文件保存在项目同级的带时间戳恢复目录，未删除；该目录不是论文依赖。
+已移出项目：CABP++ 实现及其环境、DNS 非基准算法与结果、历史归档、旧封皮和依赖旧工程路径的验收/打包脚本。移出文件保存在项目同级归档 `../03-2026-CPMCM_superseded_archive_20260927.7z`，未删除；该归档不是论文依赖。
 
 保留原有功能目录名称，避免算法动态导入与来源记录失效。辅助脚本并不意味着全部已重新运行；本次检查范围见根目录 README 的可执行命令。
 
-论文工程保留两份核心论文 PDF：`paper/main.pdf`（当前编译，不入 Git）与 `submission/A26105370025.pdf`（固定提交）。`paper/` 下另有 `paper_preview.pdf`（与 main.pdf 同内容）、`supplementary_results.pdf`（逐例附件）与 `cover_preview.pdf`（封面预览）三份交付 PDF。Typst 保留 `main.typ` 及其递归引用的 18 个文件（连同 `main.typ` 共 19 个 `.typ`）；正文插图只用 `figures/svg/` 下的 9 个 SVG（索引 `figures/source/figure_index.json`）；旧版插图与未纳入 `main.typ` 的分章片段已移出工程，保存在项目同级的带时间戳恢复目录。
+论文工程保留两份核心论文 PDF：`paper/main.pdf`（当前编译，不入 Git）与 `submission/A26105370025.pdf`（固定提交）。`paper/` 下另有 `paper_preview.pdf`（与 main.pdf 同内容）、`supplementary_results.pdf`（逐例附件）与 `cover_preview.pdf`（封面预览）三份交付 PDF。Typst 保留 `main.typ` 及其递归引用的 18 个文件（连同 `main.typ` 共 19 个 `.typ`）；正文插图只用 `figures/svg/` 下的 9 个 SVG（索引 `figures/source/figure_index.json`）；旧版插图与未纳入 `main.typ` 的分章片段已移出工程，保存在项目同级归档 `../03-2026-CPMCM_superseded_archive_20260927.7z`。
